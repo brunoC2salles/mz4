@@ -17,13 +17,13 @@ export function Catalogo() {
         <Image src="/logo-mz4-escuro.png" alt="MZ4 Ateliê" width={1014} height={318} className="h-6 w-auto md:h-7" priority />
         <nav className="flex items-center gap-6 text-[0.7rem] uppercase tracking-[0.2em] text-[#6f5d4d]">
           <Link href="/pecas" className="hidden sm:inline">Peças</Link>
-          <button type="button" onClick={openLead} className="text-[#2a1d14]">Especialista</button>
+          <button type="button" onClick={openLead} className="uppercase tracking-[0.2em] text-[#2a1d14]">Especialista</button>
         </nav>
       </header>
 
       <section className="grid gap-12 px-6 py-14 md:grid-cols-12 md:gap-10 md:px-10 md:py-20">
         <div className="md:sticky md:top-10 md:col-span-4 md:self-start">
-          <h1 className="proto-rise text-[clamp(1.7rem,3.2vw,2.8rem)] leading-[1.15]" style={rise(0)}>
+          <h1 className="proto-rise !text-[#2a1d14] text-[clamp(1.7rem,3.2vw,2.8rem)] leading-[1.15]" style={rise(0)}>
             Mobiliário
             <br />
             com essência.

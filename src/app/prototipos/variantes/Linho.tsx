@@ -21,14 +21,14 @@ export function Linho() {
         <Image src="/logo-mz4-escuro.png" alt="MZ4 Ateliê" width={1014} height={318} className="h-7 w-auto md:h-8" priority />
         <nav className="flex items-center gap-6 text-[0.7rem] uppercase tracking-[0.2em] text-[#6f5d4d]">
           <Link href="/pecas" className="hidden sm:inline">Peças</Link>
-          <button type="button" onClick={openLead} className="border-b border-[#2a1d14]/40 pb-1 text-[#2a1d14]">
+          <button type="button" onClick={openLead} className="border-b border-[#2a1d14]/40 pb-1 uppercase tracking-[0.2em] text-[#2a1d14]">
             Especialista
           </button>
         </nav>
       </header>
 
       <section className="px-6 pt-20 pb-24 text-center md:px-12 md:pt-28">
-        <h1 className="proto-rise mx-auto max-w-6xl text-[clamp(2.1rem,7vw,6.2rem)] leading-[1.08]" style={rise(0)}>
+        <h1 className="proto-rise mx-auto max-w-6xl !text-[#2a1d14] text-[clamp(2.1rem,7vw,6.2rem)] leading-[1.08]" style={rise(0)}>
           Mobiliário
           <br />
           com essência.
