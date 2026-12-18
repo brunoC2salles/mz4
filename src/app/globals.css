@@ -215,7 +215,7 @@ details[open] .faq-plus {
 }
 
 /* Peça recortada: sombra de contato no chão */
-.piece-shadow {
+.unused-piece-shadow {
   position: absolute;
   left: 12%;
   right: 12%;
@@ -242,4 +242,72 @@ details[open] .faq-plus {
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to left, transparent, #000 35%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
   mask-composite: intersect;
+}
+.fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+/* Do tronco à peça */
+.ts-svg path,
+.ts-svg ellipse,
+.ts-svg line {
+  stroke-width: 1.8;
+}
+@media (max-width: 767px) {
+  .ts-svg path,
+  .ts-svg ellipse,
+  .ts-svg line {
+    stroke-width: 3;
+  }
+}
+.ts-chair,
+.ts-grain,
+.ts-fill,
+.ts-chip {
+  visibility: hidden;
+}
+.ts-cap {
+  visibility: hidden;
+}
+.ts-cap:first-child {
+  visibility: visible;
+}
+.tree-story[data-static] .ts-stage {
+  height: auto;
+  padding-block: 6rem;
+}
+.tree-story[data-static] .ts-trunk,
+.tree-story[data-static] .ts-saw {
+  display: none;
+}
+.tree-story[data-static] .ts-chair,
+.tree-story[data-static] .ts-grain,
+.tree-story[data-static] .ts-fill,
+.tree-story[data-static] .ts-shadow {
+  visibility: visible;
+  opacity: 1;
+}
+.tree-story[data-static] .ts-caps {
+  display: grid;
+  gap: 2.5rem;
+}
+.tree-story[data-static] .ts-cap {
+  position: static;
+  visibility: visible;
+}
+.ts-svg .ts-chair {
+  stroke-width: 2.6;
+}
+@media (max-width: 767px) {
+  .ts-svg .ts-chair {
+    stroke-width: 4;
+  }
+}
+.carousel-track {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
 }

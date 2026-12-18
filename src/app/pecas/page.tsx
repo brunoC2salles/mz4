@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { copy } from "@/content/pt";
-import { categoryPiece } from "@/content/images";
+import { details, productPhotos } from "@/content/images";
 import { site } from "@/lib/site";
-import { PieceImage } from "@/components/Photo";
+import { Carousel } from "@/components/Carousel";
+import { DetailImage } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { Closing } from "@/components/Sections";
 
@@ -17,39 +18,46 @@ export const metadata: Metadata = {
 export default function PecasPage() {
   return (
     <>
-      <section className="pb-16 pt-40 md:pb-24 md:pt-56">
-        <div className="container-x">
+      <section className="relative overflow-hidden pb-16 pt-40 md:pb-24 md:pt-56">
+        <DetailImage
+          src={details.tabuaPerto.src}
+          alt=""
+          fade="left"
+          priority
+          className="absolute inset-y-0 right-0 hidden w-[45vw] opacity-60 md:block"
+          sizes="45vw"
+        />
+        <div className="container-x relative">
           <h1 className="text-[clamp(1.9rem,5vw,4.4rem)]">{t.h1}</h1>
           <p className="mt-8 max-w-[46ch] text-lg text-sand-soft">{t.h2}</p>
+          <nav aria-label="Categorias" className="mt-12 flex flex-wrap gap-x-6 gap-y-3">
+            {t.items.map((item) => (
+              <a
+                key={item.slug}
+                href={`#${item.slug}`}
+                className="text-xs uppercase tracking-[0.2em] text-sand-dim transition-colors hover:text-sand"
+              >
+                {item.title}
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      {t.items.map((item, i) => {
-        const piece = categoryPiece[item.slug];
-        const flip = i % 2 === 1;
+      {t.items.map((item) => {
+        const photos = productPhotos[item.slug] ?? [];
         return (
           <section key={item.slug} id={item.slug} className="scroll-mt-24 py-16 md:py-24">
-            <div className="container-x grid items-center gap-10 md:grid-cols-12 md:gap-16">
-              {piece ? (
-                <Reveal className={`md:col-span-6 ${flip ? "md:order-2 md:col-start-7" : ""}`}>
-                  <div className="mx-auto flex aspect-[5/4] max-w-xl items-center justify-center">
-                    <PieceImage piece={piece} className="w-[85%]" sizes="(min-width: 768px) 42vw, 85vw" />
-                  </div>
+            <div className="container-x grid gap-10 md:grid-cols-12 md:gap-12">
+              <Reveal className="md:col-span-4">
+                <h2 className="text-[clamp(1.3rem,2.4vw,2.2rem)]">{item.title}</h2>
+                <p className="mt-5 max-w-[34ch] text-sand-soft">{item.text}</p>
+              </Reveal>
+              {photos.length ? (
+                <Reveal delay={0.1} className="-mr-6 md:col-span-8 md:-mr-[max(1.5rem,calc((100vw-76rem)/2))]">
+                  <Carousel photos={photos} label={item.title} />
                 </Reveal>
               ) : null}
-              <Reveal
-                delay={0.1}
-                className={
-                  piece
-                    ? `md:col-span-5 ${flip ? "md:order-1 md:col-start-1" : "md:col-start-8"}`
-                    : "md:col-span-6 md:col-start-4 md:text-center"
-                }
-              >
-                <h2 className="text-[clamp(1.4rem,2.6vw,2.4rem)]">{item.title}</h2>
-                <p className={`mt-5 max-w-[36ch] text-sand-soft ${piece ? "" : "md:mx-auto"}`}>
-                  {item.text}
-                </p>
-              </Reveal>
             </div>
           </section>
         );

@@ -1,35 +1,31 @@
 /**
- * Fotos do site (Drive do ateliê). Peças: PNG com fundo removido.
- * Detalhes: recortes de textura e acabamento. As originais em alta
- * resolução substituem estes arquivos com o mesmo nome.
+ * Fotos do site, tiradas do Drive do ateliê.
+ * Detalhes: texturas usadas na landing. Produtos: fotos completas por categoria.
+ * As originais em alta resolução substituem estes arquivos com o mesmo nome.
  */
-export type Piece = { src: string; w: number; h: number; alt: string };
-
-export const pieces = {
-  poltrona: { src: "/images/pecas/poltrona-raiz.png", w: 969, h: 587, alt: "Poltrona esculpida em raiz de madeira nativa" },
-  cadeira: { src: "/images/pecas/cadeira.png", w: 548, h: 767, alt: "Cadeira esculpida em uma peça única de madeira" },
-  banqueta: { src: "/images/pecas/banqueta.png", w: 488, h: 609, alt: "Banqueta torneada com faixa de madeira tostada" },
-  mesaBaixa: { src: "/images/pecas/mesa-baixa.png", w: 502, h: 361, alt: "Mesa de centro baixa em pranchas maciças" },
-  mesaLateral: { src: "/images/pecas/mesa-lateral.png", w: 345, h: 438, alt: "Mesa lateral esculpida com miolo vazado e tostado" },
-  tabua: { src: "/images/pecas/tabua.png", w: 1213, h: 998, alt: "Peça de mesa em madeira com veio marcado" },
-  assento: { src: "/images/pecas/assento-concha.png", w: 668, h: 616, alt: "Assento esculpido em raiz, em forma de concha" },
-} satisfies Record<string, Piece>;
+export type Detail = { src: string; alt: string };
+export type ProductPhoto = { src: string; w: number; h: number };
 
 export const details = {
-  raiz: { src: "/images/detalhes/raiz.jpg", alt: "Detalhe do veio de uma raiz esculpida" },
-  tabua: { src: "/images/detalhes/tabua.jpg", alt: "Detalhe do veio de uma peça de mesa" },
+  tabua: { src: "/images/detalhes/tabua.jpg", alt: "Veio de uma peça de mesa em madeira nativa" },
+  tabuaPerto: { src: "/images/detalhes/tabua-perto.jpg", alt: "Veio marcado de uma peça de mesa, de perto" },
+  raiz: { src: "/images/detalhes/raiz.jpg", alt: "Detalhe de uma raiz esculpida" },
+  veioCadeira: { src: "/images/detalhes/veio-cadeira.jpg", alt: "Veio do encosto de uma cadeira esculpida" },
+  tostado: { src: "/images/detalhes/tostado.jpg", alt: "Faixa de madeira tostada em uma banqueta torneada" },
   banqueta: { src: "/images/detalhes/banqueta.jpg", alt: "Tampo torneado de uma banqueta, visto de cima" },
   pranchas: { src: "/images/detalhes/pranchas.jpg", alt: "Pranchas maciças com textura natural" },
-};
+} satisfies Record<string, Detail>;
 
-/** Foto de cada categoria. Sem foto, a categoria aparece só com o nome. */
-export const categoryPiece: Record<string, Piece | null> = {
-  poltronas: pieces.poltrona,
-  cadeiras: pieces.cadeira,
-  bancos: pieces.banqueta,
-  "mesas-de-centro": pieces.mesaBaixa,
-  "mesas-laterais": pieces.mesaLateral,
-  "pecas-de-mesa": pieces.tabua,
-  "objetos-decorativos": null,
-  moveis: pieces.assento,
+const p = (name: string, w: number, h: number): ProductPhoto => ({ src: `/images/produtos/${name}`, w, h });
+
+/** Fotos completas de cada categoria. Lista vazia: a categoria aparece só com o texto. */
+export const productPhotos: Record<string, ProductPhoto[]> = {
+  poltronas: [p("poltronas-1.jpg", 680, 670), p("poltronas-2.jpg", 700, 620), p("poltronas-3.jpg", 720, 480), p("poltronas-4.jpg", 620, 520)],
+  cadeiras: [p("cadeiras-1.jpg", 599, 750), p("cadeiras-2.jpg", 569, 1124), p("cadeiras-3.jpg", 520, 600)],
+  bancos: [p("bancos-1.jpg", 585, 480), p("bancos-2.jpg", 585, 570), p("bancos-3.jpg", 700, 570), p("bancos-4.jpg", 690, 600), p("bancos-5.jpg", 520, 640)],
+  "mesas-de-centro": [p("mesas-de-centro-1.jpg", 670, 470), p("mesas-de-centro-2.jpg", 660, 490), p("mesas-de-centro-3.jpg", 700, 340)],
+  "mesas-laterais": [p("mesas-laterais-1.jpg", 410, 500), p("mesas-laterais-2.jpg", 440, 560), p("mesas-laterais-3.jpg", 500, 570), p("mesas-laterais-4.jpg", 630, 780)],
+  "pecas-de-mesa": [p("pecas-de-mesa-1.jpg", 1280, 1280), p("pecas-de-mesa-2.jpg", 1280, 1280)],
+  "objetos-decorativos": [],
+  moveis: [],
 };

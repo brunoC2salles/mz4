@@ -64,6 +64,17 @@ export const copy = {
       "O ateliê MZ4 trabalha com os valores da família: respeito, união e pertencimento. Eles estão em cada junção e em cada acabamento.",
       "Por isso cada peça é única e foi pensada para durar. Ela chega ao seu espaço como parte dele e fica para quem vier depois.",
     ],
+    story: {
+      title: "Do tronco à peça",
+      svgLabel: "Ilustração: um tronco caído é dividido em partes e uma delas é entalhada à mão até virar uma cadeira.",
+      steps: [
+        { title: "A madeira", text: "Nativa e sustentável, com a forma que o tempo deu a ela." },
+        { title: "O corte", text: "O tronco é dividido em partes, respeitando o veio." },
+        { title: "A escolha", text: "Cada parte é escolhida pela forma que já carrega." },
+        { title: "A mão", text: "Feita à mão, do primeiro traço ao último acabamento." },
+        { title: "A peça", text: "Única e pensada para durar por gerações." },
+      ],
+    },
     essences: {
       title: "Duas essências em cada peça",
       items: [

@@ -4,6 +4,7 @@ import "./globals.css";
 import { LeadProvider } from "@/components/LeadProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ScrollFx } from "@/components/ScrollFx";
 import { site } from "@/lib/site";
 import { copy } from "@/content/pt";
 
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main>{children}</main>
           <Footer />
+          <ScrollFx />
         </LeadProvider>
       </body>
     </html>
