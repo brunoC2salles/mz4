@@ -311,3 +311,19 @@ details[open] .faq-plus {
 .carousel-track::-webkit-scrollbar {
   display: none;
 }
+.ts-svg .ts-bark {
+  stroke-width: 1;
+  stroke-opacity: 0.5;
+}
+.ts-svg .ts-grain path {
+  stroke-width: 1.2;
+  stroke-opacity: 0.75;
+}
+@media (max-width: 767px) {
+  .ts-svg .ts-bark {
+    stroke-width: 1.8;
+  }
+  .ts-svg .ts-grain path {
+    stroke-width: 2;
+  }
+}
