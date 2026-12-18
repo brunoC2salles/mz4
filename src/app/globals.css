@@ -228,8 +228,8 @@ details[open] .faq-plus {
 
 /* Foto de detalhe: bordas dissolvem no fundo */
 .fade-soft {
-  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 48%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 48%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
 }
 .fade-left {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);

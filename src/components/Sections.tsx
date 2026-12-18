@@ -50,7 +50,7 @@ export function Essences() {
           {t.items.map((item, i) => (
             <Reveal key={item.title} delay={0.12 * i} className={i === 1 ? "md:mt-32" : ""}>
               <article>
-                <DetailImage src={imgs[i].src} alt={imgs[i].alt} className="-mx-6 aspect-[5/4] md:mx-0" />
+                <DetailImage src={imgs[i].src} alt={imgs[i].alt} className="-mx-6 aspect-[5/4] md:-mx-10" />
                 <h3 className="mt-8 text-base md:text-lg">{item.title}</h3>
                 <p className="mt-4 max-w-[40ch] text-sand-soft">{item.text}</p>
               </article>
@@ -91,7 +91,7 @@ export function ForWho() {
         src={details.tabuaPerto.src}
         alt={details.tabuaPerto.alt}
         fade="soft"
-        className="absolute inset-0 opacity-35"
+        className="absolute inset-0 opacity-40"
         sizes="100vw"
       />
       <div className="container-x relative text-center">
