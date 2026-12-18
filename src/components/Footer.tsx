@@ -5,7 +5,7 @@ import { addressLine, site, waLink } from "@/lib/site";
 export function Footer() {
   const t = copy.footer;
   return (
-    <footer className="border-t border-edge bg-ink-2">
+    <footer className="border-t border-edge">
       <div className="container-x grid gap-10 py-14 text-sm text-sand-soft md:grid-cols-4">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}

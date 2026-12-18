@@ -103,7 +103,7 @@ export function Header() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <nav aria-label="Principal" className="container-x">
-              <ul className="space-y-2 md:space-y-4">
+              <ul className="space-y-5 md:space-y-7">
                 {items.map((item, i) => (
                   <motion.li
                     key={item.href}
@@ -113,7 +113,7 @@ export function Header() {
                   >
                     <Link
                       href={item.href}
-                      className={`block font-serif text-5xl leading-tight transition-colors md:text-7xl ${
+                      className={`block font-serif text-2xl uppercase leading-tight tracking-[0.08em] transition-colors md:text-4xl ${
                         pathname === item.href ? "text-sand" : "text-paper hover:text-sand"
                       }`}
                     >
@@ -132,7 +132,7 @@ export function Header() {
                       setOpen(false);
                       openLead();
                     }}
-                    className="block max-w-[16ch] text-left font-serif text-5xl leading-tight text-paper transition-colors hover:text-sand md:max-w-none md:text-7xl"
+                    className="block max-w-[18ch] text-left font-serif text-2xl uppercase leading-tight tracking-[0.08em] text-paper transition-colors hover:text-sand md:max-w-none md:text-4xl"
                   >
                     {t.specialist}
                   </button>

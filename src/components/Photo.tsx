@@ -1,57 +1,51 @@
 import Image from "next/image";
+import type { Piece } from "@/content/images";
 
-type PhotoProps = {
-  src: string | null;
-  alt: string;
+/** Peça recortada, solta na seção, com sombra de contato no chão. */
+export function PieceImage({
+  piece,
+  className = "",
+  sizes = "(min-width: 768px) 40vw, 90vw",
+  priority = false,
+}: {
+  piece: Piece;
   className?: string;
   sizes?: string;
   priority?: boolean;
-  /** "soft": bordas dissolvem no fundo. "bottom": só a base dissolve (fotos de fundo de seção). */
-  fade?: "soft" | "bottom";
-};
+}) {
+  return (
+    <div className={`relative ${className}`}>
+      <span aria-hidden className="piece-shadow" />
+      <Image
+        src={piece.src}
+        alt={piece.alt}
+        width={piece.w}
+        height={piece.h}
+        sizes={sizes}
+        priority={priority}
+        className="relative h-auto w-full transition-transform duration-[1200ms] ease-out group-hover:-translate-y-1.5"
+      />
+    </div>
+  );
+}
 
-const MASKS = {
-  soft: "radial-gradient(ellipse 78% 78% at 50% 50%, #000 52%, transparent 100%)",
-  bottom: "linear-gradient(to bottom, #000 60%, transparent 100%)",
-} as const;
-
-/**
- * Foto integrada à seção: sem borda nem moldura, com as bordas dissolvendo no fundo.
- * Sem arquivo definido, mostra uma mancha de luz quente no mesmo tom do site.
- */
-export function Photo({
+/** Foto de detalhe sem moldura: as bordas dissolvem no fundo. */
+export function DetailImage({
   src,
   alt,
+  fade = "soft",
   className = "",
   sizes = "(min-width: 768px) 50vw, 100vw",
-  priority = false,
-  fade = "soft",
-}: PhotoProps) {
-  const mask = MASKS[fade];
+}: {
+  src: string;
+  alt: string;
+  fade?: "soft" | "left" | "right";
+  className?: string;
+  sizes?: string;
+}) {
   return (
-    <div
-      className={`relative ${className}`}
-      style={{ maskImage: mask, WebkitMaskImage: mask }}
-    >
-      {src ? (
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
-        />
-      ) : (
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(90% 80% at 40% 35%, rgba(224,207,178,0.16), transparent 70%), linear-gradient(160deg, #4a3427, #2f2118)",
-          }}
-        />
-      )}
+    <div className={`relative fade-${fade} ${className}`}>
+      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
     </div>
   );
 }

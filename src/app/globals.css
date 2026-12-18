@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #2a1d15;
-  --color-ink-2: #34251b;
-  --color-surface: #3f2d21;
-  --color-edge: #55402f;
-  --color-sand: #e0cfb2;
-  --color-sand-soft: #c9b89c;
-  --color-sand-dim: #a08f77;
-  --color-paper: #f5ecdc;
+  --color-ink: #1c130d;
+  --color-ink-2: #241910;
+  --color-surface: #2c1f15;
+  --color-edge: #3d2c1f;
+  --color-sand: #dccaa9;
+  --color-sand-soft: #c2ae8f;
+  --color-sand-dim: #8f7b64;
+  --color-paper: #f2e8d8;
 }
 
 @theme inline {
   --font-serif: var(--font-titulo), "Century Gothic", sans-serif;
-  --font-sans: "Century Gothic", CenturyGothic, "AppleGothic", var(--font-titulo), sans-serif;
+  --font-sans: var(--font-texto), "Century Gothic", sans-serif;
 }
 
 html {
@@ -25,9 +25,9 @@ body {
   background: var(--color-ink);
   color: color-mix(in srgb, var(--color-paper) 88%, transparent);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.7;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -39,7 +39,7 @@ body::before {
   inset: 0;
   z-index: 70;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
 }
 
@@ -52,11 +52,12 @@ h1,
 h2,
 h3 {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--color-paper);
+  text-transform: uppercase;
   text-wrap: balance;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
+  line-height: 1.22;
+  letter-spacing: 0.07em;
 }
 
 p {
@@ -211,4 +212,34 @@ details[open] .faq-plus {
 }
 .field-input[aria-invalid="true"] {
   border-bottom-color: var(--color-sand);
+}
+
+/* Peça recortada: sombra de contato no chão */
+.piece-shadow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -2%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+  filter: blur(6px);
+}
+
+/* Foto de detalhe: bordas dissolvem no fundo */
+.fade-soft {
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 48%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 48%, transparent 100%);
+}
+.fade-left {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+.fade-right {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 35%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, transparent, #000 35%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+  mask-composite: intersect;
 }

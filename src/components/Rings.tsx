@@ -42,7 +42,7 @@ export function Rings({ className = "" }: { className?: string }) {
             key={i}
             d={d}
             suppressHydrationWarning
-            stroke="#e0cfb2"
+            stroke="#dccaa9"
             strokeWidth={1}
             vectorEffect="non-scaling-stroke"
             initial={reduce ? false : { pathLength: 0, opacity: 0 }}

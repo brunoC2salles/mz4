@@ -15,13 +15,13 @@ export function LegalPage({
   return (
     <article className="pb-28 pt-40 md:pb-40 md:pt-52">
       <div className="container-x max-w-3xl">
-        <h1 className="text-[clamp(2.6rem,7vw,5rem)]">{h1}</h1>
+        <h1 className="text-[clamp(1.5rem,3.6vw,2.8rem)]">{h1}</h1>
         <p className="mt-4 text-sm text-sand-dim">{updated}</p>
         <div className="mt-14 space-y-12">
           {sections.map((section) => (
             <Reveal key={section.title} y={16}>
               <section>
-                <h2 className="text-2xl md:text-3xl">{section.title}</h2>
+                <h2 className="text-sm md:text-base">{section.title}</h2>
                 {section.paragraphs?.map((p, i) => (
                   <p key={i} className="mt-4 text-sand-soft">
                     {p}

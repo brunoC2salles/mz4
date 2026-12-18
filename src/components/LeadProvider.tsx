@@ -124,7 +124,7 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
 
         {status === "done" ? (
           <div className="py-4">
-            <h2 id="lead-title" className="text-3xl md:text-4xl">
+            <h2 id="lead-title" className="text-lg md:text-xl">
               {t.successTitle}
             </h2>
             <p className="mt-4 text-sand-soft">{t.successText}</p>
@@ -140,7 +140,7 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
           </div>
         ) : (
           <form onSubmit={onSubmit} noValidate>
-            <h2 id="lead-title" className="pr-8 text-3xl md:text-4xl">
+            <h2 id="lead-title" className="pr-8 text-lg md:text-xl">
               {t.title}
             </h2>
             <p className="mt-3 text-sm text-sand-soft">{t.intro}</p>
@@ -194,7 +194,7 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
                     name="consent"
                     type="checkbox"
                     aria-invalid={Boolean(errors.consent)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-[#e0cfb2]"
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#dccaa9]"
                   />
                   <span>
                     {t.consentBefore}

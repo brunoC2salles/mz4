@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Jost } from "next/font/google";
+import { Questrial, Syncopate } from "next/font/google";
 import "./globals.css";
 import { LeadProvider } from "@/components/LeadProvider";
 import { Header } from "@/components/Header";
@@ -7,11 +7,17 @@ import { Footer } from "@/components/Footer";
 import { site } from "@/lib/site";
 import { copy } from "@/content/pt";
 
-// Provisória: troque pela fonte do logo MZ4 quando o arquivo estiver no projeto.
-const titulo = Jost({
+const titulo = Syncopate({
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
+  weight: ["400", "700"],
   variable: "--font-titulo",
+  display: "swap",
+});
+
+const texto = Questrial({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-texto",
   display: "swap",
 });
 
@@ -37,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2a1d15",
+  themeColor: "#1c130d",
   colorScheme: "dark",
 };
 
@@ -64,7 +70,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={titulo.variable}>
+    <html lang="pt-BR" className={`${titulo.variable} ${texto.variable}`}>
       <body>
         <script
           type="application/ld+json"
