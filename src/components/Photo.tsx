@@ -19,7 +19,7 @@ export function DetailImage({
   parallax?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden fade-${fade} ${className}`}>
+    <div className={`overflow-hidden fade-${fade} ${className.includes("absolute") ? "" : "relative "}${className}`}>
       <div className="absolute -inset-y-[8%] inset-x-0" data-parallax={parallax ? "" : undefined}>
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
