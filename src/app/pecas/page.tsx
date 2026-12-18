@@ -57,7 +57,7 @@ export default function PecasPage() {
         return (
           <section key={item.slug} id={item.slug} className="scroll-mt-24 border-t border-edge py-16 md:py-24">
             <div className="container-x grid gap-10 md:grid-cols-12 md:gap-10">
-              <div className="md:sticky md:top-28 md:col-span-4 md:self-start">
+              <div className="md:col-span-4">
                 <Reveal>
                   <h2 className="text-[clamp(1.2rem,2.2vw,2rem)]">{item.title}</h2>
                   <p className="mt-5 max-w-[34ch] text-sand-soft">{item.text}</p>

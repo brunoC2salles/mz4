@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { copy } from "@/content/pt";
 import { site } from "@/lib/site";
-import { Immersive } from "@/components/Immersive";
+import { Home } from "@/components/Home";
 
 export const metadata: Metadata = {
   title: copy.home.seo.title,
@@ -26,7 +26,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <Immersive />
+      <Home />
     </>
   );
 }

@@ -5,6 +5,7 @@ import { LeadProvider } from "@/components/LeadProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollFx } from "@/components/ScrollFx";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
 import { copy } from "@/content/pt";
 
@@ -78,9 +79,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <LeadProvider>
+          <div aria-hidden className="wood-bg" />
           <Header />
-          <main>{children}</main>
-          <Footer />
+          <SmoothScroll>
+            <main>{children}</main>
+            <Footer />
+          </SmoothScroll>
           <ScrollFx />
         </LeadProvider>
       </body>

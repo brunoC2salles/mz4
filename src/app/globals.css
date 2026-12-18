@@ -20,7 +20,6 @@
 
 html {
   background: var(--color-ink);
-  scroll-behavior: smooth;
   overflow-x: clip;
 }
 
@@ -141,9 +140,6 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -217,4 +213,70 @@ details[open] .faq-plus {
 }
 @media (prefers-reduced-motion: reduce) {
   .rings[data-draw] path { stroke-dashoffset: 0; transition: none; }
+}
+
+/* Fundo único do site: linho com veio de madeira desenhado, fixo atrás de todas as seções */
+.wood-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-ink);
+  background-image: url("/textures/veio.svg");
+  background-size: cover;
+  background-position: center;
+  opacity: 1;
+}
+.wood-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-ink) 62%, transparent);
+}
+html,
+body {
+  background: transparent;
+}
+html {
+  background-color: var(--color-ink);
+}
+
+/* Título de abertura: aparece pela animação; se o script falhar, aparece sozinho em 3 s */
+.hero-title {
+  opacity: 0;
+  animation: show-fallback 0.01s 3s forwards;
+}
+@keyframes show-fallback {
+  to { opacity: 1; }
+}
+.home[data-static] .hero-title {
+  opacity: 1;
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-title { opacity: 1; animation: none; }
+}
+
+/* Palavra em contorno */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-ring);
+}
+
+/* Índice de peças: o nome rola para cima no hover */
+.roll {
+  display: block;
+  height: 1.15em;
+  overflow: hidden;
+}
+.roll-inner {
+  display: block;
+  transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.roll-arrow {
+  transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .roll-link:hover .roll-inner { transform: translateY(-50%); }
+  .roll-link:hover .roll-arrow { transform: translateX(8px); }
 }
