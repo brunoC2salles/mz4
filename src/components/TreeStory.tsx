@@ -76,7 +76,7 @@ export function TreeStory() {
       const q = gsap.utils.selector(el);
       const draw = (sel: string) =>
         q(sel).forEach((p) => {
-          const len = (p as SVGGeometryElement).getTotalLength();
+          const len = (p as unknown as SVGGeometryElement).getTotalLength();
           gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
         });
       draw(".ts-trunk path");
