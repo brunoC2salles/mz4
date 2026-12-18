@@ -1,0 +1,87 @@
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
+import "./globals.css";
+import { LeadProvider } from "@/components/LeadProvider";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { site } from "@/lib/site";
+import { copy } from "@/content/pt";
+
+const display = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = Manrope({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: copy.home.seo.title,
+  description: copy.home.seo.description,
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: site.name,
+    title: copy.home.seo.title,
+    description: copy.home.seo.description,
+    url: site.url,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: copy.home.seo.title,
+    description: copy.home.seo.description,
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0c0a08",
+  colorScheme: "dark",
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  legalName: site.company,
+  url: site.url,
+  email: site.email,
+  telephone: site.whatsappDisplay,
+  sameAs: [site.instagramUrl],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.zip,
+    addressCountry: "BR",
+  },
+  description: copy.home.seo.description,
+  slogan: copy.tagline,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <LeadProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </LeadProvider>
+      </body>
+    </html>
+  );
+}

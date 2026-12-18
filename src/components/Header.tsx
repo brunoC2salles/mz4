@@ -1,0 +1,168 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { copy } from "@/content/pt";
+import { useLead } from "./LeadProvider";
+
+const LANGS = [
+  { code: "PT", active: true },
+  { code: "EN", active: false },
+  { code: "ES", active: false },
+];
+
+export function Header() {
+  const t = copy.header;
+  const pathname = usePathname();
+  const { openLead } = useLead();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const items = [
+    { label: t.home, href: "/" },
+    { label: t.pieces, href: "/pecas" },
+  ];
+
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-500 ${
+          scrolled && !open ? "bg-ink/80 backdrop-blur-md" : "bg-transparent"
+        }`}
+      >
+        <div className="flex h-20 items-center justify-between px-6 md:px-10">
+          <Link
+            href="/"
+            aria-label={copy.brand}
+            className="font-serif text-2xl tracking-[0.08em] text-paper md:text-[1.7rem]"
+          >
+            MZ4 <span className="text-sand-soft">Ateliê</span>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? t.closeMenu : t.openMenu}
+            className="relative flex h-11 w-11 items-center justify-center"
+          >
+            <span
+              className={`absolute h-px w-7 bg-paper transition-transform duration-500 ${
+                open ? "translate-y-0 rotate-45" : "-translate-y-[5px]"
+              }`}
+            />
+            <span
+              className={`absolute h-px w-7 bg-paper transition-transform duration-500 ${
+                open ? "translate-y-0 -rotate-45" : "translate-y-[5px]"
+              }`}
+            />
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id="site-menu"
+            className="fixed inset-0 z-[55] flex flex-col justify-center bg-ink px-6 md:px-10"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <nav aria-label="Principal" className="container-x">
+              <ul className="space-y-2 md:space-y-4">
+                {items.map((item, i) => (
+                  <motion.li
+                    key={item.href}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <Link
+                      href={item.href}
+                      className={`block font-serif text-5xl leading-tight transition-colors md:text-7xl ${
+                        pathname === item.href ? "text-sand" : "text-paper hover:text-sand"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.li>
+                ))}
+                <motion.li
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      openLead();
+                    }}
+                    className="block max-w-[16ch] text-left font-serif text-5xl leading-tight text-paper transition-colors hover:text-sand md:max-w-none md:text-7xl"
+                  >
+                    {t.specialist}
+                  </button>
+                </motion.li>
+              </ul>
+
+              <motion.div
+                className="mt-14 flex items-center gap-6 border-t border-edge pt-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+              >
+                <span className="eyebrow">{t.language}</span>
+                <ul className="flex items-center gap-5 text-sm tracking-[0.2em]">
+                  {LANGS.map((lang) => (
+                    <li key={lang.code}>
+                      {lang.active ? (
+                        <span className="text-sand" aria-current="true">
+                          {lang.code}
+                        </span>
+                      ) : (
+                        <span
+                          className="cursor-not-allowed text-sand-dim"
+                          title={t.soon}
+                          aria-disabled="true"
+                        >
+                          {lang.code}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            </nav>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </>
+  );
+}
