@@ -28,7 +28,7 @@ export default function PecasPage() {
         <section
           key={item.slug}
           id={item.slug}
-          className="scroll-mt-24 border-t border-edge py-20 md:py-28"
+          className="scroll-mt-24 py-20 md:py-28"
         >
           <div className="container-x grid items-center gap-10 md:grid-cols-12 md:gap-16">
             <Reveal
@@ -38,7 +38,7 @@ export default function PecasPage() {
                 <Photo
                   src={images.categories[item.slug] ?? null}
                   alt={item.title}
-                  className="aspect-[4/3]"
+                  className="aspect-[4/3] md:scale-[1.12]"
                 />
               </div>
             </Reveal>

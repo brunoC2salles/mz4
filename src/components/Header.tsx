@@ -52,16 +52,23 @@ export function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-500 ${
-          scrolled && !open ? "bg-ink/80 backdrop-blur-md" : "bg-transparent"
+          scrolled && !open ? "bg-gradient-to-b from-ink/60 to-transparent" : "bg-transparent"
         }`}
       >
         <div className="flex h-20 items-center justify-between px-6 md:px-10">
           <Link
             href="/"
             aria-label={copy.brand}
-            className="font-serif text-2xl tracking-[0.08em] text-paper md:text-[1.7rem]"
+            className="block"
           >
-            MZ4 <span className="text-sand-soft">Ateliê</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-mz4-branco.png"
+              alt={copy.brand}
+              width={1014}
+              height={318}
+              className="h-8 w-auto md:h-10"
+            />
           </Link>
           <button
             type="button"

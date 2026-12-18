@@ -5,6 +5,8 @@ import { copy } from "@/content/pt";
 import { Rings } from "./Rings";
 import { OpenLeadButton } from "./OpenLeadButton";
 import Link from "next/link";
+import { images } from "@/content/images";
+import { Photo } from "./Photo";
 
 export function Hero() {
   const t = copy.home.hero;
@@ -12,13 +14,23 @@ export function Hero() {
   const words = t.h1.split(" ");
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden">
+      {images.hero ? (
+        <Photo
+          src={images.hero}
+          alt=""
+          fade="bottom"
+          priority
+          sizes="100vw"
+          className="absolute inset-0"
+        />
+      ) : null}
       <Rings className="pointer-events-none absolute -right-[18%] top-1/2 h-[120vmin] w-[120vmin] -translate-y-1/2 md:-right-[6%]" />
       <div
         aria-hidden
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(70% 60% at 20% 55%, rgba(12,10,8,0.2), rgba(12,10,8,0.85) 100%)",
+            "radial-gradient(70% 60% at 20% 55%, rgba(42,29,21,0.15), rgba(42,29,21,0.8) 100%)",
         }}
       />
       <div className="container-x relative z-10 pb-24 pt-32">

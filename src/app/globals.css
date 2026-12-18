@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0c0a08;
-  --color-ink-2: #12100d;
-  --color-surface: #1a1612;
-  --color-edge: #2b251e;
-  --color-sand: #d8c8ad;
-  --color-sand-soft: #b9aa91;
-  --color-sand-dim: #8a7e6c;
-  --color-paper: #efe6d5;
+  --color-ink: #2a1d15;
+  --color-ink-2: #34251b;
+  --color-surface: #3f2d21;
+  --color-edge: #55402f;
+  --color-sand: #e0cfb2;
+  --color-sand-soft: #c9b89c;
+  --color-sand-dim: #a08f77;
+  --color-paper: #f5ecdc;
 }
 
 @theme inline {
-  --font-serif: var(--font-display), ui-serif, Georgia, serif;
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-titulo), "Century Gothic", sans-serif;
+  --font-sans: "Century Gothic", CenturyGothic, "AppleGothic", var(--font-titulo), sans-serif;
 }
 
 html {
@@ -26,6 +26,7 @@ body {
   color: color-mix(in srgb, var(--color-paper) 88%, transparent);
   font-family: var(--font-sans);
   font-size: 1rem;
+  font-weight: 700;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -51,11 +52,11 @@ h1,
 h2,
 h3 {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 300;
   color: var(--color-paper);
   text-wrap: balance;
-  line-height: 1.08;
-  letter-spacing: -0.005em;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
 }
 
 p {

@@ -194,7 +194,7 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
                     name="consent"
                     type="checkbox"
                     aria-invalid={Boolean(errors.consent)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-[#d8c8ad]"
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#e0cfb2]"
                   />
                   <span>
                     {t.consentBefore}

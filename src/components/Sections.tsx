@@ -43,7 +43,7 @@ export function Essences() {
                 <Photo
                   src={srcs[i]}
                   alt={item.title}
-                  className="aspect-[4/5] md:aspect-[5/6]"
+                  className="aspect-[4/5] md:aspect-[5/6] md:scale-[1.08]"
                 />
                 <h3 className="mt-8 text-3xl md:text-4xl">{item.title}</h3>
                 <p className="mt-4 max-w-[38ch] text-sand-soft">{item.text}</p>
@@ -69,7 +69,7 @@ export function Pillars() {
                   <Photo
                     src={images.pillars[item.key]}
                     alt={item.title}
-                    className="aspect-[3/4]"
+                    className="aspect-[3/4] scale-[1.1]"
                     sizes="(min-width: 768px) 33vw, 100vw"
                   />
                   <p className="eyebrow mt-8">{String(i + 1).padStart(2, "0")}</p>

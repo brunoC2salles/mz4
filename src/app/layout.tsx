@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Jost } from "next/font/google";
 import "./globals.css";
 import { LeadProvider } from "@/components/LeadProvider";
 import { Header } from "@/components/Header";
@@ -7,17 +7,11 @@ import { Footer } from "@/components/Footer";
 import { site } from "@/lib/site";
 import { copy } from "@/content/pt";
 
-const display = Cormorant_Garamond({
+// Provisória: troque pela fonte do logo MZ4 quando o arquivo estiver no projeto.
+const titulo = Jost({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const body = Manrope({
-  subsets: ["latin"],
-  variable: "--font-body",
+  weight: ["300", "400", "700"],
+  variable: "--font-titulo",
   display: "swap",
 });
 
@@ -43,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0a08",
+  themeColor: "#2a1d15",
   colorScheme: "dark",
 };
 
@@ -70,7 +64,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${body.variable}`}>
+    <html lang="pt-BR" className={titulo.variable}>
       <body>
         <script
           type="application/ld+json"

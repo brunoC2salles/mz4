@@ -8,9 +8,14 @@ export function Footer() {
     <footer className="border-t border-edge bg-ink-2">
       <div className="container-x grid gap-10 py-14 text-sm text-sand-soft md:grid-cols-4">
         <div>
-          <p className="font-serif text-2xl tracking-[0.08em] text-paper">
-            MZ4 <span className="text-sand-soft">Ateliê</span>
-          </p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-mz4-branco.png"
+            alt={copy.brand}
+            width={1014}
+            height={318}
+            className="h-9 w-auto"
+          />
           <p className="mt-3 max-w-[22ch] text-sand-dim">{copy.tagline}</p>
         </div>
 
