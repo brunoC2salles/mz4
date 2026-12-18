@@ -52,7 +52,7 @@ export function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-500 ${
-          scrolled && !open ? "bg-gradient-to-b from-ink/60 to-transparent" : "bg-transparent"
+          scrolled && !open ? "bg-ink/90 backdrop-blur-md border-b border-edge" : "bg-transparent border-b border-transparent"
         }`}
       >
         <div className="flex h-20 items-center justify-between px-6 md:px-10">
@@ -63,7 +63,7 @@ export function Header() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logo-mz4-branco.png"
+              src="/logo-mz4-escuro.png"
               alt={copy.brand}
               width={1014}
               height={318}

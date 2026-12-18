@@ -1,28 +1,27 @@
 import Image from "next/image";
 
-/** Foto de detalhe sem moldura: as bordas dissolvem no fundo. Com parallax leve no scroll. */
-export function DetailImage({
+/**
+ * Foto da peça inteira, em proporção fixa, sem máscara nem ampliação além do necessário.
+ * As fotos atuais têm ~700 px: o layout limita a largura para não perder nitidez.
+ */
+export function Plate({
   src,
   alt,
-  fade = "soft",
+  ratio = "4 / 5",
+  sizes = "(min-width: 768px) 30vw, 88vw",
   className = "",
-  sizes = "(min-width: 768px) 50vw, 100vw",
   priority = false,
-  parallax = true,
 }: {
   src: string;
   alt: string;
-  fade?: "soft" | "left" | "right" | "bottom" | "y";
-  className?: string;
+  ratio?: string;
   sizes?: string;
+  className?: string;
   priority?: boolean;
-  parallax?: boolean;
 }) {
   return (
-    <div className={`overflow-hidden fade-${fade} ${className.includes("absolute") ? "" : "relative "}${className}`}>
-      <div className="absolute -inset-y-[8%] inset-x-0" data-parallax={parallax ? "" : undefined}>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
-      </div>
+    <div className={`relative overflow-hidden bg-surface ${className}`} style={{ aspectRatio: ratio }}>
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
     </div>
   );
 }

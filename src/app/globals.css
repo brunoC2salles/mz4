@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #1c130d;
-  --color-ink-2: #241910;
-  --color-surface: #2c1f15;
-  --color-edge: #3d2c1f;
-  --color-sand: #dccaa9;
-  --color-sand-soft: #c2ae8f;
-  --color-sand-dim: #8f7b64;
-  --color-paper: #f2e8d8;
+  /* Fundo linho e tons de madeira. Nomes mantidos: ink = fundo, paper = texto principal. */
+  --color-ink: #ebe4d8;
+  --color-ink-2: #e4dccd;
+  --color-surface: #ddd3c3;
+  --color-edge: #cdbfa9;
+  --color-sand: #2a1d14;
+  --color-sand-soft: #5e4c3e;
+  --color-sand-dim: #8a7563;
+  --color-paper: #2a1d14;
+  --color-ring: #8b5e3c;
 }
 
 @theme inline {
@@ -41,7 +43,7 @@ body::before {
   inset: 0;
   z-index: 70;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
 }
 
@@ -103,8 +105,12 @@ button {
   transition:
     background-color 0.35s ease,
     color 0.35s ease,
-    border-color 0.35s ease;
+    border-color 0.35s ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
   cursor: pointer;
+}
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -112,7 +118,7 @@ button {
   color: var(--color-ink);
 }
 .btn-primary:hover {
-  background: var(--color-paper);
+  background: #4a3424;
 }
 
 .btn-ghost {
@@ -134,46 +140,9 @@ button {
   );
 }
 
-@keyframes drift {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes line-grow {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  51% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
-
-.rings-drift {
-  animation: drift 360s linear infinite;
-}
-
-.scroll-line {
-  animation: line-grow 3.2s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .rings-drift,
-  .scroll-line {
-    animation: none;
   }
   *,
   *::before,
@@ -216,126 +185,36 @@ details[open] .faq-plus {
   border-bottom-color: var(--color-sand);
 }
 
-/* Peça recortada: sombra de contato no chão */
-.unused-piece-shadow {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: -2%;
-  height: 9%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
-  filter: blur(6px);
+
+/* Entrada do topo, ao carregar a página */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.rise {
+  animation: rise 800ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation-name: fade-in; animation-duration: 400ms; }
 }
 
-/* Foto de detalhe: bordas dissolvem no fundo */
-.fade-soft {
-  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+/* Anéis de crescimento: o traço se desenha uma vez quando entra na tela */
+.rings path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
 }
-.fade-left {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
-  mask-composite: intersect;
+.rings[data-draw] path {
+  stroke-dashoffset: 1;
 }
-.fade-right {
-  -webkit-mask-image: linear-gradient(to left, transparent, #000 35%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to left, transparent, #000 35%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
-  mask-composite: intersect;
+.rings[data-draw][data-in] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.23, 1, 0.32, 1);
+  transition-delay: calc(var(--i) * 45ms);
 }
-.fade-bottom {
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
-}
-
-/* Do tronco à peça */
-.ts-svg path,
-.ts-svg ellipse,
-.ts-svg line {
-  stroke-width: 1.8;
-}
-@media (max-width: 767px) {
-  .ts-svg path,
-  .ts-svg ellipse,
-  .ts-svg line {
-    stroke-width: 3;
-  }
-}
-.ts-chair,
-.ts-grain,
-.ts-fill,
-.ts-chip {
-  visibility: hidden;
-}
-.ts-cap {
-  visibility: hidden;
-}
-.ts-cap:first-child {
-  visibility: visible;
-}
-.tree-story[data-static] .ts-stage {
-  height: auto;
-  padding-block: 6rem;
-}
-.tree-story[data-static] .ts-trunk,
-.tree-story[data-static] .ts-saw {
-  display: none;
-}
-.tree-story[data-static] .ts-chair,
-.tree-story[data-static] .ts-grain,
-.tree-story[data-static] .ts-fill,
-.tree-story[data-static] .ts-shadow {
-  visibility: visible;
-  opacity: 1;
-}
-.tree-story[data-static] .ts-caps {
-  display: grid;
-  gap: 2.5rem;
-}
-.tree-story[data-static] .ts-cap {
-  position: static;
-  visibility: visible;
-}
-.ts-svg .ts-chair {
-  stroke-width: 2.6;
-}
-@media (max-width: 767px) {
-  .ts-svg .ts-chair {
-    stroke-width: 4;
-  }
-}
-.carousel-track {
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-.carousel-track::-webkit-scrollbar {
-  display: none;
-}
-.ts-svg .ts-bark {
-  stroke-width: 1;
-  stroke-opacity: 0.5;
-}
-.ts-svg .ts-grain path {
-  stroke-width: 1.2;
-  stroke-opacity: 0.75;
-}
-@media (max-width: 767px) {
-  .ts-svg .ts-bark {
-    stroke-width: 1.8;
-  }
-  .ts-svg .ts-grain path {
-    stroke-width: 2;
-  }
-}
-.fade-y {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-}
-@media (max-width: 767px) {
-  .fade-soft {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-  }
+@media (prefers-reduced-motion: reduce) {
+  .rings[data-draw] path { stroke-dashoffset: 0; transition: none; }
 }

@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import { copy } from "@/content/pt";
 import { site } from "@/lib/site";
 import { Hero } from "@/components/Hero";
-import { TreeStory } from "@/components/TreeStory";
 import {
   Closing,
   Essences,
   Faq,
   ForWho,
   Manifesto,
-  PiecesList,
+  PiecesGrid,
   Pillars,
   Process,
 } from "@/components/Sections";
@@ -39,11 +38,10 @@ export default function HomePage() {
       />
       <Hero />
       <Manifesto />
-      <TreeStory />
       <Essences />
       <Pillars />
       <ForWho />
-      <PiecesList />
+      <PiecesGrid />
       <Process />
       <Faq />
       <Closing title={copy.home.closing.title} text={copy.home.closing.text} />

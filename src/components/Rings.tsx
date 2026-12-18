@@ -1,56 +1,98 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
-/** Anéis de crescimento de um tronco, desenhados em linha fina. Decorativo. */
-function ringPath(i: number): string {
-  const cx = 500;
-  const cy = 500;
-  const base = 34 + i * 21;
-  const steps = 160;
-  let d = "";
-  for (let k = 0; k <= steps; k++) {
-    const a = (k / steps) * Math.PI * 2;
-    const wobble =
-      1 +
-      0.045 * Math.sin(3 * a + i * 0.7) +
-      0.028 * Math.sin(5 * a + i * 1.3) +
-      0.014 * Math.sin(9 * a + i * 0.4);
-    const r = base * wobble * (1 + i * 0.004);
-    const x = cx + r * Math.cos(a);
-    const y = cy + r * Math.sin(a) * 0.88;
-    d += `${k === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)} `;
+/**
+ * Anéis de crescimento de um tronco em traço marrom fino. Decorativo.
+ * O espaçamento entre anéis varia como na madeira real e o centro (medula) fica levemente deslocado.
+ */
+function buildRings(count: number, seed: number): { paths: string[]; box: string } {
+  let s = seed;
+  const rand = () => {
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+  const rings: string[] = [];
+  let radius = 14;
+  for (let i = 0; i < count; i++) {
+    radius += 9 + rand() * 16;
+    const cx = 500 - i * 1.6;
+    const cy = 500 + i * 1.1;
+    const p1 = rand() * 6;
+    const p2 = rand() * 6;
+    const p3 = rand() * 6;
+    const steps = 180;
+    let d = "";
+    for (let k = 0; k <= steps; k++) {
+      const a = (k / steps) * Math.PI * 2;
+      const wobble =
+        1 + 0.05 * Math.sin(2 * a + p1) + 0.03 * Math.sin(5 * a + p2) + 0.012 * Math.sin(11 * a + p3);
+      const r = radius * wobble;
+      d += `${k === 0 ? "M" : "L"}${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a) * 0.9).toFixed(1)} `;
+    }
+    rings.push(`${d}Z`);
   }
-  return `${d}Z`;
+  const half = radius * 1.12 + count * 1.6;
+  return { paths: rings, box: `${(500 - half).toFixed(0)} ${(500 - half).toFixed(0)} ${(half * 2).toFixed(0)} ${(half * 2).toFixed(0)}` };
 }
 
-const RINGS = Array.from({ length: 22 }, (_, i) => ringPath(i));
+export function Rings({
+  className = "",
+  count = 18,
+  seed = 7,
+  draw = true,
+}: {
+  className?: string;
+  count?: number;
+  seed?: number;
+  draw?: boolean;
+}) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [inView, setInView] = useState(false);
+  const { paths: rings, box } = buildRings(count, seed);
 
-export function Rings({ className = "" }: { className?: string }) {
-  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (!draw || !ref.current) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [draw]);
+
   return (
     <svg
-      viewBox="0 0 1000 1000"
+      ref={ref}
+      viewBox={box}
       fill="none"
       aria-hidden
-      className={className}
-      preserveAspectRatio="xMidYMid meet"
+      className={`rings pointer-events-none ${className}`}
+      data-draw={draw ? "" : undefined}
+      data-in={inView ? "" : undefined}
     >
-      <g className="rings-drift" style={{ transformOrigin: "500px 500px" }}>
-        {RINGS.map((d, i) => (
-          <motion.path
-            key={i}
-            d={d}
-            suppressHydrationWarning
-            stroke="#dccaa9"
-            strokeWidth={1}
-            vectorEffect="non-scaling-stroke"
-            initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 0.1 + (i % 4) * 0.045 }}
-            transition={{ duration: 2.6, delay: i * 0.08, ease: "easeOut" }}
-          />
-        ))}
-      </g>
+      {rings.map((d, i) => (
+        <path
+          key={i}
+          d={d}
+          pathLength={1}
+          stroke="var(--color-ring)"
+          strokeOpacity={0.35 + (i % 3) * 0.18}
+          strokeWidth={i % 5 === 4 ? 1.6 : 1}
+          vectorEffect="non-scaling-stroke"
+          style={{ ["--i" as string]: i }}
+        />
+      ))}
     </svg>
   );
+}
+
+/** Pequeno selo de anéis, usado como marcador ao lado de títulos e números. */
+export function RingMark({ className = "h-6 w-6" }: { className?: string }) {
+  return <Rings className={className} count={5} seed={3} draw={false} />;
 }

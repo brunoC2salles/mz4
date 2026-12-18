@@ -97,7 +97,7 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.3 }}
     >
       <div
-        className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+        className="absolute inset-0 bg-[#2a1d14]/55 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden
       />
@@ -194,7 +194,7 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
                     name="consent"
                     type="checkbox"
                     aria-invalid={Boolean(errors.consent)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-[#dccaa9]"
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#2a1d14]"
                   />
                   <span>
                     {t.consentBefore}

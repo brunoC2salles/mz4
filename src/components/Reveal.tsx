@@ -8,7 +8,7 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  y = 40,
+  y = 20,
 }: {
   children: ReactNode;
   className?: string;
