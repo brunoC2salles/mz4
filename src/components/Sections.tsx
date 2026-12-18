@@ -47,7 +47,7 @@ export function Essences() {
           {t.items.map((item, i) => (
             <Reveal key={item.title} delay={0.1 * i} className={i === 1 ? "md:mt-32" : ""}>
               <article>
-                <Plate src={imgs[i].src} alt={imgs[i].alt} sizes="(min-width: 768px) 34vw, 88vw" className="max-w-[460px]" />
+                <Plate src={imgs[i].src} alt={imgs[i].alt} sizes="(min-width: 768px) 34vw, 88vw" className="max-w-[400px]" />
                 <h3 className="mt-8 text-base md:text-lg">{item.title}</h3>
                 <p className="mt-4 max-w-[40ch] text-sand-soft">{item.text}</p>
               </article>
@@ -107,7 +107,7 @@ export function PiecesGrid() {
       <div className="container-x grid gap-14 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-4 md:sticky md:top-32 md:self-start">
           <Reveal>
-            <h2 className={`max-w-[14ch] ${h2}`}>{t.title}</h2>
+            <h2 className="text-[clamp(1.3rem,2.1vw,1.9rem)]">{t.title}</h2>
             <p className="mt-6 max-w-[30ch] text-sand-soft">{t.support}</p>
             <Link href="/pecas" className="btn btn-ghost mt-10">
               {copy.buttons.seeAllPieces}
@@ -142,7 +142,7 @@ export function Process() {
       <div className="container-x grid gap-14 md:grid-cols-12">
         <div className="md:sticky md:top-32 md:col-span-4 md:self-start">
           <Reveal>
-            <h2 className={`max-w-[12ch] ${h2}`}>{t.title}</h2>
+            <h2 className="text-[clamp(1.3rem,2.1vw,1.9rem)]">{t.title}</h2>
           </Reveal>
         </div>
         <ol className="md:col-span-7 md:col-start-6">
@@ -150,7 +150,7 @@ export function Process() {
             <li key={step.title} className="border-b border-edge py-7 first:pt-0">
               <Reveal delay={0.04 * i}>
                 <div className="flex gap-6">
-                  <span className="pt-1 font-serif text-xs text-ring">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="w-8 shrink-0 pt-1 font-serif text-xs text-ring">{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="text-sm md:text-base">{step.title}</h3>
                     <p className="mt-2 max-w-[40ch] text-sand-soft">{step.text}</p>
