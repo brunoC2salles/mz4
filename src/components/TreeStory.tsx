@@ -53,16 +53,15 @@ const BARK_A = bark(150, 450, 7, 9);
 const BARK_B = bark(450, 750, 19, 9);
 const BARK_C = bark(750, 1050, 31, 8);
 
-/** Cadeira esculpida em perfil: encosto ondulado, assento e base em curva. */
+/** Cadeira em S, de perfil: encosto, assento, apoio diagonal e base no chão. */
 const CHAIR =
-  "M540 212 C548 200 572 198 584 206 C592 212 594 226 592 240 C588 290 590 340 596 368 C600 382 612 388 628 388 C650 388 668 386 678 394 C688 402 686 418 674 424 C652 434 632 438 624 452 C616 470 622 500 640 520 C654 536 676 540 686 548 C694 556 690 566 676 566 L552 566 C536 566 528 556 530 540 C534 470 528 330 530 260 C531 236 532 222 540 212 Z";
+  "M534 216 C536 202 556 198 570 202 C582 206 586 218 585 232 L584 360 C584 374 592 382 606 382 L668 382 C686 382 694 394 692 410 C690 424 682 432 668 436 C648 444 636 462 624 484 L596 534 C592 542 598 546 606 546 L680 546 C698 546 704 560 698 568 C694 574 686 576 676 576 L560 576 C544 576 536 566 540 552 L572 480 C582 458 590 444 596 440 C600 438 598 436 590 436 L560 436 C544 436 534 428 534 412 Z";
 const GRAIN = [
-  "M548 228 C546 300 548 360 566 398 C580 428 600 452 604 500 C606 530 610 550 620 566",
-  "M562 224 C562 300 566 352 584 384 C600 410 636 412 664 404",
-  "M576 232 C578 300 580 348 598 372",
-  "M540 300 C540 380 548 440 560 480 C568 510 572 540 574 566",
-  "M600 468 C612 500 630 520 664 544",
-  "M556 280 C551 284 551 300 556 304 C561 300 561 284 556 280",
+  "M548 222 C548 300 550 360 560 398 C574 420 620 410 676 404",
+  "M566 216 C566 300 568 350 590 372 C610 392 640 394 670 392",
+  "M612 452 C600 480 584 510 566 554 C590 562 640 562 690 562",
+  "M640 446 C626 472 612 500 600 526",
+  "M552 280 C547 284 547 298 552 302 C557 298 557 284 552 280",
 ];
 
 function Face({ x }: { x: number }) {
@@ -110,6 +109,8 @@ export function TreeStory() {
       draw(".ts-chair");
       draw(".ts-grain path");
       gsap.set(q(".ts-body"), { opacity: 0 });
+      gsap.set(q(".ts-line"), { opacity: 0 });
+      gsap.set(q(".ts-grain"), { visibility: "visible" });
       gsap.set(q(".ts-chair, .ts-grain path"), { autoAlpha: 0 });
       gsap.set(q(".ts-fill"), { visibility: "visible" });
 
@@ -136,7 +137,8 @@ export function TreeStory() {
       };
 
       // 1. o tronco
-      tl.to(q(".ts-line"), { strokeDashoffset: 0, duration: 0.7, stagger: 0.008 }, 0)
+      tl.to(q(".ts-line"), { opacity: 1, duration: 0.05, stagger: 0.008 }, 0)
+        .to(q(".ts-line"), { strokeDashoffset: 0, duration: 0.7, stagger: 0.008 }, 0)
         .to(q(".ts-body"), { opacity: 1, duration: 0.3 }, 0.55);
       cap(0, 0.05);
       // 2. o corte
@@ -159,11 +161,12 @@ export function TreeStory() {
         .to(q(".ts-tool"), { autoAlpha: 1, duration: 0.1 }, 3.05)
         .to(q(".ts-tool"), {
           keyframes: [
-            { x: 690, y: 250, rotation: 30 },
-            { x: 680, y: 395, rotation: 55 },
-            { x: 630, y: 445, rotation: 20 },
-            { x: 684, y: 552, rotation: 70 },
-            { x: 600, y: 380, rotation: -10 },
+            { x: 700, y: 250, rotation: 30 },
+            { x: 694, y: 400, rotation: 60 },
+            { x: 640, y: 462, rotation: 25 },
+            { x: 600, y: 540, rotation: 10 },
+            { x: 702, y: 562, rotation: 70 },
+            { x: 572, y: 470, rotation: -15 },
             { x: 560, y: 230, rotation: 15 },
           ],
           duration: 0.85,
@@ -232,8 +235,8 @@ export function TreeStory() {
                 <stop offset="1" stopColor="#dccaa9" stopOpacity="0" />
               </radialGradient>
             </defs>
-            <circle className="ts-glow" cx={606} cy={390} r={260} fill="url(#ts-glow)" stroke="none" opacity={0} />
-            <ellipse className="ts-shadow" cx={608} cy={570} rx={110} ry={8} fill="#000" stroke="none" opacity={0} />
+            <circle className="ts-glow" cx={612} cy={392} r={200} fill="url(#ts-glow)" stroke="none" opacity={0} />
+            <ellipse className="ts-shadow" cx={616} cy={580} rx={100} ry={7} fill="#000" stroke="none" opacity={0} />
             <line className="ts-saw" x1={450} y1={272} x2={450} y2={488} strokeDasharray="6 8" />
             <line className="ts-saw" x1={750} y1={272} x2={750} y2={488} strokeDasharray="6 8" />
             <g className="ts-trunk">
