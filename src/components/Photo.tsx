@@ -12,7 +12,7 @@ export function DetailImage({
 }: {
   src: string;
   alt: string;
-  fade?: "soft" | "left" | "right" | "bottom";
+  fade?: "soft" | "left" | "right" | "bottom" | "y";
   className?: string;
   sizes?: string;
   priority?: boolean;

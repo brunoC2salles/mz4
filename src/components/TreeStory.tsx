@@ -198,7 +198,7 @@ export function TreeStory() {
 
   return (
     <section ref={root} id="do-tronco-a-peca" aria-labelledby="ts-title" className="tree-story relative">
-      <div className="ts-stage relative flex h-[100svh] flex-col overflow-hidden md:flex-row md:items-center">
+      <div className="ts-stage relative flex h-[100svh] flex-col overflow-hidden pt-20 md:flex-row md:items-center md:pt-0">
         <div className="relative z-10 order-2 flex-1 px-6 pb-10 md:order-1 md:w-[38%] md:flex-none md:pb-0 md:pl-[max(2.5rem,calc((100vw-76rem)/2))] md:pr-8">
           <h2 id="ts-title" className="sr-only">
             {t.title}
