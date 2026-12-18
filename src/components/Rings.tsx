@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
  * Anéis de crescimento de um tronco em traço marrom fino. Decorativo.
  * O espaçamento entre anéis varia como na madeira real e o centro (medula) fica levemente deslocado.
  */
-function buildRings(count: number, seed: number): { paths: string[]; box: string } {
+export function buildRings(count: number, seed: number): { paths: string[]; box: string } {
   let s = seed;
   const rand = () => {
     s = (s * 16807) % 2147483647;
