@@ -31,7 +31,7 @@ export function Linho() {
         <h1 className="proto-rise mx-auto max-w-6xl !text-[#2a1d14] text-[clamp(2.1rem,7vw,6.2rem)] leading-[1.08]" style={rise(0)}>
           Mobiliário
           <br />
-          com essência.
+          <span className="whitespace-nowrap">com essência.</span>
         </h1>
         <p className="proto-rise mx-auto mt-8 max-w-md text-base leading-relaxed text-[#6f5d4d] md:text-lg" style={rise(1)}>
           {h.hero.support}

@@ -23,10 +23,10 @@ export function Catalogo() {
 
       <section className="grid gap-12 px-6 py-14 md:grid-cols-12 md:gap-10 md:px-10 md:py-20">
         <div className="md:sticky md:top-10 md:col-span-4 md:self-start">
-          <h1 className="proto-rise !text-[#2a1d14] text-[clamp(1.7rem,3.2vw,2.8rem)] leading-[1.15]" style={rise(0)}>
+          <h1 className="proto-rise !text-[#2a1d14] text-[clamp(1.4rem,2.3vw,2rem)] leading-[1.15]" style={rise(0)}>
             Mobiliário
             <br />
-            com essência.
+            <span className="whitespace-nowrap">com essência.</span>
           </h1>
           <p className="proto-rise mt-6 max-w-sm leading-relaxed text-[#6f5d4d]" style={rise(1)}>
             {h.hero.support}

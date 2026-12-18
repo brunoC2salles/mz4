@@ -25,10 +25,10 @@ export function Galeria() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pt-12 pb-28 md:grid-cols-12 md:px-12 md:pt-20">
         <div className="md:col-span-6">
-          <h1 className="proto-rise text-[clamp(2rem,5.2vw,4.6rem)] leading-[1.1]" style={rise(0)}>
+          <h1 className="proto-rise text-[clamp(1.8rem,3.1vw,3rem)] leading-[1.1]" style={rise(0)}>
             Mobiliário
             <br />
-            com essência.
+            <span className="whitespace-nowrap">com essência.</span>
           </h1>
           <p className="proto-rise mt-8 max-w-md text-base leading-relaxed text-[#c2ae8f] md:text-lg" style={rise(1)}>
             {h.hero.support}
