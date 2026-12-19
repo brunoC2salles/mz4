@@ -14,8 +14,8 @@
 }
 
 @theme inline {
-  --font-serif: var(--font-titulo), "Century Gothic", sans-serif;
-  --font-sans: var(--font-texto), "Century Gothic", sans-serif;
+  --font-serif: var(--font-titulo), Georgia, serif;
+  --font-sans: var(--font-texto), "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
@@ -55,12 +55,24 @@ h1,
 h2,
 h3 {
   font-family: var(--font-serif);
-  font-weight: 400;
   color: var(--color-paper);
-  text-transform: uppercase;
   text-wrap: balance;
-  line-height: 1.22;
-  letter-spacing: 0.07em;
+}
+
+/* Títulos grandes: leves, bem juntos e com o desenho de letra feito para tamanho grande */
+h1,
+h2 {
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 144;
+}
+
+h3 {
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 24;
 }
 
 p {
@@ -220,18 +232,18 @@ details[open] .faq-plus {
   position: fixed;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
   background-color: var(--color-ink);
+}
+.wood-bg-layer {
+  position: absolute;
+  inset: -12% 0;
   background-image: url("/textures/veio.svg");
   background-size: cover;
   background-position: center;
-  opacity: 1;
-}
-.wood-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--color-ink) 62%, transparent);
+  opacity: 0.6;
+  will-change: transform;
 }
 html,
 body {
@@ -257,26 +269,58 @@ html {
   .hero-title { opacity: 1; animation: none; }
 }
 
-/* Palavra em contorno */
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--color-ring);
+/* Coleção: no celular, os nomes ficam empilhados na mesma célula e só o ativo aparece */
+@media (max-width: 767px) {
+  .col-list {
+    display: grid;
+  }
+  .col-list > li {
+    grid-area: 1 / 1;
+  }
 }
 
-/* Índice de peças: o nome rola para cima no hover */
-.roll {
+/* Aviso de rolagem na abertura */
+.scroll-cue {
+  position: relative;
   display: block;
-  height: 1.15em;
+  width: 1px;
+  height: 56px;
   overflow: hidden;
+  background: color-mix(in srgb, var(--color-sand) 18%, transparent);
 }
-.roll-inner {
-  display: block;
-  transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1);
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ring);
+  animation: cue 2.6s cubic-bezier(0.76, 0, 0.24, 1) infinite;
 }
-.roll-arrow {
-  transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1);
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  55%, 100% { transform: translateY(100%); }
 }
-@media (hover: hover) and (pointer: fine) {
-  .roll-link:hover .roll-inner { transform: translateY(-50%); }
-  .roll-link:hover .roll-arrow { transform: translateX(8px); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue::after { animation: none; }
+}
+
+/* Linha fina que separa as telas, sem peso visual */
+.hairline {
+  height: 1px;
+  background: color-mix(in srgb, var(--color-sand) 16%, transparent);
+}
+
+/* Texto que entra pela animação; se o script falhar, aparece sozinho em 3 s */
+.veil {
+  opacity: 0;
+  animation: unveil 0.01s 3s forwards;
+}
+@keyframes unveil {
+  to { opacity: 1; }
+}
+.home[data-static] .veil {
+  opacity: 1;
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .veil { opacity: 1; animation: none; }
 }

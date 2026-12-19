@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Questrial, Syncopate } from "next/font/google";
+import { Fraunces, Questrial } from "next/font/google";
 import "./globals.css";
 import { LeadProvider } from "@/components/LeadProvider";
 import { Header } from "@/components/Header";
@@ -9,9 +9,9 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
 import { copy } from "@/content/pt";
 
-const titulo = Syncopate({
+const titulo = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  axes: ["opsz"],
   variable: "--font-titulo",
   display: "swap",
 });
@@ -79,7 +79,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <LeadProvider>
-          <div aria-hidden className="wood-bg" />
+          <div aria-hidden className="wood-bg">
+            <div className="wood-bg-layer" />
+          </div>
           <Header />
           <SmoothScroll>
             <main>{children}</main>

@@ -24,7 +24,20 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       effects: true,
       smoothTouch: 0,
     });
-    return () => smoother.kill();
+    const veio = document.querySelector<HTMLElement>(".wood-bg-layer");
+    const deriva = veio
+      ? gsap.fromTo(
+          veio,
+          { yPercent: -5 },
+          { yPercent: 5, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 1 } },
+        )
+      : null;
+
+    return () => {
+      deriva?.scrollTrigger?.kill();
+      deriva?.kill();
+      smoother.kill();
+    };
   }, []);
 
   useEffect(() => {

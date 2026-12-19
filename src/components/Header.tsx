@@ -113,7 +113,7 @@ export function Header() {
                   >
                     <Link
                       href={item.href}
-                      className={`block font-serif text-2xl uppercase leading-tight tracking-[0.08em] transition-colors md:text-4xl ${
+                      className={`block font-serif text-3xl font-light leading-[1.1] tracking-[-0.02em] transition-colors md:text-6xl ${
                         pathname === item.href ? "text-sand" : "text-paper hover:text-sand"
                       }`}
                     >
@@ -132,7 +132,7 @@ export function Header() {
                       setOpen(false);
                       openLead();
                     }}
-                    className="block max-w-[18ch] text-left font-serif text-2xl uppercase leading-tight tracking-[0.08em] text-paper transition-colors hover:text-sand md:max-w-none md:text-4xl"
+                    className="block max-w-[18ch] text-left font-serif text-3xl font-light leading-[1.1] tracking-[-0.02em] text-paper transition-colors hover:text-sand md:max-w-none md:text-6xl"
                   >
                     {t.specialist}
                   </button>
