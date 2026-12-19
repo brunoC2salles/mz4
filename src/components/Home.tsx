@@ -456,14 +456,14 @@ export function Home() {
                 <li key={c.slug}>
                   <Link
                     href={`/pecas#${c.slug}`}
-                    className="col-nome block py-0.5 font-serif text-[clamp(1.9rem,3.2vw,2.6rem)] font-light leading-tight tracking-[-0.02em] text-paper transition-colors hover:text-ring md:py-1"
+                    className="col-nome block py-0.5 font-serif text-[clamp(1.9rem,min(3vw,5.2svh),2.5rem)] font-light leading-[1.15] tracking-[-0.02em] text-paper transition-colors hover:text-ring"
                   >
                     {c.title}
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/pecas" className="btn btn-ghost mt-8 self-start md:mt-12">
+            <Link href="/pecas" className="btn btn-ghost mt-8 self-start md:mt-10">
               {copy.buttons.seeAllPieces}
             </Link>
           </div>
