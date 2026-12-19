@@ -214,7 +214,7 @@ export function Home() {
           />
         </div>
         <div className="hero-copy container-x relative">
-          <h1 className="hero-title veil text-[clamp(2.7rem,9vw,9rem)]">
+          <h1 className="hero-title veil text-[12vw] md:text-[clamp(2.7rem,9vw,9rem)]">
             <span className="block">Mobiliário</span>
             <span className="block whitespace-nowrap">com essência.</span>
           </h1>
@@ -254,7 +254,7 @@ export function Home() {
       {/* Manifesto: 2 linhas no computador, 3 no celular */}
       <section className="py-14 md:py-20">
         <div className="container-x text-center font-serif font-light leading-[1.18] tracking-[-0.025em] text-paper">
-          <p className="manifesto text-[4.9vw] md:hidden">
+          <p className="manifesto text-[5.6vw] md:hidden">
             <span className="block whitespace-nowrap">Toda peça começa em um lugar.</span>
             <span className="block whitespace-nowrap">Nosso trabalho é respeitar a forma</span>
             <span className="block whitespace-nowrap">que o tempo deu a ela.</span>
