@@ -352,7 +352,7 @@ export function Home() {
         </div>
         <div className={`relative -mt-10 pb-6 md:mt-0 md:pb-0 md:pl-14 ${MARGEM} md:pl-14`}>
           <Eyebrow i={0}>A madeira</Eyebrow>
-          <h2 className="rv-lines mt-6 text-[11vw] md:whitespace-nowrap md:text-[min(4.9vw,5rem)]">{h.essences.items[0].title}</h2>
+          <h2 className="rv-lines mt-6 text-[11vw] md:whitespace-nowrap md:text-[min(4.5vw,4.6rem)]">{h.essences.items[0].title}</h2>
           <p className="rv mt-6 max-w-[38ch] text-lg text-sand-soft">{h.essences.items[0].text}</p>
           <dl className="ficha mt-12">
             {FICHA.map((f) => (
@@ -391,7 +391,7 @@ export function Home() {
         </div>
         <div className={`relative -mt-10 pb-6 md:order-1 md:mt-0 md:pb-0 md:pr-14 ${MARGEM} md:pr-14`}>
           <Eyebrow i={1}>O ofício</Eyebrow>
-          <h2 className="rv-lines mt-6 text-[11vw] md:whitespace-nowrap md:text-[min(4.9vw,5rem)]">{h.essences.items[1].title}</h2>
+          <h2 className="rv-lines mt-6 text-[11vw] md:whitespace-nowrap md:text-[min(4.5vw,4.6rem)]">{h.essences.items[1].title}</h2>
           <p className="rv mt-6 max-w-[38ch] text-lg text-sand-soft">{h.essences.items[1].text}</p>
           <Cota className="relative mt-12 w-full max-w-[28rem]" />
         </div>
