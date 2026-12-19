@@ -41,7 +41,7 @@ export function Home() {
         const fatias = gsap.utils.toArray<HTMLElement>(".fatia", tabua);
         const fendas = gsap.utils.toArray<HTMLElement>(".fenda", tabua);
 
-        gsap.from(".titulo .nw", { yPercent: 105, duration: 1.3, ease: "expo.out", stagger: 0.12 });
+        gsap.from(".titulo-marca .nw", { yPercent: 105, duration: 1.3, ease: "expo.out", stagger: 0.12 });
         gsap.from(tabua, { scaleX: 0, duration: 1.6, ease: "expo.inOut", transformOrigin: "left center", delay: 0.2 });
 
         /* As fatias se afastam só o quanto cabe na tela, e a tábua vai para o centro:
@@ -52,7 +52,7 @@ export function Home() {
         const caixa = tabua.getBoundingClientRect();
         const centro = vh / 2 - (caixa.top + alt / 2);
         const tl = gsap.timeline({ scrollTrigger: scrub(".abertura", "top top", "bottom bottom", 0.8) });
-        tl.to(".titulo", { yPercent: -18, opacity: 0.12, duration: 0.3 }, 0)
+        tl.to(".titulo-marca", { yPercent: -18, opacity: 0.12, duration: 0.3 }, 0)
           .to(tabua, { y: centro, duration: 0.5, ease: "power2.inOut" }, 0.05);
         fatias.forEach((f, i) =>
           tl.to(f, { y: (i - 2) * abre, rotate: (i - 2) * 0.6, duration: 0.5, ease: "power2.inOut" }, 0.05),
@@ -65,7 +65,10 @@ export function Home() {
         tl.to(fatias, { xPercent: (i: number) => (i % 2 ? 130 : -130), duration: 0.35, ease: "power2.in", stagger: 0.02 }, 0.75)
           .set(fatias, { autoAlpha: 0 }, 1.0)
           .to(fendas, { opacity: 0, duration: 0.2 }, 0.82)
-          .to(".titulo", { yPercent: 0, opacity: 1, duration: 0.3 }, 1.0)
+          /* depois da tábua, o MZ4 dá lugar à frase "Mobiliário com essência." */
+          .to(".titulo-marca", { opacity: 0, duration: 0.1 }, 0.9)
+          .set(".titulo-frase", { opacity: 1 }, 1.0)
+          .fromTo(".titulo-frase .nw", { yPercent: 105 }, { yPercent: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, 1.0)
           .set(tabua, { y: 0 }, 1.0)
           .to(".base", { opacity: 1, duration: 0.3 }, 1.05)
           /* a abertura fica completa na tela por um tempo antes do manifesto chegar */
@@ -109,11 +112,19 @@ export function Home() {
       <section className="abertura">
         <div className="palco">
           <div className="dentro">
-            <h1 className="titulo titulo-marca">
-              <span className="mascara" aria-hidden>
+            {/* Ao abrir: a marca. Depois da tábua: a frase, que é o título da página */}
+            <p className="titulo titulo-marca" aria-hidden>
+              <span className="mascara">
                 <span className="nw">MZ4</span>
               </span>
-              <span className="sr-only">MZ4 Ateliê, {copy.tagline.toLowerCase()}</span>
+            </p>
+            <h1 className="titulo titulo-frase">
+              <span className="mascara">
+                <span className="nw">Mobiliário</span>
+              </span>
+              <span className="mascara">
+                <span className="nw">com essência.</span>
+              </span>
             </h1>
             {/* A tábua já vem desenhada no HTML; a animação só move as fatias */}
             <div className="tabua" aria-hidden>

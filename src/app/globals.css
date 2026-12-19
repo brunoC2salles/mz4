@@ -258,6 +258,14 @@ button {
   font-size: min(36vw, 44svh);
   line-height: 0.86;
 }
+/* A frase ocupa o mesmo lugar do MZ4 e só aparece no fim da abertura */
+.titulo-frase {
+  position: absolute;
+  top: 12svh;
+  left: 4vw;
+  right: 4vw;
+  opacity: 0;
+}
 .tabua {
   position: absolute;
   left: 0;
@@ -791,7 +799,7 @@ button {
     background-position: center calc(-1 * ((113.75vw - 22svh) / 2 + var(--i) * 4.4svh));
   }
   .abertura .base {
-    top: calc(12svh + 55vw);
+    top: calc(12svh + 37vw);
     bottom: auto;
   }
   .principal dd {
