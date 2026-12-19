@@ -1,15 +1,24 @@
 import Link from "next/link";
 import { copy } from "@/content/pt";
+import { semViuva } from "@/components/semViuva";
 
 export default function NotFound() {
   const t = copy.notFound;
   return (
-    <section className="flex min-h-[100svh] items-center">
-      <div className="container-x pt-24">
-        <h1 className="max-w-[14ch] text-[clamp(1.8rem,4.6vw,3.8rem)]">{t.title}</h1>
-        <p className="mt-6 max-w-[32ch] text-lg text-sand-soft">{t.text}</p>
-        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <Link href="/" className="btn btn-primary">
+    <section className="noite flex min-h-[100svh] flex-col justify-end px-[4vw] pb-[8svh] pt-36">
+      <p className="rise disp text-[min(38vw,46svh)] leading-[0.78] text-carvalho" aria-hidden>
+        404
+      </p>
+      <h1 className="rise mt-8 max-w-[14ch] text-[clamp(2.8rem,7vw,7.4rem)] leading-[0.86]" style={{ animationDelay: "100ms" }}>
+        {semViuva(t.title)}
+      </h1>
+      <div
+        className="rise mt-10 flex flex-col gap-8 border-t-2 border-paper pt-8 md:flex-row md:items-end md:justify-between"
+        style={{ animationDelay: "200ms" }}
+      >
+        <p className="max-w-[40ch] text-lg text-sand-soft">{semViuva(t.text)}</p>
+        <div className="flex flex-col gap-2.5 sm:flex-row">
+          <Link href="/" className="btn btn-cheio">
             {copy.buttons.goHome}
           </Link>
           <Link href="/pecas" className="btn btn-ghost">
