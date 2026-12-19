@@ -118,7 +118,7 @@ export function Home() {
         <div className="palco">
           <div className="dentro">
             {/* Ao abrir: a marca. Depois da tábua: a frase, que é o título da página */}
-            <p className="titulo titulo-marca" aria-hidden>
+            <p className="titulo titulo-marca disp" aria-hidden>
               <span className="mascara">
                 <span className="nw">MZ4</span>
               </span>
