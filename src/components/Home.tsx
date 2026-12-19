@@ -41,16 +41,21 @@ export function Home() {
         const fatias = gsap.utils.toArray<HTMLElement>(".fatia", tabua);
         const fendas = gsap.utils.toArray<HTMLElement>(".fenda", tabua);
 
+        /* o MZ4 só aparece com a fonte certa já carregada (nunca na fonte reserva, mais larga) */
+        gsap.set(".titulo-marca", { visibility: "visible" });
         gsap.from(".titulo-marca .nw", { yPercent: 105, duration: 1.3, ease: "expo.out", stagger: 0.12 });
         gsap.from(tabua, { scaleX: 0, duration: 1.6, ease: "expo.inOut", transformOrigin: "left center", delay: 0.2 });
 
         /* As fatias se afastam só o quanto cabe na tela, e a tábua vai para o centro:
            as quatro frases ficam inteiras, também no celular */
-        const vh = window.innerHeight;
+        /* Medidas pela própria tela da abertura (não pela rolagem atual): a tábua aberta fica
+           centrada no espaço abaixo do cabeçalho e as fatias não passam por cima dele */
+        const palco = el.querySelector<HTMLElement>(".abertura .palco")!;
+        const TOPO = 96;
         const alt = tabua.offsetHeight;
-        const abre = Math.max(40, Math.min(0.14 * vh, (0.84 * vh - alt) / 4));
-        const caixa = tabua.getBoundingClientRect();
-        const centro = vh / 2 - (caixa.top + alt / 2);
+        const area = palco.clientHeight - TOPO;
+        const abre = Math.max(36, Math.min(0.14 * palco.clientHeight, (area * 0.9 - alt) / 4));
+        const centro = TOPO + area / 2 - (tabua.offsetTop + alt / 2);
         const tl = gsap.timeline({ scrollTrigger: scrub(".abertura", "top top", "bottom bottom", 0.8) });
         tl.to(".titulo-marca", { yPercent: -18, opacity: 0.12, duration: 0.3 }, 0)
           .to(tabua, { y: centro, duration: 0.5, ease: "power2.inOut" }, 0.05);

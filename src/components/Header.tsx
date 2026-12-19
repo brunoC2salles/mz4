@@ -64,7 +64,7 @@ export function Header() {
           claro && !open ? "text-tinta" : "text-paper"
         }`}
       >
-        <div className="flex h-20 items-center justify-between px-6 md:px-10">
+        <div className="flex h-20 items-center justify-between px-6 md:px-[4vw]">
           <Link
             href="/"
             aria-label={copy.brand}
@@ -76,7 +76,7 @@ export function Header() {
               alt={copy.brand}
               width={1014}
               height={318}
-              className="h-8 w-auto transition-[filter] duration-300 md:h-10"
+              className="h-7 w-auto transition-[filter] duration-300 md:h-8"
               style={{ filter: claro && !open ? "brightness(0.12)" : "none" }}
             />
           </Link>

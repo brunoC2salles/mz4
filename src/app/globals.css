@@ -253,8 +253,11 @@ button {
 .titulo > span {
   display: block;
 }
-/* Abertura da home: só a marca, bem grande */
+/* Abertura da home: só a marca, bem grande. Fica invisível até a fonte carregar;
+   se o script falhar, aparece sozinha em 3 s */
 .titulo-marca {
+  visibility: hidden;
+  animation: mostra-marca 0s 3s forwards;
   font-size: min(36vw, 44svh);
   line-height: 0.86;
 }
@@ -798,9 +801,25 @@ button {
   .abertura .fatia {
     background-position: center calc(-1 * ((113.75vw - 22svh) / 2 + var(--i) * 4.4svh));
   }
+  /* Fim da abertura no celular: frase, texto, botões e faixa centrados na tela */
+  .titulo-frase {
+    top: 20svh;
+  }
   .abertura .base {
-    top: calc(12svh + 37vw);
+    top: calc(20svh + 37vw);
     bottom: auto;
+  }
+  /* Painéis no celular: conteúdo centrado na altura, sem sobra embaixo */
+  .painel .dentro {
+    justify-content: center;
+    gap: 3svh;
+  }
+  .duas,
+  .atelie {
+    flex: 0 0 auto;
+  }
+  .duas {
+    gap: 5svh;
   }
   .principal dd {
     font-size: 42vw;
@@ -858,6 +877,11 @@ details > summary {
 }
 
 /* Entrada usada pelas páginas simples */
+@keyframes mostra-marca {
+  to {
+    visibility: visible;
+  }
+}
 @keyframes rise {
   from {
     opacity: 0;
