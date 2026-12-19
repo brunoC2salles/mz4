@@ -253,6 +253,11 @@ button {
 .titulo > span {
   display: block;
 }
+/* Abertura da home: só a marca, bem grande */
+.titulo-marca {
+  font-size: min(36vw, 44svh);
+  line-height: 0.86;
+}
 .tabua {
   position: absolute;
   left: 0;
@@ -772,6 +777,19 @@ button {
   }
   .titulo {
     font-size: 16.5vw;
+  }
+  /* Celular: a marca, a tábua e os textos ficam próximos, sem vão no meio */
+  .titulo-marca {
+    font-size: 44vw;
+  }
+  .abertura .tabua {
+    top: calc(12svh + 40vw);
+    height: 22svh;
+    transform: none;
+  }
+  .abertura .base {
+    top: calc(12svh + 44vw);
+    bottom: auto;
   }
   .principal dd {
     font-size: 42vw;
