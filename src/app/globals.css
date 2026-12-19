@@ -76,8 +76,16 @@ h3 {
   font-variation-settings: "opsz" 24;
 }
 
-p {
-  text-wrap: pretty;
+/* Regra da marca: nunca uma palavra sozinha na última linha */
+p,
+dd,
+dt,
+li,
+summary,
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 a,

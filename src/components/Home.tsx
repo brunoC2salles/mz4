@@ -234,18 +234,14 @@ export function Home() {
         });
 
         /* COLEÇÃO: a tela fica parada e a peça troca junto com o nome. */
-        const mm = gsap.matchMedia();
-        mm.add({ amplo: "(min-width: 768px)", estreito: "(max-width: 767px)" }, (c) => {
-          const amplo = Boolean(c.conditions?.amplo);
-          const nomes = gsap.utils.toArray<HTMLElement>(".col-nome");
-          const fotos = gsap.utils.toArray<HTMLElement>(".col-foto");
-          if (!nomes.length) return;
-          const apagado = amplo ? 0.18 : 0;
+        const nomes = gsap.utils.toArray<HTMLElement>(".col-nome");
+        const fotos = gsap.utils.toArray<HTMLElement>(".col-foto");
+        if (nomes.length) {
+          const apagado = window.innerWidth >= 768 ? 0.18 : 0;
           gsap.set(nomes, { opacity: apagado });
           gsap.set(nomes[0], { opacity: 1 });
           gsap.set(fotos, { autoAlpha: 0 });
           gsap.set(fotos[0], { autoAlpha: 1 });
-
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: ".colecao",
@@ -254,6 +250,7 @@ export function Home() {
               scrub: 0.5,
               pin: ".colecao-palco",
               anticipatePin: 1,
+              refreshPriority: 2,
             },
           });
           nomes.forEach((_, i) => {
@@ -263,7 +260,7 @@ export function Home() {
               .to(fotos[i - 1], { autoAlpha: 0, duration: 0.3 }, i - 1)
               .fromTo(fotos[i], { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.3 }, i - 1);
           });
-        });
+        }
 
         /* ENCOMENDA: as etapas passam na horizontal enquanto a página desce. */
         const trilho = el.querySelector<HTMLElement>(".etapas-trilho");
@@ -279,16 +276,21 @@ export function Home() {
               pin: ".etapas-palco",
               anticipatePin: 1,
               invalidateOnRefresh: true,
+              refreshPriority: 1,
             },
           });
         }
       }, el);
 
+      ScrollTrigger.sort();
       ScrollTrigger.refresh();
     });
+    const aoCarregar = () => ScrollTrigger.refresh();
+    window.addEventListener("load", aoCarregar);
 
     return () => {
       cancelled = true;
+      window.removeEventListener("load", aoCarregar);
       ctx?.revert();
     };
   }, []);
@@ -304,7 +306,7 @@ export function Home() {
           className="h-[58svh] md:order-2 md:h-[100svh]"
         />
         <div className={`hero-copy relative -mt-16 flex flex-col justify-end pb-12 md:order-1 md:mt-0 md:justify-center md:pb-0 ${MARGEM} md:pr-12`}>
-          <h1 className="hero-title veil text-[12.5vw] md:text-[clamp(2.8rem,6vw,6rem)]">
+          <h1 className="hero-title veil text-[13.5vw] md:text-[min(6.8vw,7rem)]">
             <span className="block">Mobiliário</span>
             <span className="block whitespace-nowrap">com essência.</span>
           </h1>
@@ -350,7 +352,7 @@ export function Home() {
         </div>
         <div className={`relative -mt-10 pb-6 md:mt-0 md:pb-0 md:pl-14 ${MARGEM} md:pl-14`}>
           <Eyebrow i={0}>A madeira</Eyebrow>
-          <h2 className="rv-lines mt-6 text-[clamp(2.2rem,4.4vw,4.2rem)]">{h.essences.items[0].title}</h2>
+          <h2 className="rv-lines mt-6 text-[11vw] md:whitespace-nowrap md:text-[min(4.9vw,5rem)]">{h.essences.items[0].title}</h2>
           <p className="rv mt-6 max-w-[38ch] text-lg text-sand-soft">{h.essences.items[0].text}</p>
           <dl className="ficha mt-12">
             {FICHA.map((f) => (
@@ -389,7 +391,7 @@ export function Home() {
         </div>
         <div className={`relative -mt-10 pb-6 md:order-1 md:mt-0 md:pb-0 md:pr-14 ${MARGEM} md:pr-14`}>
           <Eyebrow i={1}>O ofício</Eyebrow>
-          <h2 className="rv-lines mt-6 text-[clamp(2.2rem,4.4vw,4.2rem)]">{h.essences.items[1].title}</h2>
+          <h2 className="rv-lines mt-6 text-[11vw] md:whitespace-nowrap md:text-[min(4.9vw,5rem)]">{h.essences.items[1].title}</h2>
           <p className="rv mt-6 max-w-[38ch] text-lg text-sand-soft">{h.essences.items[1].text}</p>
           <Cota className="relative mt-12 w-full max-w-[28rem]" />
         </div>
@@ -420,11 +422,11 @@ export function Home() {
       {/* Para quem */}
       <section className="pb-24 md:pb-32">
         <div className="container-x text-center">
-          <h2 className="rv-lines mx-auto text-[clamp(2.2rem,5vw,5rem)]">
-            <span className="block">Para quem quer</span>
-            <span className="block">uma mobília única</span>
+          <h2 className="rv-lines mx-auto text-[10.5vw] md:whitespace-nowrap md:text-[min(5.6vw,5.6rem)]">
+            <span className="block md:inline">Para quem quer </span>
+            <span className="block md:inline">uma mobília única</span>
           </h2>
-          <p className="rv mx-auto mt-8 max-w-[28ch] text-xl text-sand-soft md:text-2xl">{h.forWho.text}</p>
+          <p className="rv mx-auto mt-8 text-xl text-sand-soft md:whitespace-nowrap md:text-2xl">{h.forWho.text}</p>
         </div>
       </section>
 
@@ -477,7 +479,7 @@ export function Home() {
             <p className="eyebrow">
               <span className="text-ring">(04)</span> A encomenda
             </p>
-            <h2 className="mt-6 text-[clamp(2.2rem,4.4vw,4.2rem)]">{h.process.title}</h2>
+            <h2 className="mt-6 text-[10.5vw] md:whitespace-nowrap md:text-[min(6vw,6rem)]">{h.process.title}</h2>
           </div>
           <div className="etapas-trilho mt-12 flex w-max gap-5 px-6 md:mt-16 md:gap-8 md:pl-[max(1.5rem,calc((100vw-76rem)/2))]">
             {h.process.steps.map((step, i) => (
@@ -501,11 +503,11 @@ export function Home() {
       {/* Dúvidas */}
       <section className="py-20 md:py-28">
         <div className="container-x grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
+          <div className="md:col-span-12">
             <Eyebrow i={4}>Dúvidas</Eyebrow>
-            <h2 className="rv-lines mt-6 text-[clamp(2.2rem,4.4vw,4.2rem)]">{h.faq.title}</h2>
+            <h2 className="rv-lines mt-6 text-[11vw] md:whitespace-nowrap md:text-[min(6vw,6rem)]">{h.faq.title}</h2>
           </div>
-          <div className="md:col-span-7 md:col-start-6">
+          <div className="md:col-span-8 md:col-start-5">
             {h.faq.items.map((item) => (
               <details key={item.q} className="rv border-b border-edge py-6 first:border-t">
                 <summary className="flex items-center justify-between gap-6 text-lg text-paper">
@@ -525,9 +527,9 @@ export function Home() {
       <section className="py-24 md:py-32">
         <div className="container-x text-center">
           <Cota className="relative mx-auto mb-14 w-[min(100%,34rem)]" />
-          <h2 className="rv-lines mx-auto text-[clamp(2.2rem,5vw,5rem)]">
-            <span className="block">Conte o que o</span>
-            <span className="block whitespace-nowrap">seu espaço pede</span>
+          <h2 className="rv-lines mx-auto text-[10.5vw] md:whitespace-nowrap md:text-[min(5.6vw,5.6rem)]">
+            <span className="block md:inline">Conte o que o </span>
+            <span className="block whitespace-nowrap md:inline">seu espaço pede</span>
           </h2>
           <p className="rv mx-auto mt-8 max-w-[34ch] text-lg text-sand-soft">{h.closing.text}</p>
           <div className="rv mt-10">
