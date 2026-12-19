@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -38,32 +38,8 @@ export function Home() {
       ctx = gsap.context(() => {
         /* ABERTURA: o título sobe e a tábua se estende; rolando, ela se abre em fatias */
         const tabua = el.querySelector<HTMLElement>(".tabua")!;
-        tabua.innerHTML = "";
-        const N = 5;
-        const alt = tabua.offsetHeight;
-        const hFatia = alt / N;
-        const imgH = window.innerWidth * 1.3 * (700 / 800);
-        const topo = (imgH - alt) * 0.5;
-        const fatias: HTMLElement[] = [];
-        const fendas: HTMLElement[] = [];
-        for (let i = 0; i < N; i++) {
-          const f = document.createElement("div");
-          f.className = "fatia";
-          f.style.top = `${i * hFatia}px`;
-          f.style.height = `${hFatia + 1}px`;
-          f.style.backgroundPosition = `center ${-(topo + i * hFatia)}px`;
-          tabua.appendChild(f);
-          fatias.push(f);
-        }
-        FRASES.forEach((t, i) => {
-          const d = document.createElement("div");
-          d.className = "fenda disp";
-          d.textContent = t;
-          d.style.top = `${(i + 0.5) * hFatia}px`;
-          d.style.height = `${hFatia}px`;
-          tabua.appendChild(d);
-          fendas.push(d);
-        });
+        const fatias = gsap.utils.toArray<HTMLElement>(".fatia", tabua);
+        const fendas = gsap.utils.toArray<HTMLElement>(".fenda", tabua);
 
         gsap.from(".titulo .nw", { yPercent: 105, duration: 1.3, ease: "expo.out", stagger: 0.12 });
         gsap.from(tabua, { scaleX: 0, duration: 1.6, ease: "expo.inOut", transformOrigin: "left center", delay: 0.2 });
@@ -129,7 +105,17 @@ export function Home() {
                 <span className="nw">com essência.</span>
               </span>
             </h1>
-            <div className="tabua" aria-hidden />
+            {/* A tábua já vem desenhada no HTML; a animação só move as fatias */}
+            <div className="tabua" aria-hidden>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="fatia" style={{ "--i": i } as CSSProperties} />
+              ))}
+              {FRASES.map((f, i) => (
+                <div key={f} className="fenda disp" style={{ "--i": i } as CSSProperties}>
+                  {f}
+                </div>
+              ))}
+            </div>
             <div className="base">
               <div className="linha">
                 <p className="suave">{semViuva(h.hero.support)}</p>

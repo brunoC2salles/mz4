@@ -49,7 +49,10 @@ export const viewport: Viewport = {
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "FurnitureStore",
+  logo: `${site.url}/logo-mz4-claro.png`,
+  image: `${site.url}/opengraph-image.jpg`,
+  areaServed: ["BR", "PT", "ES"],
   name: site.name,
   legalName: site.company,
   url: site.url,
