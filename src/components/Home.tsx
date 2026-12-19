@@ -21,6 +21,13 @@ const FATOS = [
   { alvo: 25, sufixo: "", rotulo: "Anos envolvidos com construção" },
 ];
 
+/** Ficha técnica, com frases que já estão no site. */
+const FICHA = [
+  { rotulo: "Madeira", valor: "Nativa e sustentável" },
+  { rotulo: "Feitio", valor: "À mão, do primeiro traço ao último acabamento" },
+  { rotulo: "Produção", valor: "Sob encomenda" },
+];
+
 /** Uma foto por categoria. Trocar o arquivo mantendo o nome atualiza o site. */
 const CAPA: Record<string, string | null> = {
   poltronas: "/images/produtos/poltronas-1.jpg",
@@ -33,11 +40,45 @@ const CAPA: Record<string, string | null> = {
   moveis: null,
 };
 
+/** Margem lateral igual à do container, para o texto alinhar com o resto do site. */
+const MARGEM = "px-6 md:px-[max(1.5rem,calc((100vw-76rem)/2))]";
+
 function Eyebrow({ i, children }: { i: number; children: React.ReactNode }) {
   return (
     <p className="eyebrow rv">
       <span className="text-ring">({num(i)})</span> {children}
     </p>
+  );
+}
+
+/** Linha de cota a lápis: traço fino com as duas marcas de ponta, como num projeto de marcenaria. */
+function Cota({ vertical = false, className = "" }: { vertical?: boolean; className?: string }) {
+  return (
+    <div aria-hidden className={`cota ${vertical ? "cota-v" : "cota-h"} ${className}`}>
+      <i />
+      <i />
+    </div>
+  );
+}
+
+/** Marca de esquadro, usada como separador na faixa de categorias. */
+function Marca() {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className="h-[0.32em] w-[0.32em] shrink-0 text-ring" fill="none">
+      <path d="M12 0v24M0 12h24" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="12" cy="12" r="5" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+/** Foto em meia tela: ocupa metade da largura, colada na borda, e desliza com a rolagem. */
+function Meia({ src, alt, lado, className = "" }: { src: string; alt: string; lado: "esq" | "dir"; className?: string }) {
+  return (
+    <div className={`meia meia-${lado} relative overflow-hidden ${className}`}>
+      <div className="solta absolute inset-x-0 -inset-y-[10%]">
+        <Image src={src} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+      </div>
+    </div>
   );
 }
 
@@ -48,10 +89,6 @@ export function Home() {
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.dataset.static = "";
-      return;
-    }
 
     let ctx: gsap.Context | undefined;
     let cancelled = false;
@@ -60,28 +97,94 @@ export function Home() {
       if (cancelled) return;
 
       ctx = gsap.context(() => {
-        /* ABERTURA ao carregar: a cadeira acende no escuro e o título sobe linha a linha. */
+        /* ABERTURA ao carregar: a cadeira acende no escuro, o título sobe e a cota se traça. */
         const titulo = SplitText.create(".hero-title", { type: "lines", mask: "lines" });
         gsap.set(".veil", { opacity: 1 });
         gsap
           .timeline({ delay: 0.1 })
-          .fromTo(".hero-img", { filter: "brightness(0)", "--f": "50%" }, { filter: "brightness(0.9)", "--f": "22%", duration: 2.4, ease: "power2.out" }, 0)
+          .fromTo(
+            ".hero .solta",
+            { filter: "brightness(0)", scale: 1.18 },
+            { filter: "brightness(0.95)", scale: 1.04, duration: 2.6, ease: "power2.out" },
+            0,
+          )
           .from(titulo.lines, { yPercent: 110, duration: 1.5, ease: "expo.out", stagger: 0.12 }, 0.35)
-          .from(".hero-line", { scaleX: 0, duration: 1.6, ease: "power3.inOut" }, 0.8)
+          .from(".hero .cota", { scaleX: 0, duration: 1.6, ease: "power3.inOut" }, 0.8)
           .from(".hero-foot > *", { y: 24, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.1 }, 1.1);
 
-        /* ABERTURA ao rolar: o título sobe e a cadeira se aproxima e volta ao escuro. */
         gsap
           .timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } })
-          .to(".hero-copy", { yPercent: -18, opacity: 0, ease: "none" }, 0)
-          .to(".hero-img", { scale: 1.12, yPercent: 8, filter: "brightness(0.3)", ease: "none" }, 0);
+          .to(".hero-copy", { yPercent: -14, opacity: 0.25, ease: "none" }, 0)
+          .to(".hero .solta", { yPercent: 9, filter: "brightness(0.35)", ease: "none" }, 0);
+
+        /* Fotos em meia tela: deslizam junto com a página, com zoom leve, e acendem ao chegar. */
+        gsap.utils.toArray<HTMLElement>(".meia").forEach((node) => {
+          const solta = node.querySelector(".solta");
+          if (!solta || node.closest(".hero")) return;
+          gsap.fromTo(
+            solta,
+            { yPercent: -7, scale: 1.14 },
+            { yPercent: 7, scale: 1, ease: "none", scrollTrigger: { trigger: node, start: "top bottom", end: "bottom top", scrub: true } },
+          );
+          gsap.fromTo(
+            solta,
+            { filter: "brightness(0.12)" },
+            { filter: "brightness(0.95)", ease: "none", scrollTrigger: { trigger: node, start: "top 92%", end: "top 30%", scrub: 0.5 } },
+          );
+        });
+
+        /* Faixa de categorias: corre na horizontal no ritmo da rolagem. */
+        const faixa = el.querySelector<HTMLElement>(".faixa-trilho");
+        if (faixa) {
+          gsap.fromTo(
+            faixa,
+            { xPercent: 0 },
+            { xPercent: -50, ease: "none", scrollTrigger: { trigger: ".faixa", start: "top bottom", end: "bottom top", scrub: 0.6 } },
+          );
+        }
+
+        /* Palavra gigante: a madeira corre por dentro das letras e acende. */
+        gsap.fromTo(
+          ".palavra",
+          { "--py": "0%", scale: 0.94 },
+          { "--py": "100%", scale: 1, ease: "none", scrollTrigger: { trigger: ".palavra", start: "top bottom", end: "bottom top", scrub: true } },
+        );
+        gsap.fromTo(
+          ".palavra",
+          { filter: "brightness(0.25)" },
+          { filter: "brightness(1.1)", ease: "none", scrollTrigger: { trigger: ".palavra", start: "top 95%", end: "center 55%", scrub: 0.5 } },
+        );
+
+        /* Cotas a lápis se traçam enquanto a seção chega. */
+        gsap.utils.toArray<HTMLElement>(".cota").forEach((node) => {
+          if (node.closest(".hero")) return;
+          const vertical = node.classList.contains("cota-v");
+          gsap.fromTo(
+            node,
+            vertical ? { scaleY: 0 } : { scaleX: 0 },
+            {
+              ...(vertical ? { scaleY: 1 } : { scaleX: 1 }),
+              ease: "none",
+              scrollTrigger: { trigger: node.parentElement, start: "top 85%", end: "top 25%", scrub: 0.5 },
+            },
+          );
+        });
+
+        /* Réguas dos números: as marcas aparecem da esquerda para a direita. */
+        gsap.utils.toArray<HTMLElement>(".regua").forEach((node) => {
+          gsap.fromTo(
+            node,
+            { clipPath: "inset(0 100% 0 0)" },
+            { clipPath: "inset(0 0% 0 0)", ease: "none", scrollTrigger: { trigger: node, start: "top 92%", end: "top 55%", scrub: 0.5 } },
+          );
+        });
 
         /* Todo bloco de texto se revela acompanhando a rolagem (e volta a sumir se subir). */
         gsap.utils.toArray<HTMLElement>(".rv").forEach((node) => {
           gsap.fromTo(
             node,
-            { opacity: 0, y: 46 },
-            { opacity: 1, y: 0, ease: "none", scrollTrigger: { trigger: node, start: "top 96%", end: "top 66%", scrub: 0.4 } },
+            { opacity: 0, y: 40 },
+            { opacity: 1, y: 0, ease: "none", scrollTrigger: { trigger: node, start: "top 96%", end: "top 68%", scrub: 0.4 } },
           );
         });
 
@@ -95,13 +198,13 @@ export function Home() {
           );
         });
 
-        /* Fotos: acendem e se abrem no escuro enquanto a seção chega. */
-        gsap.utils.toArray<HTMLElement>(".lamp").forEach((node) => {
-          const img = node.querySelector("img");
-          gsap
-            .timeline({ scrollTrigger: { trigger: node, start: "top 95%", end: "center 50%", scrub: 0.5 } })
-            .fromTo(node, { "--f": "50%" }, { "--f": "22%", ease: "none" }, 0)
-            .fromTo(img, { filter: "brightness(0.15) sepia(0.18)", scale: 1.25 }, { filter: "brightness(0.95) sepia(0.18)", scale: 1, ease: "none" }, 0);
+        /* Linhas da ficha técnica se desenham. */
+        gsap.utils.toArray<HTMLElement>(".draw").forEach((node) => {
+          gsap.fromTo(
+            node,
+            { scaleX: 0 },
+            { scaleX: 1, ease: "none", scrollTrigger: { trigger: node, start: "top 95%", end: "top 70%", scrub: 0.4 } },
+          );
         });
 
         /* Manifesto: as palavras acendem uma a uma, no ritmo da leitura. */
@@ -111,15 +214,6 @@ export function Home() {
             s.words,
             { opacity: 0.08 },
             { opacity: 1, stagger: 0.2, ease: "none", scrollTrigger: { trigger: node, start: "top 85%", end: "bottom 50%", scrub: 0.4 } },
-          );
-        });
-
-        /* Linhas finas que se desenham com a rolagem. */
-        gsap.utils.toArray<HTMLElement>(".draw").forEach((node) => {
-          gsap.fromTo(
-            node,
-            { scaleX: 0 },
-            { scaleX: 1, ease: "none", scrollTrigger: { trigger: node, start: "top 95%", end: "top 65%", scrub: 0.4 } },
           );
         });
 
@@ -139,7 +233,7 @@ export function Home() {
           });
         });
 
-        /* COLEÇÃO: a tela fica parada e a peça acende junto com o nome. */
+        /* COLEÇÃO: a tela fica parada e a peça troca junto com o nome. */
         const mm = gsap.matchMedia();
         mm.add({ amplo: "(min-width: 768px)", estreito: "(max-width: 767px)" }, (c) => {
           const amplo = Boolean(c.conditions?.amplo);
@@ -201,27 +295,23 @@ export function Home() {
 
   return (
     <div ref={root} className="home">
-      {/* Abertura */}
-      <section className="hero relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-28 md:pb-16">
-        <div className="hero-img dissolve absolute right-[-22vw] top-[6svh] aspect-[569/1124] h-[78svh] opacity-60 sm:right-[-6vw] sm:opacity-80 md:right-[4vw] md:top-[7svh] md:h-[86svh] md:opacity-100">
-          <Image
-            src="/images/produtos/cadeiras-2.jpg"
-            alt="Cadeira esculpida em madeira nativa"
-            fill
-            priority
-            sizes="(min-width: 768px) 44svh, 60vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="hero-copy container-x relative">
-          <h1 className="hero-title veil text-[12vw] md:text-[clamp(2.7rem,9vw,9rem)]">
+      {/* Abertura: texto de um lado, cadeira em meia tela do outro */}
+      <section className="hero relative grid min-h-[100svh] md:grid-cols-2">
+        <Meia
+          src="/images/produtos/cadeiras-2.jpg"
+          alt="Cadeira esculpida em madeira nativa"
+          lado="dir"
+          className="h-[58svh] md:order-2 md:h-[100svh]"
+        />
+        <div className={`hero-copy relative -mt-16 flex flex-col justify-end pb-12 md:order-1 md:mt-0 md:justify-center md:pb-0 ${MARGEM} md:pr-12`}>
+          <h1 className="hero-title veil text-[12.5vw] md:text-[clamp(2.8rem,6vw,6rem)]">
             <span className="block">Mobiliário</span>
             <span className="block whitespace-nowrap">com essência.</span>
           </h1>
-          <div className="hero-line mt-10 h-px origin-left bg-paper/25 md:mt-12" />
-          <div className="hero-foot mt-8 grid gap-8 md:grid-cols-12 md:items-end">
-            <p className="max-w-[34ch] text-sand-soft md:col-span-5">{h.hero.support}</p>
-            <div className="flex flex-col gap-3 sm:flex-row md:col-span-6 md:col-start-7 md:justify-end">
+          <Cota className="relative mt-10 w-full md:mt-12" />
+          <div className="hero-foot mt-8 flex flex-col gap-8">
+            <p className="max-w-[36ch] text-sand-soft">{h.hero.support}</p>
+            <div className="flex flex-col gap-3 sm:flex-row">
               <Link href="/pecas" className="btn btn-primary">
                 {copy.buttons.seePieces}
               </Link>
@@ -231,28 +321,53 @@ export function Home() {
         </div>
       </section>
 
-      {/* A madeira */}
-      <section className="relative overflow-hidden py-12 md:py-16">
-        <div className="lamp dissolve relative aspect-[8/7] w-full md:absolute md:left-[-6vw] md:top-1/2 md:w-[58vw] md:max-w-[920px] md:-translate-y-1/2">
-          <Image
-            src="/images/detalhes/tabua.jpg"
-            alt="Veio aberto de uma peça em madeira nativa"
-            fill
-            sizes="(min-width: 768px) 58vw, 100vw"
-            className="object-cover"
-          />
+      {/* Faixa de categorias que corre com a rolagem */}
+      <section className="faixa overflow-hidden border-y border-edge py-6 md:py-8" aria-label="Categorias">
+        <div className="faixa-trilho flex w-max items-center whitespace-nowrap font-serif text-[clamp(2.2rem,6vw,5.4rem)] font-light leading-none tracking-[-0.02em] text-paper">
+          {[0, 1].map((copia) => (
+            <div key={copia} className="flex items-center" aria-hidden={copia === 1}>
+              {cats.map((c) => (
+                <span key={c.slug} className="flex items-center">
+                  <span className="px-[0.45em]">{c.title}</span>
+                  <Marca />
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
-        <div className="container-x relative grid md:min-h-[66svh] md:grid-cols-12 md:items-center">
-          <div className="-mt-10 md:col-span-4 md:col-start-9 md:mt-0">
-            <Eyebrow i={0}>A madeira</Eyebrow>
-            <h2 className="rv-lines mt-6 text-[clamp(1.8rem,3.4vw,3.2rem)]">{h.essences.items[0].title}</h2>
-            <p className="rv mt-5 text-sand-soft">{h.essences.items[0].text}</p>
-          </div>
+      </section>
+
+      {/* Palavra gigante com a madeira por dentro das letras */}
+      <section className="overflow-hidden py-14 md:py-20" aria-hidden>
+        <p className="palavra mx-auto w-fit whitespace-nowrap font-serif leading-[0.86]">Essência</p>
+      </section>
+
+      {/* A madeira: foto à esquerda, texto e ficha técnica à direita */}
+      <section className="relative grid items-center md:grid-cols-2">
+        <div className="relative">
+          <Meia src="/images/detalhes/tabua.jpg" alt="Veio aberto de uma peça em madeira nativa" lado="esq" className="h-[62svh] md:h-[96svh]" />
+          <Cota vertical className="absolute right-4 top-[12%] h-[76%] md:right-6" />
+        </div>
+        <div className={`relative -mt-10 pb-6 md:mt-0 md:pb-0 md:pl-14 ${MARGEM} md:pl-14`}>
+          <Eyebrow i={0}>A madeira</Eyebrow>
+          <h2 className="rv-lines mt-6 text-[clamp(2.2rem,4.4vw,4.2rem)]">{h.essences.items[0].title}</h2>
+          <p className="rv mt-6 max-w-[38ch] text-lg text-sand-soft">{h.essences.items[0].text}</p>
+          <dl className="ficha mt-12">
+            {FICHA.map((f) => (
+              <div key={f.rotulo}>
+                <div className="draw h-px origin-left bg-paper/20" />
+                <div className="rv grid grid-cols-[7.5rem_1fr] gap-4 py-4">
+                  <dt className="eyebrow pt-1">{f.rotulo}</dt>
+                  <dd className="text-paper">{f.valor}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       {/* Manifesto: 2 linhas no computador, 3 no celular */}
-      <section className="py-14 md:py-20">
+      <section className="py-24 md:py-32">
         <div className="container-x text-center font-serif font-light leading-[1.18] tracking-[-0.025em] text-paper">
           <p className="manifesto text-[5.6vw] md:hidden">
             <span className="block whitespace-nowrap">Toda peça começa em um lugar.</span>
@@ -266,42 +381,36 @@ export function Home() {
         </div>
       </section>
 
-      {/* O ofício */}
-      <section className="relative overflow-hidden py-12 md:py-16">
-        <div className="lamp dissolve relative mx-auto aspect-[419/560] w-[86vw] max-w-[420px] md:absolute md:right-[6vw] md:top-1/2 md:w-[30vw] md:max-w-[460px] md:-translate-y-1/2">
-          <Image
-            src="/images/detalhes/veio-cadeira.jpg"
-            alt="Encosto de uma cadeira esculpida à mão, com o veio aparente"
-            fill
-            sizes="(min-width: 768px) 30vw, 86vw"
-            className="object-cover"
-          />
+      {/* O ofício: texto à esquerda, foto à direita */}
+      <section className="relative grid items-center md:grid-cols-2">
+        <div className="relative md:order-2">
+          <Meia src="/images/detalhes/veio-cadeira.jpg" alt="Encosto de uma cadeira esculpida à mão, com o veio aparente" lado="dir" className="h-[62svh] md:h-[96svh]" />
+          <Cota className="absolute bottom-6 left-[12%] w-[76%]" />
         </div>
-        <div className="container-x relative grid md:min-h-[66svh] md:grid-cols-12 md:items-center">
-          <div className="-mt-10 md:col-span-5 md:mt-0">
-            <Eyebrow i={1}>O ofício</Eyebrow>
-            <h2 className="rv-lines mt-6 text-[clamp(1.8rem,3.4vw,3.2rem)]">{h.essences.items[1].title}</h2>
-            <p className="rv mt-5 max-w-[34ch] text-sand-soft">{h.essences.items[1].text}</p>
-          </div>
+        <div className={`relative -mt-10 pb-6 md:order-1 md:mt-0 md:pb-0 md:pr-14 ${MARGEM} md:pr-14`}>
+          <Eyebrow i={1}>O ofício</Eyebrow>
+          <h2 className="rv-lines mt-6 text-[clamp(2.2rem,4.4vw,4.2rem)]">{h.essences.items[1].title}</h2>
+          <p className="rv mt-6 max-w-[38ch] text-lg text-sand-soft">{h.essences.items[1].text}</p>
+          <Cota className="relative mt-12 w-full max-w-[28rem]" />
         </div>
       </section>
 
-      {/* O ateliê em números */}
-      <section className="py-14 md:py-20">
+      {/* O ateliê em números, sobre réguas */}
+      <section className="py-24 md:py-32">
         <div className="container-x">
           <Eyebrow i={2}>O ateliê</Eyebrow>
-          <dl className="mt-12 grid gap-12 md:mt-16 md:grid-cols-3 md:gap-10">
+          <dl className="mt-12 grid gap-14 md:mt-16 md:grid-cols-3 md:gap-10">
             {FATOS.map((f) => (
               <div key={f.rotulo}>
-                <div className="draw h-px origin-left bg-paper/20" />
+                <div className="regua" aria-hidden />
                 <dd
-                  className="conta rv mt-7 font-serif text-[clamp(3.6rem,9vw,8rem)] font-light leading-[0.9] tracking-[-0.04em] text-paper"
+                  className="conta rv mt-8 font-serif text-[clamp(4rem,10vw,9rem)] font-light leading-[0.9] tracking-[-0.04em] text-paper"
                   data-alvo={f.alvo}
                 >
                   <span>{f.alvo}</span>
                   {f.sufixo}
                 </dd>
-                <dt className="rv mt-5 max-w-[20ch] text-sand-soft">{f.rotulo}</dt>
+                <dt className="rv mt-5 max-w-[20ch] text-lg text-sand-soft">{f.rotulo}</dt>
               </div>
             ))}
           </dl>
@@ -309,9 +418,9 @@ export function Home() {
       </section>
 
       {/* Para quem */}
-      <section className="py-14 md:py-20">
+      <section className="pb-24 md:pb-32">
         <div className="container-x text-center">
-          <h2 className="rv-lines mx-auto text-[clamp(1.9rem,5.4vw,5.4rem)]">
+          <h2 className="rv-lines mx-auto text-[clamp(2.2rem,5vw,5rem)]">
             <span className="block">Para quem quer</span>
             <span className="block">uma mobília única</span>
           </h2>
@@ -319,49 +428,44 @@ export function Home() {
         </div>
       </section>
 
-      {/* A coleção */}
+      {/* A coleção: lista à esquerda, peça em meia tela à direita */}
       <section className="colecao">
-        <div className="colecao-palco flex h-[100svh] items-center overflow-hidden py-20">
-          <div className="container-x grid w-full gap-6 md:grid-cols-12 md:items-center md:gap-10">
-            <div className="order-2 md:order-1 md:col-span-5">
-              <p className="eyebrow">
-                <span className="text-ring">(04)</span> A coleção
-              </p>
-              <ul className="col-list mt-5 md:mt-10">
-                {cats.map((c) => (
-                  <li key={c.slug}>
-                    <Link
-                      href={`/pecas#${c.slug}`}
-                      className="col-nome block py-0.5 font-serif text-[clamp(1.7rem,3vw,2.2rem)] font-light leading-tight tracking-[-0.02em] text-paper transition-colors hover:text-ring md:py-1"
-                    >
-                      {c.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/pecas" className="btn btn-ghost mt-8 md:mt-12">
-                {copy.buttons.seeAllPieces}
-              </Link>
-            </div>
-
-            <div className="order-1 md:order-2 md:col-span-7">
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] md:max-w-[580px]">
-                {cats.map((c) => {
-                  const capa = CAPA[c.slug];
-                  return (
-                    <div key={c.slug} className="col-foto dissolve absolute inset-0">
-                      {capa ? (
-                        <Image src={capa} alt={c.title} fill loading="eager" sizes="(min-width: 768px) 580px, 90vw" className="object-cover" />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center">
-                          <span className="eyebrow">Sob encomenda</span>
-                        </div>
-                      )}
+        <div className="colecao-palco grid h-[100svh] overflow-hidden md:grid-cols-2">
+          <div className="relative h-[44svh] md:order-2 md:h-full">
+            {cats.map((c) => {
+              const capa = CAPA[c.slug];
+              return (
+                <div key={c.slug} className="col-foto meia meia-dir absolute inset-0">
+                  {capa ? (
+                    <Image src={capa} alt={c.title} fill loading="eager" sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center">
+                      <span className="eyebrow">Sob encomenda</span>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <div className={`flex flex-col justify-center pb-8 md:order-1 md:pb-0 ${MARGEM} md:pr-12`}>
+            <p className="eyebrow">
+              <span className="text-ring">(03)</span> A coleção
+            </p>
+            <ul className="col-list mt-5 md:mt-10">
+              {cats.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={`/pecas#${c.slug}`}
+                    className="col-nome block py-0.5 font-serif text-[clamp(1.9rem,3.2vw,2.6rem)] font-light leading-tight tracking-[-0.02em] text-paper transition-colors hover:text-ring md:py-1"
+                  >
+                    {c.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/pecas" className="btn btn-ghost mt-8 self-start md:mt-12">
+              {copy.buttons.seeAllPieces}
+            </Link>
           </div>
         </div>
       </section>
@@ -371,9 +475,9 @@ export function Home() {
         <div className="etapas-palco flex h-[100svh] flex-col justify-center overflow-hidden">
           <div className="container-x">
             <p className="eyebrow">
-              <span className="text-ring">(05)</span> A encomenda
+              <span className="text-ring">(04)</span> A encomenda
             </p>
-            <h2 className="mt-6 text-[clamp(1.8rem,3.4vw,3.2rem)]">{h.process.title}</h2>
+            <h2 className="mt-6 text-[clamp(2.2rem,4.4vw,4.2rem)]">{h.process.title}</h2>
           </div>
           <div className="etapas-trilho mt-12 flex w-max gap-5 px-6 md:mt-16 md:gap-8 md:pl-[max(1.5rem,calc((100vw-76rem)/2))]">
             {h.process.steps.map((step, i) => (
@@ -395,11 +499,11 @@ export function Home() {
       </section>
 
       {/* Dúvidas */}
-      <section className="py-14 md:py-20">
+      <section className="py-20 md:py-28">
         <div className="container-x grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Eyebrow i={5}>Dúvidas</Eyebrow>
-            <h2 className="rv-lines mt-6 text-[clamp(1.8rem,3.4vw,3.2rem)]">{h.faq.title}</h2>
+            <Eyebrow i={4}>Dúvidas</Eyebrow>
+            <h2 className="rv-lines mt-6 text-[clamp(2.2rem,4.4vw,4.2rem)]">{h.faq.title}</h2>
           </div>
           <div className="md:col-span-7 md:col-start-6">
             {h.faq.items.map((item) => (
@@ -418,13 +522,14 @@ export function Home() {
       </section>
 
       {/* O convite */}
-      <section className="py-24 md:py-36">
+      <section className="py-24 md:py-32">
         <div className="container-x text-center">
-          <h2 className="rv-lines mx-auto text-[clamp(1.8rem,4.6vw,4.4rem)]">
+          <Cota className="relative mx-auto mb-14 w-[min(100%,34rem)]" />
+          <h2 className="rv-lines mx-auto text-[clamp(2.2rem,5vw,5rem)]">
             <span className="block">Conte o que o</span>
             <span className="block whitespace-nowrap">seu espaço pede</span>
           </h2>
-          <p className="rv mx-auto mt-8 max-w-[34ch] text-sand-soft">{h.closing.text}</p>
+          <p className="rv mx-auto mt-8 max-w-[34ch] text-lg text-sand-soft">{h.closing.text}</p>
           <div className="rv mt-10">
             <OpenLeadButton className="btn btn-primary">{copy.buttons.specialist}</OpenLeadButton>
           </div>
