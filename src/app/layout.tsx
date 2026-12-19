@@ -12,7 +12,8 @@ const display = Big_Shoulders({
   subsets: ["latin"],
   axes: ["opsz"],
   variable: "--font-display",
-  display: "swap",
+  /* "block": o título gigante não aparece por um instante numa fonte reserva, mais larga */
+  display: "block",
 });
 
 const texto = Archivo({
