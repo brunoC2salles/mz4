@@ -333,11 +333,20 @@ html {
   .veil { opacity: 1; animation: none; }
 }
 
-/* Foto que se dissolve no fundo: o centro fica nítido e as bordas somem no escuro.
-   --a e --b são animados com a rolagem para a foto "abrir". */
+/* Foto que se dissolve no fundo: esfumado retangular suave nas quatro bordas.
+   --f é a largura do esfumado; a rolagem anima de 50% (fechada) até 24% (aberta). */
 .dissolve {
-  --a: 52%;
-  --b: 100%;
-  -webkit-mask-image: radial-gradient(closest-side, #000 var(--a), transparent var(--b));
-  mask-image: radial-gradient(closest-side, #000 var(--a), transparent var(--b));
+  --f: 24%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
+  mask-composite: intersect;
+}
+/* Leve tom quente: o cinza do chão das fotos não esfria o fundo escuro */
+.dissolve img {
+  filter: sepia(0.18);
 }

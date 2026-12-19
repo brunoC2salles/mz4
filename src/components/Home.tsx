@@ -65,7 +65,7 @@ export function Home() {
         gsap.set(".veil", { opacity: 1 });
         gsap
           .timeline({ delay: 0.1 })
-          .fromTo(".hero-img", { filter: "brightness(0)", "--a": "0%", "--b": "18%" }, { filter: "brightness(0.85)", "--a": "48%", "--b": "100%", duration: 2.4, ease: "power2.out" }, 0)
+          .fromTo(".hero-img", { filter: "brightness(0)", "--f": "50%" }, { filter: "brightness(0.9)", "--f": "22%", duration: 2.4, ease: "power2.out" }, 0)
           .from(titulo.lines, { yPercent: 110, duration: 1.5, ease: "expo.out", stagger: 0.12 }, 0.35)
           .from(".hero-line", { scaleX: 0, duration: 1.6, ease: "power3.inOut" }, 0.8)
           .from(".hero-foot > *", { y: 24, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.1 }, 1.1);
@@ -74,7 +74,7 @@ export function Home() {
         gsap
           .timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } })
           .to(".hero-copy", { yPercent: -18, opacity: 0, ease: "none" }, 0)
-          .to(".hero-img", { scale: 1.12, yPercent: 8, filter: "brightness(0.25)", ease: "none" }, 0);
+          .to(".hero-img", { scale: 1.12, yPercent: 8, filter: "brightness(0.3)", ease: "none" }, 0);
 
         /* Todo bloco de texto se revela acompanhando a rolagem (e volta a sumir se subir). */
         gsap.utils.toArray<HTMLElement>(".rv").forEach((node) => {
@@ -100,8 +100,8 @@ export function Home() {
           const img = node.querySelector("img");
           gsap
             .timeline({ scrollTrigger: { trigger: node, start: "top 95%", end: "center 50%", scrub: 0.5 } })
-            .fromTo(node, { "--a": "0%", "--b": "22%" }, { "--a": "50%", "--b": "100%", ease: "none" }, 0)
-            .fromTo(img, { filter: "brightness(0.15)", scale: 1.25 }, { filter: "brightness(0.9)", scale: 1, ease: "none" }, 0);
+            .fromTo(node, { "--f": "50%" }, { "--f": "22%", ease: "none" }, 0)
+            .fromTo(img, { filter: "brightness(0.15) sepia(0.18)", scale: 1.25 }, { filter: "brightness(0.95) sepia(0.18)", scale: 1, ease: "none" }, 0);
         });
 
         /* Manifesto: as palavras acendem uma a uma, no ritmo da leitura. */
@@ -166,8 +166,8 @@ export function Home() {
             if (i === 0) return;
             tl.to(nomes[i - 1], { opacity: apagado, duration: 0.3 }, i - 1)
               .to(nomes[i], { opacity: 1, duration: 0.3 }, i - 1)
-              .to(fotos[i - 1], { autoAlpha: 0, filter: "brightness(0.2)", duration: 0.3 }, i - 1)
-              .fromTo(fotos[i], { autoAlpha: 0, filter: "brightness(0.2)", scale: 1.08 }, { autoAlpha: 1, filter: "brightness(1)", scale: 1, duration: 0.3 }, i - 1);
+              .to(fotos[i - 1], { autoAlpha: 0, duration: 0.3 }, i - 1)
+              .fromTo(fotos[i], { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.3 }, i - 1);
           });
         });
 
@@ -232,7 +232,7 @@ export function Home() {
       </section>
 
       {/* A madeira */}
-      <section className="relative overflow-hidden py-16 md:py-24">
+      <section className="relative overflow-hidden py-12 md:py-16">
         <div className="lamp dissolve relative aspect-[8/7] w-full md:absolute md:left-[-6vw] md:top-1/2 md:w-[58vw] md:max-w-[920px] md:-translate-y-1/2">
           <Image
             src="/images/detalhes/tabua.jpg"
@@ -242,7 +242,7 @@ export function Home() {
             className="object-cover"
           />
         </div>
-        <div className="container-x relative grid md:min-h-[78svh] md:grid-cols-12 md:items-center">
+        <div className="container-x relative grid md:min-h-[66svh] md:grid-cols-12 md:items-center">
           <div className="-mt-10 md:col-span-4 md:col-start-9 md:mt-0">
             <Eyebrow i={0}>A madeira</Eyebrow>
             <h2 className="rv-lines mt-6 text-[clamp(1.8rem,3.4vw,3.2rem)]">{h.essences.items[0].title}</h2>
@@ -252,7 +252,7 @@ export function Home() {
       </section>
 
       {/* Manifesto: 2 linhas no computador, 3 no celular */}
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-20">
         <div className="container-x text-center font-serif font-light leading-[1.18] tracking-[-0.025em] text-paper">
           <p className="manifesto text-[4.9vw] md:hidden">
             <span className="block whitespace-nowrap">Toda peça começa em um lugar.</span>
@@ -267,17 +267,17 @@ export function Home() {
       </section>
 
       {/* O ofício */}
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <div className="lamp dissolve relative mx-auto aspect-[720/1040] w-[86vw] max-w-[460px] md:absolute md:right-[2vw] md:top-1/2 md:w-[36vw] md:max-w-[560px] md:-translate-y-1/2">
+      <section className="relative overflow-hidden py-12 md:py-16">
+        <div className="lamp dissolve relative mx-auto aspect-[419/560] w-[86vw] max-w-[420px] md:absolute md:right-[6vw] md:top-1/2 md:w-[30vw] md:max-w-[460px] md:-translate-y-1/2">
           <Image
-            src="/images/detalhes/raiz.jpg"
-            alt="Detalhe de uma raiz esculpida à mão"
+            src="/images/detalhes/veio-cadeira.jpg"
+            alt="Encosto de uma cadeira esculpida à mão, com o veio aparente"
             fill
-            sizes="(min-width: 768px) 36vw, 86vw"
+            sizes="(min-width: 768px) 30vw, 86vw"
             className="object-cover"
           />
         </div>
-        <div className="container-x relative grid md:min-h-[82svh] md:grid-cols-12 md:items-center">
+        <div className="container-x relative grid md:min-h-[66svh] md:grid-cols-12 md:items-center">
           <div className="-mt-10 md:col-span-5 md:mt-0">
             <Eyebrow i={1}>O ofício</Eyebrow>
             <h2 className="rv-lines mt-6 text-[clamp(1.8rem,3.4vw,3.2rem)]">{h.essences.items[1].title}</h2>
@@ -287,7 +287,7 @@ export function Home() {
       </section>
 
       {/* O ateliê em números */}
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-20">
         <div className="container-x">
           <Eyebrow i={2}>O ateliê</Eyebrow>
           <dl className="mt-12 grid gap-12 md:mt-16 md:grid-cols-3 md:gap-10">
@@ -309,7 +309,7 @@ export function Home() {
       </section>
 
       {/* Para quem */}
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-20">
         <div className="container-x text-center">
           <h2 className="rv-lines mx-auto text-[clamp(1.9rem,5.4vw,5.4rem)]">
             <span className="block">Para quem quer</span>
@@ -332,7 +332,7 @@ export function Home() {
                   <li key={c.slug}>
                     <Link
                       href={`/pecas#${c.slug}`}
-                      className="col-nome block py-1 font-serif text-[clamp(1.7rem,4.4vw,2.7rem)] font-light leading-tight tracking-[-0.02em] text-paper transition-colors hover:text-ring md:py-1.5"
+                      className="col-nome block py-0.5 font-serif text-[clamp(1.7rem,3vw,2.2rem)] font-light leading-tight tracking-[-0.02em] text-paper transition-colors hover:text-ring md:py-1"
                     >
                       {c.title}
                     </Link>
@@ -351,7 +351,7 @@ export function Home() {
                   return (
                     <div key={c.slug} className="col-foto dissolve absolute inset-0">
                       {capa ? (
-                        <Image src={capa} alt={c.title} fill sizes="(min-width: 768px) 580px, 90vw" className="object-cover" />
+                        <Image src={capa} alt={c.title} fill loading="eager" sizes="(min-width: 768px) 580px, 90vw" className="object-cover" />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center">
                           <span className="eyebrow">Sob encomenda</span>
@@ -379,7 +379,7 @@ export function Home() {
             {h.process.steps.map((step, i) => (
               <article
                 key={step.title}
-                className="flex h-[40svh] w-[76vw] flex-col justify-between border-t border-edge pt-7 sm:w-[46vw] md:h-[44svh] md:w-[25vw] md:pt-9"
+                className="flex w-[76vw] flex-col gap-14 border-t border-edge pt-7 sm:w-[46vw] md:w-[25vw] md:gap-20 md:pt-9"
               >
                 <span className="font-serif text-[clamp(2.8rem,5vw,4.6rem)] font-light leading-none tracking-[-0.03em] text-ring">
                   {num(i)}
@@ -395,7 +395,7 @@ export function Home() {
       </section>
 
       {/* Dúvidas */}
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-20">
         <div className="container-x grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
             <Eyebrow i={5}>Dúvidas</Eyebrow>
