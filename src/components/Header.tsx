@@ -18,16 +18,25 @@ export function Header() {
   const pathname = usePathname();
   const { openLead } = useLead();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [claro, setClaro] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    /* Sobre painéis claros (carvalho) o logo e o menu ficam escuros */
+    const onScroll = () => {
+      const pilha = document.elementsFromPoint(window.innerWidth / 2, 40);
+      const sob = pilha.find((n) => !n.closest("header"));
+      setClaro(Boolean(sob?.closest('[data-tom="claro"]')));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -51,8 +60,8 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-500 ${
-          scrolled && !open ? "bg-ink/90 backdrop-blur-md border-b border-edge" : "bg-transparent border-b border-transparent"
+        className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-300 ${
+          claro && !open ? "text-tinta" : "text-paper"
         }`}
       >
         <div className="flex h-20 items-center justify-between px-6 md:px-10">
@@ -67,7 +76,8 @@ export function Header() {
               alt={copy.brand}
               width={1014}
               height={318}
-              className="h-8 w-auto md:h-10"
+              className="h-8 w-auto transition-[filter] duration-300 md:h-10"
+              style={{ filter: claro && !open ? "brightness(0.12)" : "none" }}
             />
           </Link>
           <button
@@ -79,12 +89,12 @@ export function Header() {
             className="relative flex h-11 w-11 items-center justify-center"
           >
             <span
-              className={`absolute h-px w-7 bg-paper transition-transform duration-500 ${
+              className={`absolute h-px w-7 bg-current transition-transform duration-500 ${
                 open ? "translate-y-0 rotate-45" : "-translate-y-[5px]"
               }`}
             />
             <span
-              className={`absolute h-px w-7 bg-paper transition-transform duration-500 ${
+              className={`absolute h-px w-7 bg-current transition-transform duration-500 ${
                 open ? "translate-y-0 -rotate-45" : "translate-y-[5px]"
               }`}
             />
@@ -113,8 +123,8 @@ export function Header() {
                   >
                     <Link
                       href={item.href}
-                      className={`block font-serif text-3xl font-light leading-[1.1] tracking-[-0.02em] transition-colors md:text-6xl ${
-                        pathname === item.href ? "text-sand" : "text-paper hover:text-sand"
+                      className={`block disp text-5xl leading-[0.95] transition-colors md:text-8xl ${
+                        pathname === item.href ? "text-carvalho" : "text-paper hover:text-carvalho"
                       }`}
                     >
                       {item.label}
@@ -132,7 +142,7 @@ export function Header() {
                       setOpen(false);
                       openLead();
                     }}
-                    className="block max-w-[18ch] text-left font-serif text-3xl font-light leading-[1.1] tracking-[-0.02em] text-paper transition-colors hover:text-sand md:max-w-none md:text-6xl"
+                    className="block max-w-[18ch] text-left disp text-5xl leading-[0.95] text-paper transition-colors hover:text-carvalho md:max-w-none md:text-8xl"
                   >
                     {t.specialist}
                   </button>

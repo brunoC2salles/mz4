@@ -1,24 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Questrial } from "next/font/google";
+import { Archivo, Big_Shoulders } from "next/font/google";
 import "./globals.css";
 import { LeadProvider } from "@/components/LeadProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollFx } from "@/components/ScrollFx";
-import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
 import { copy } from "@/content/pt";
 
-const titulo = Fraunces({
+const display = Big_Shoulders({
   subsets: ["latin"],
   axes: ["opsz"],
-  variable: "--font-titulo",
+  variable: "--font-display",
   display: "swap",
 });
 
-const texto = Questrial({
+const texto = Archivo({
   subsets: ["latin"],
-  weight: "400",
   variable: "--font-texto",
   display: "swap",
 });
@@ -45,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1a120c",
+  themeColor: "#080605",
   colorScheme: "dark",
 };
 
@@ -72,21 +70,16 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${titulo.variable} ${texto.variable}`}>
+    <html lang="pt-BR" className={`${display.variable} ${texto.variable}`}>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <LeadProvider>
-          <div aria-hidden className="wood-bg">
-            <div className="wood-bg-layer" />
-          </div>
           <Header />
-          <SmoothScroll>
-            <main>{children}</main>
-            <Footer />
-          </SmoothScroll>
+          <main>{children}</main>
+          <Footer />
           <ScrollFx />
         </LeadProvider>
       </body>

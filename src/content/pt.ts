@@ -103,7 +103,7 @@ export const copy = {
       support: "Enviamos para todo o Brasil, Portugal e Espanha. Frete a combinar.",
     },
     process: {
-      title: "Como funciona a encomenda",
+      title: "Como funciona o pedido",
       steps: [
         { title: "Sessão com o especialista", text: "Conversamos sobre o seu espaço e o que ele pede." },
         { title: "Visita do especialista", text: "Quando necessário." },
@@ -194,6 +194,10 @@ export const copy = {
         text: "Projetos sob medida para o seu espaço, desenhados a partir da conversa com o especialista.",
       },
     ],
+    empty: {
+      title: "Sob encomenda",
+      text: "Cada projeto nasce da conversa com o especialista.",
+    },
     cta: {
       title: "Vamos conversar sobre a sua peça",
       text: "Fale com o nosso especialista e conte o que o seu espaço pede.",
