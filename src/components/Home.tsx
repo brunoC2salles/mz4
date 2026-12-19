@@ -57,7 +57,7 @@ export function Home() {
           .to(".titulo", { yPercent: 0, opacity: 1, duration: 0.3 }, 1.0)
           .to(".base", { opacity: 1, duration: 0.3 }, 1.05)
           /* a abertura fica completa na tela por um tempo antes do manifesto chegar */
-          .to({}, { duration: 0.4 });
+          .to({}, { duration: 1 });
         gsap.to(".faixa > div", { xPercent: -50, ease: "none", repeat: -1, duration: 24 });
 
         animarPilha(el);
@@ -66,7 +66,7 @@ export function Home() {
         gsap.fromTo(
           ".manifesto .w",
           { yPercent: 60, opacity: 0.08 },
-          { yPercent: 0, opacity: 1, stagger: 0.04, ease: "none", scrollTrigger: scrub(".manifesto", "top 95%", "top 30%") },
+          { yPercent: 0, opacity: 1, stagger: 0.04, ease: "none", scrollTrigger: scrub(".manifesto", "top 95%", "top 45%") },
         );
 
         /* Linha do tempo do pedido: o fio de luz desce e cada etapa acende */

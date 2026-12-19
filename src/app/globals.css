@@ -218,8 +218,8 @@ button {
 /* Folga em cima para os acentos (Á, Ê) não serem cortados pela máscara */
 .mascara {
   overflow: hidden;
-  padding-top: 0.3em;
-  margin-top: -0.3em;
+  padding: 0.3em 0 0.14em;
+  margin: -0.3em 0 -0.14em;
 }
 .suave {
   color: var(--color-sand-soft);
@@ -232,7 +232,7 @@ button {
 /* Abertura com a tábua que se abre */
 .abertura {
   position: relative;
-  height: 340svh;
+  height: 420svh;
 }
 .abertura .palco {
   position: sticky;
@@ -245,9 +245,10 @@ button {
   position: relative;
   padding: 12svh 4vw 5svh;
 }
+/* Entrelinha 0.9: o acento da segunda linha (Ê) não encosta na primeira */
 .titulo {
-  font-size: min(17vw, 30svh);
-  line-height: 0.8;
+  font-size: min(16vw, 27svh);
+  line-height: 0.9;
 }
 .titulo > span {
   display: block;
@@ -350,7 +351,7 @@ button {
   min-height: 0;
 }
 .duas h2 {
-  font-size: clamp(3rem, 7vw, 7.4rem);
+  font-size: min(6.4vw, 10svh, 7rem);
   line-height: 0.86;
 }
 .duas p {
@@ -360,7 +361,9 @@ button {
 }
 .duas .foto {
   position: relative;
-  height: 24svh;
+  flex: 1;
+  min-height: 12svh;
+  max-height: 30svh;
   overflow: hidden;
 }
 

@@ -24,7 +24,8 @@ export function animarPilha(root: HTMLElement) {
 
   camadas.forEach((camada, i) => {
     const prox = camadas[i + 1];
-    if (!prox) return;
+    /* Só encolhe o que está preso na tela; seções que rolam (pedido, perguntas) saem normalmente */
+    if (!prox || camada.classList.contains("fluxo")) return;
     const alvo = camada.querySelector<HTMLElement>(":scope > .dentro") ?? camada;
     gsap.to(alvo, {
       scale: 0.9,
