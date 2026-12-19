@@ -818,6 +818,14 @@ button {
   .atelie {
     flex: 0 0 auto;
   }
+  /* sem margem automática: rótulo e conteúdo ficam juntos, o bloco todo no centro */
+  .manifesto,
+  .lista {
+    margin: 0;
+  }
+  .manifesto {
+    font-size: 12.5vw;
+  }
   .duas {
     gap: 5svh;
   }
