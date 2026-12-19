@@ -2,15 +2,16 @@
 
 @theme {
   /* Fundo linho e tons de madeira. Nomes mantidos: ink = fundo, paper = texto principal. */
-  --color-ink: #ebe4d8;
-  --color-ink-2: #e4dccd;
-  --color-surface: #ddd3c3;
-  --color-edge: #cdbfa9;
-  --color-sand: #2a1d14;
-  --color-sand-soft: #5e4c3e;
-  --color-sand-dim: #8a7563;
-  --color-paper: #2a1d14;
-  --color-ring: #8b5e3c;
+  /* Fundo imbuia quase preto, texto creme, detalhes em madeira clara */
+  --color-ink: #1a120c;
+  --color-ink-2: #21170f;
+  --color-surface: #2a1e15;
+  --color-edge: #3b2b1f;
+  --color-sand: #dccaa9;
+  --color-sand-soft: #b9a68a;
+  --color-sand-dim: #8a7864;
+  --color-paper: #f2e9da;
+  --color-ring: #c4a27f;
 }
 
 @theme inline {
@@ -129,7 +130,7 @@ button {
   color: var(--color-ink);
 }
 .btn-primary:hover {
-  background: #4a3424;
+  background: var(--color-paper);
 }
 
 .btn-ghost {
@@ -236,13 +237,20 @@ details[open] .faq-plus {
   pointer-events: none;
   background-color: var(--color-ink);
 }
+/* Sombra nas bordas: a luz fica no centro da tela, como numa oficina */
+.wood-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 75% at 50% 40%, transparent 35%, rgba(8, 5, 3, 0.6) 100%);
+}
 .wood-bg-layer {
   position: absolute;
   inset: -12% 0;
-  background-image: url("/textures/veio.svg");
+  background-image: url("/textures/veio-claro.svg");
   background-size: cover;
   background-position: center;
-  opacity: 0.6;
+  opacity: 0.13;
   will-change: transform;
 }
 html,
@@ -323,4 +331,13 @@ html {
 }
 @media (prefers-reduced-motion: reduce) {
   .veil { opacity: 1; animation: none; }
+}
+
+/* Foto que se dissolve no fundo: o centro fica nítido e as bordas somem no escuro.
+   --a e --b são animados com a rolagem para a foto "abrir". */
+.dissolve {
+  --a: 52%;
+  --b: 100%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 var(--a), transparent var(--b));
+  mask-image: radial-gradient(closest-side, #000 var(--a), transparent var(--b));
 }

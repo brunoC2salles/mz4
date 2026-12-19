@@ -10,7 +10,7 @@ export function Footer() {
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo-mz4-escuro.png"
+            src="/logo-mz4-claro.png"
             alt={copy.brand}
             width={1014}
             height={318}

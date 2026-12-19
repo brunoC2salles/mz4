@@ -59,7 +59,7 @@ export const copy = {
         "Peças autorais em madeira nativa e sustentável, feitas à mão e sob encomenda, para durar por gerações.",
     },
     manifesto: [
-      "Toda peça da MZ4 começa em um lugar. A madeira é nativa, cresceu devagar e carrega a forma que o tempo deu a ela. O nosso trabalho é respeitar essa forma.",
+      "Toda peça começa em um lugar. Nosso trabalho é respeitar a forma que o tempo deu a ela.",
       "Cada projeto é personalizado e feito à mão, do primeiro traço ao último acabamento. Cada detalhe participa da peça e a molda. Sempre orgânico. Para nós, o ofício sempre acompanhando a madeira.",
       "O ateliê MZ4 trabalha com os valores da família: respeito, união e pertencimento. Eles estão em cada junção e em cada acabamento.",
       "Por isso cada peça é única e foi pensada para durar. Ela chega ao seu espaço como parte dele e fica para quem vier depois.",
