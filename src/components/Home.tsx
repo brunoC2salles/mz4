@@ -57,7 +57,11 @@ export function Home() {
         fatias.forEach((f, i) =>
           tl.to(f, { y: (i - 2) * abre, rotate: (i - 2) * 0.6, duration: 0.5, ease: "power2.inOut" }, 0.05),
         );
-        fendas.forEach((d, i) => tl.to(d, { y: (i - 1.5) * abre, opacity: 1, duration: 0.4 }, 0.2 + i * 0.04));
+        /* as frases andam junto com as fatias (ficam sempre no meio da fresta) e acendem em sequência */
+        fendas.forEach((d, i) => {
+          tl.to(d, { y: (i - 1.5) * abre, duration: 0.5, ease: "power2.inOut" }, 0.05);
+          tl.to(d, { opacity: 1, duration: 0.2 }, 0.3 + i * 0.05);
+        });
         tl.to(fatias, { xPercent: (i: number) => (i % 2 ? 130 : -130), duration: 0.35, ease: "power2.in", stagger: 0.02 }, 0.75)
           .set(fatias, { autoAlpha: 0 }, 1.0)
           .to(fendas, { opacity: 0, duration: 0.2 }, 0.82)

@@ -780,15 +780,18 @@ button {
   }
   /* Celular: a marca, a tábua e os textos ficam próximos, sem vão no meio */
   .titulo-marca {
-    font-size: 44vw;
+    font-size: 56vw;
   }
   .abertura .tabua {
-    top: calc(12svh + 40vw);
+    top: calc(12svh + 51vw);
     height: 22svh;
     transform: none;
   }
+  .abertura .fatia {
+    background-position: center calc(-1 * ((113.75vw - 22svh) / 2 + var(--i) * 4.4svh));
+  }
   .abertura .base {
-    top: calc(12svh + 44vw);
+    top: calc(12svh + 55vw);
     bottom: auto;
   }
   .principal dd {
