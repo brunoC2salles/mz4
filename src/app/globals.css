@@ -930,3 +930,67 @@ details > summary {
 .rise {
   animation: rise 800ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
+
+/* Página de peças: página normal, fundo claro, filtro e grade */
+.pecas-pagina {
+  background: var(--color-sand);
+  color: var(--color-tinta);
+  min-height: 100svh;
+}
+/* o filtro fica preso no topo e serve de fundo para o cabeçalho */
+.pecas-filtro {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding-top: 5rem;
+  background: var(--color-sand);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-tinta) 14%, transparent);
+}
+.pecas-filtro > div {
+  scrollbar-width: none;
+}
+.pecas-chip {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--color-tinta) 30%, transparent);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.pecas-chip.ativo {
+  background: var(--color-tinta);
+  border-color: var(--color-tinta);
+  color: var(--color-sand);
+}
+@media (hover: hover) {
+  .pecas-chip:not(.ativo):hover {
+    border-color: var(--color-tinta);
+  }
+}
+.pecas-foto {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.pecas-encomenda {
+  border: 1px solid color-mix(in srgb, var(--color-tinta) 18%, transparent);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.pecas-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}

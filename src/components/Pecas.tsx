@@ -1,21 +1,17 @@
 "use client";
 
-import { Fragment, useLayoutEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { AnimatePresence, motion } from "motion/react";
 import { copy } from "@/content/pt";
-import { OpenLeadButton } from "./OpenLeadButton";
-import { animarPilha } from "./pilha";
+import { useLead } from "./LeadProvider";
 import { semViuva } from "./semViuva";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const t = copy.products;
 
 /**
- * Fotos por categoria na página de peças (no máximo 4 por painel).
- * Mesas laterais: só as fotos 3 e 4. Trocar o arquivo mantendo o nome atualiza o site.
+ * Fotos por categoria. Mesas laterais: só as fotos 3 e 4.
+ * Trocar o arquivo mantendo o nome atualiza o site.
  */
 const FOTOS: Record<string, string[]> = {
   poltronas: ["poltronas-1", "poltronas-2", "poltronas-3", "poltronas-4"],
@@ -28,122 +24,222 @@ const FOTOS: Record<string, string[]> = {
   moveis: [],
 };
 
-const CORES = ["carvalho", "noite", "nogueira"] as const;
-const dois = (n: number) => String(n).padStart(2, "0");
+type Foto = { arquivo: string; slug: string; categoria: string; texto: string };
+
+const TODAS: Foto[] = t.items.flatMap((c) =>
+  (FOTOS[c.slug] ?? []).map((arquivo) => ({ arquivo, slug: c.slug, categoria: c.title, texto: c.text })),
+);
+const SEM_FOTO = t.items.filter((c) => !(FOTOS[c.slug] ?? []).length);
+
+const EASE = [0.23, 1, 0.32, 1] as const;
+
+function Seta({ lado }: { lado: "esq" | "dir" }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+      <path d={lado === "esq" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
+    </svg>
+  );
+}
 
 export function Pecas() {
-  const root = useRef<HTMLDivElement>(null);
+  const { openLead } = useLead();
+  const [filtro, setFiltro] = useState<string>("todas");
+  const [aberta, setAberta] = useState<number | null>(null);
 
-  useLayoutEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    let ctx: gsap.Context | undefined;
-    let cancelado = false;
-    document.fonts.ready.then(() => {
-      if (cancelado) return;
-      ctx = gsap.context(() => {
-        gsap.from(".p-abertura .titulo .nw", { yPercent: 105, duration: 1.3, ease: "expo.out", stagger: 0.12 });
-        gsap.from(".p-abertura .p-sub > *", { y: 30, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.1, delay: 0.5 });
-        animarPilha(el);
-      }, el);
-      ScrollTrigger.refresh();
-      if (window.location.hash) {
-        document.querySelector(window.location.hash)?.scrollIntoView();
-      }
-    });
-    return () => {
-      cancelado = true;
-      ctx?.revert();
-    };
+  /* /pecas#poltronas (links da home) já abre filtrado */
+  useEffect(() => {
+    const slug = window.location.hash.slice(1);
+    if (t.items.some((c) => c.slug === slug)) setFiltro(slug);
   }, []);
 
+  function escolher(slug: string) {
+    setFiltro(slug);
+    setAberta(null);
+    window.history.replaceState(null, "", slug === "todas" ? "/pecas" : `/pecas#${slug}`);
+  }
+
+  const visiveis = useMemo(() => (filtro === "todas" ? TODAS : TODAS.filter((f) => f.slug === filtro)), [filtro]);
+  const semFotoVisiveis = filtro === "todas" ? SEM_FOTO : SEM_FOTO.filter((c) => c.slug === filtro);
+  const categoria = t.items.find((c) => c.slug === filtro);
+
+  const fechar = useCallback(() => setAberta(null), []);
+  const passar = useCallback(
+    (d: number) => setAberta((i) => (i === null ? i : (i + d + visiveis.length) % visiveis.length)),
+    [visiveis.length],
+  );
+
+  useEffect(() => {
+    if (aberta === null) return;
+    const antes = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === "Escape") fechar();
+      if (e.key === "ArrowRight") passar(1);
+      if (e.key === "ArrowLeft") passar(-1);
+    };
+    window.addEventListener("keydown", tecla);
+    return () => {
+      document.documentElement.style.overflow = antes;
+      window.removeEventListener("keydown", tecla);
+    };
+  }, [aberta, fechar, passar]);
+
+  const atual = aberta !== null ? visiveis[aberta] : null;
+
   return (
-    <div ref={root}>
-      <section className="painel noite p-abertura sem-entrada">
-        <div className="dentro">
-          <h1 className="titulo">
-            <span className="mascara">
-              <span className="nw">Peças que</span>
-            </span>
-            <span className="mascara">
-              <span className="nw">pertencem.</span>
-            </span>
-          </h1>
-          <div className="p-sub">
-            <p className="suave">{semViuva(t.h2)}</p>
-            <nav className="indice disp" aria-label="Categorias">
-              {t.items.map((c) => (
-                <a key={c.slug} href={`#${c.slug}`} className="nw">
-                  {c.title}
-                </a>
+    <>
+    <div data-tom="claro" className="pecas-pagina">
+      <div className="px-6 pt-32 md:px-[4vw] md:pt-40">
+        <h1 className="disp text-[clamp(3.2rem,9vw,8.5rem)] leading-[0.9]">{semViuva(t.h1)}</h1>
+        <p className="mt-6 max-w-[52ch] text-[clamp(1rem,1.3vw,1.2rem)] leading-relaxed opacity-80">{semViuva(t.h2)}</p>
+      </div>
+
+      {/* Filtro por categoria, preso abaixo do cabeçalho */}
+      <nav aria-label="Categorias" className="pecas-filtro">
+        <div className="flex gap-2 overflow-x-auto px-6 pb-4 md:flex-wrap md:px-[4vw]">
+          {[{ slug: "todas", title: "Todas" }, ...t.items].map((c) => (
+            <button
+              key={c.slug}
+              type="button"
+              onClick={() => escolher(c.slug)}
+              aria-pressed={filtro === c.slug}
+              className={`pecas-chip ${filtro === c.slug ? "ativo" : ""}`}
+            >
+              {c.title}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <div className="px-6 pb-24 pt-8 md:px-[4vw]">
+        {categoria && (
+          <p className="mb-8 max-w-[60ch] text-[clamp(1rem,1.2vw,1.15rem)] leading-relaxed opacity-80">
+            {semViuva(categoria.text)}
+          </p>
+        )}
+
+        {visiveis.length > 0 && (
+          <ul className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visiveis.map((f, i) => (
+                <motion.li
+                  key={f.arquivo}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, ease: EASE }}
+                >
+                  <button type="button" onClick={() => setAberta(i)} className="pecas-foto group" aria-label={`Ampliar: ${f.categoria}`}>
+                    <span className="relative block aspect-[4/5] overflow-hidden">
+                      <Image
+                        src={`/images/produtos/${f.arquivo}.jpg`}
+                        alt={f.categoria}
+                        fill
+                        sizes="(min-width: 1024px) 31vw, 48vw"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                    </span>
+                    <span className="mt-3 block text-left text-[0.72rem] uppercase tracking-[0.22em] opacity-70">{f.categoria}</span>
+                  </button>
+                </motion.li>
               ))}
-            </nav>
-          </div>
-        </div>
-      </section>
-      <div className="pausa" aria-hidden />
+            </AnimatePresence>
+          </ul>
+        )}
 
-      {t.items.map((c, i) => {
-        const fotos = FOTOS[c.slug] ?? [];
-        const cor = CORES[i % CORES.length];
-        return (
-          <Fragment key={c.slug}>
-            <section id={c.slug} className={`painel ${cor}`} data-tom={cor === "carvalho" ? "claro" : undefined}>
-              <div className="dentro">
-                <div className="cat">
-                  <div className="texto">
-                    <div>
-                      <p className="conta">
-                        {dois(i + 1)} / {dois(t.items.length)}
-                      </p>
-                      <h2>{semViuva(c.title)}</h2>
-                      <p>{semViuva(c.text)}</p>
-                    </div>
-                    <OpenLeadButton className="link">
-                      {copy.buttons.specialist} <span aria-hidden="true">&rarr;</span>
-                    </OpenLeadButton>
-                  </div>
-                  {fotos.length ? (
-                    <div className={`grade n${fotos.length}`}>
-                      {fotos.map((f, j) => (
-                        <figure key={f}>
-                          <Image
-                            src={`/images/produtos/${f}.jpg`}
-                            alt={`${c.title}, foto ${j + 1}`}
-                            fill
-                            sizes="(min-width: 768px) 30vw, 50vw"
-                            className="object-cover"
-                          />
-                        </figure>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="vazia">
-                      <b className="disp">{t.empty.title}</b>
-                      <p>{semViuva(t.empty.text)}</p>
-                      <OpenLeadButton className="btn">{copy.buttons.specialist}</OpenLeadButton>
-                    </div>
-                  )}
+        {semFotoVisiveis.length > 0 && (
+          <section className={visiveis.length ? "mt-20" : ""}>
+            {filtro === "todas" && <p className="rot">Também sob encomenda</p>}
+            <div className="grid gap-4 md:grid-cols-2">
+              {semFotoVisiveis.map((c) => (
+                <div key={c.slug} className="pecas-encomenda">
+                  <h2 className="disp text-[clamp(2rem,3.4vw,3rem)] leading-none">{c.title}</h2>
+                  <p className="mt-4 max-w-[46ch] leading-relaxed opacity-80">{semViuva(c.text)}</p>
+                  <p className="mt-2 text-sm opacity-60">Cada projeto nasce da conversa com o especialista.</p>
+                  <button type="button" onClick={openLead} className="btn btn-cheio mt-8">
+                    {copy.buttons.specialist}
+                  </button>
                 </div>
-              </div>
-            </section>
-            <div className="pausa" aria-hidden />
-          </Fragment>
-        );
-      })}
+              ))}
+            </div>
+          </section>
+        )}
 
-      <section className="painel nogueira">
-        <div className="dentro fim">
-          <h2>
-            <span className="nw">Vamos conversar</span>
-            <br />
-            <span className="nw">sobre a sua peça</span>
-          </h2>
-          <p className="suave">{semViuva(t.cta.text)}</p>
-          <OpenLeadButton className="btn btn-cheio">{copy.buttons.specialist}</OpenLeadButton>
+        <div className="mt-20 flex flex-col items-start gap-6 border-t border-current/20 pt-10 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-[44ch] text-[clamp(1.05rem,1.4vw,1.3rem)] leading-snug">
+            {semViuva("Viu uma peça que combina com o seu espaço? Conte para o nosso especialista.")}
+          </p>
+          <button type="button" onClick={openLead} className="btn btn-cheio">
+            {copy.buttons.specialist}
+          </button>
         </div>
-      </section>
-      <div className="pausa" aria-hidden />
+      </div>
     </div>
+
+      {/* Foto ampliada (fora do bloco claro, para os botões ficarem na versão escura) */}
+      <AnimatePresence>
+        {atual && (
+          <motion.div
+            className="fixed inset-0 z-[70] flex flex-col bg-ink/95 text-paper md:flex-row"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={atual.categoria}
+            onClick={fechar}
+          >
+            <div className="relative min-h-0 flex-1" onClick={(e) => e.stopPropagation()}>
+              <motion.div
+                key={atual.arquivo}
+                className="absolute inset-4 md:inset-10"
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3, ease: EASE }}
+              >
+                <Image src={`/images/produtos/${atual.arquivo}.jpg`} alt={atual.categoria} fill sizes="(min-width: 768px) 70vw, 100vw" className="object-contain" />
+              </motion.div>
+              {visiveis.length > 1 && (
+                <>
+                  <button type="button" onClick={() => passar(-1)} className="pecas-seta left-2 md:left-4" aria-label="Foto anterior">
+                    <Seta lado="esq" />
+                  </button>
+                  <button type="button" onClick={() => passar(1)} className="pecas-seta right-2 md:right-4" aria-label="Próxima foto">
+                    <Seta lado="dir" />
+                  </button>
+                </>
+              )}
+            </div>
+            <aside
+              className="flex shrink-0 flex-col gap-4 border-t border-paper/15 p-6 md:w-[min(30vw,420px)] md:justify-center md:border-l md:border-t-0 md:p-10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <p className="text-[0.72rem] uppercase tracking-[0.22em] opacity-60">
+                {(aberta ?? 0) + 1} / {visiveis.length}
+              </p>
+              <h2 className="disp text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none">{atual.categoria}</h2>
+              <p className="leading-relaxed opacity-80">{semViuva(atual.texto)}</p>
+              <button
+                type="button"
+                className="btn btn-cheio mt-2 self-start"
+                onClick={() => {
+                  fechar();
+                  openLead();
+                }}
+              >
+                {copy.buttons.specialist}
+              </button>
+            </aside>
+            <button type="button" onClick={fechar} className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center" aria-label="Fechar">
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
