@@ -994,3 +994,10 @@ details > summary {
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-ink) 55%, transparent);
 }
+
+/* Computador: o MZ4 da abertura desce para ficar perto da tábua */
+@media (min-width: 768px) {
+  .titulo-marca {
+    margin-top: 13svh;
+  }
+}
