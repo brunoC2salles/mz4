@@ -76,8 +76,8 @@ export function Home() {
           .fromTo(".titulo-frase .nw", { yPercent: 105 }, { yPercent: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, 1.0)
           .set(tabua, { y: 0 }, 1.0)
           .to(".base", { opacity: 1, duration: 0.3 }, 1.05)
-          /* a abertura fica completa na tela por um tempo antes do manifesto chegar */
-          .to({}, { duration: 1 });
+          /* a abertura fica completa na tela por um instante antes do manifesto chegar */
+          .to({}, { duration: 0.4 });
         gsap.to(".faixa > div", { xPercent: -50, ease: "none", repeat: -1, duration: 24 });
 
         animarPilha(el);
@@ -113,14 +113,20 @@ export function Home() {
 
   return (
     <div ref={root} className="home">
+      {/* a foto da tábua carrega junto com a página, para a tábua aparecer logo */}
+      <link rel="preload" as="image" href="/images/detalhes/tabua.jpg" fetchPriority="high" />
       {/* Abertura */}
       <section className="abertura">
         <div className="palco">
           <div className="dentro">
             {/* Ao abrir: a marca. Depois da tábua: a frase, que é o título da página */}
-            <p className="titulo titulo-marca disp" aria-hidden>
+            <p className="titulo titulo-marca" aria-hidden>
               <span className="mascara">
-                <span className="nw">MZ4</span>
+                <span className="nw">
+                  {/* a marca na própria fonte do logo */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/logo-mz4-claro.png" alt="" width={1014} height={318} className="marca-img" fetchPriority="high" />
+                </span>
               </span>
             </p>
             <h1 className="titulo titulo-frase">

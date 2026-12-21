@@ -41,12 +41,13 @@ export function animarPilha(root: HTMLElement) {
       "p.rot, h2, .principal, .secundarios > *, .lista li, .duas article, .fim > p, .fim > .btn, .cat .texto > *, .grade figure, .vazia",
     );
     if (!itens.length) return;
+    /* termina quando o painel ainda está entrando: o conteúdo já aparece inteiro enquanto ele sobe */
     gsap.from(itens, {
-      y: 90,
+      y: 60,
       opacity: 0,
       stagger: 0.04,
       ease: "none",
-      scrollTrigger: scrub(painel, "top 90%", "top top"),
+      scrollTrigger: scrub(painel, "top 95%", "top 35%"),
     });
   });
 

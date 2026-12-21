@@ -201,7 +201,7 @@ button {
 }
 /* Pausa: o painel fica inteiro na tela antes do próximo começar a cobrir */
 .pausa {
-  height: 70svh;
+  height: 40svh;
 }
 .noite {
   background: var(--color-ink);
@@ -232,7 +232,7 @@ button {
 /* Abertura com a tábua que se abre */
 .abertura {
   position: relative;
-  height: 420svh;
+  height: 330svh;
 }
 .abertura .palco {
   position: sticky;
@@ -260,6 +260,15 @@ button {
   animation: mostra-marca 0s 3s forwards;
   font-size: min(36vw, 44svh);
   line-height: 0.86;
+}
+.titulo-marca .nw {
+  display: block;
+}
+/* O MZ4 da abertura é o próprio logo, para ter a mesma fonte */
+.marca-img {
+  display: block;
+  width: min(86vw, calc(0.78em * 3.19));
+  height: auto;
 }
 /* A frase ocupa o mesmo lugar do MZ4 e só aparece no fim da abertura */
 .titulo-frase {
@@ -793,8 +802,14 @@ button {
   .titulo-marca {
     font-size: 56vw;
   }
+  .abertura {
+    height: 250svh;
+  }
+  .pausa {
+    height: 20svh;
+  }
   .abertura .tabua {
-    top: calc(12svh + 51vw);
+    top: calc(12svh + 36vw);
     height: 22svh;
     transform: none;
   }

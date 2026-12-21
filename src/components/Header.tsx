@@ -19,6 +19,8 @@ export function Header() {
   const { openLead } = useLead();
   const [open, setOpen] = useState(false);
   const [claro, setClaro] = useState(false);
+  /* Na abertura da home o MZ4 grande já é a marca: o logo do cabeçalho some */
+  const [naAbertura, setNaAbertura] = useState(pathname === "/");
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -28,6 +30,7 @@ export function Header() {
       const pilha = document.elementsFromPoint(window.innerWidth / 2, 40);
       const sob = pilha.find((n) => !n.closest("header"));
       setClaro(Boolean(sob?.closest('[data-tom="claro"]')));
+      setNaAbertura(Boolean(sob?.closest(".abertura")));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -76,8 +79,11 @@ export function Header() {
               alt={copy.brand}
               width={1014}
               height={318}
-              className="h-7 w-auto transition-[filter] duration-300 md:h-8"
-              style={{ filter: claro && !open ? "brightness(0.12)" : "none" }}
+              className="h-7 w-auto transition-[filter,opacity] duration-300 md:h-8"
+              style={{
+                filter: claro && !open ? "brightness(0.12)" : "none",
+                opacity: naAbertura && !open ? 0 : 1,
+              }}
             />
           </Link>
           <button
