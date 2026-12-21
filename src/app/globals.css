@@ -192,6 +192,18 @@ button {
   height: 100svh;
   overflow: hidden;
 }
+/* Escurece o painel que está sendo coberto. Uma camada preta por cima, em vez de
+   filter: brightness, que em painéis de tela cheia faz o Chrome deixar de desenhar trechos */
+.painel::after,
+.abertura .palco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--escuro, 0);
+  pointer-events: none;
+  z-index: 5;
+}
 .dentro {
   height: 100%;
   padding: 13svh 4vw 6svh;

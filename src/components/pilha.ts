@@ -27,13 +27,9 @@ export function animarPilha(root: HTMLElement) {
     /* Só encolhe o que está preso na tela; seções que rolam (pedido, perguntas) saem normalmente */
     if (!prox || camada.classList.contains("fluxo")) return;
     const alvo = camada.querySelector<HTMLElement>(":scope > .dentro") ?? camada;
-    gsap.to(alvo, {
-      scale: 0.9,
-      borderRadius: 18,
-      filter: "brightness(0.5)",
-      ease: "none",
-      scrollTrigger: scrub(prox, "top bottom", "top top", true),
-    });
+    const passo = scrub(prox, "top bottom", "top top", true);
+    gsap.to(alvo, { scale: 0.92, borderRadius: 18, ease: "none", scrollTrigger: passo });
+    gsap.to(camada, { "--escuro": 0.5, ease: "none", scrollTrigger: { ...passo } });
   });
 
   gsap.utils.toArray<HTMLElement>(".painel:not(.sem-entrada)", root).forEach((painel) => {
