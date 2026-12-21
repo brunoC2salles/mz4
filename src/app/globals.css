@@ -953,9 +953,9 @@ details > summary {
   flex: 0 0 auto;
   border: 1px solid color-mix(in srgb, var(--color-tinta) 30%, transparent);
   border-radius: 999px;
-  padding: 0.55rem 1.1rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
   transition:
