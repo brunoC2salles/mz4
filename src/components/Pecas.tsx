@@ -181,7 +181,7 @@ export function Pecas() {
       <AnimatePresence>
         {atual && (
           <motion.div
-            className="fixed inset-0 z-[70] flex flex-col bg-ink/95 text-paper md:flex-row"
+            className="fixed inset-0 z-[70] flex flex-col bg-ink text-paper md:flex-row"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -213,7 +213,7 @@ export function Pecas() {
               )}
             </div>
             <aside
-              className="flex shrink-0 flex-col gap-4 border-t border-paper/15 p-6 md:w-[min(30vw,420px)] md:justify-center md:border-l md:border-t-0 md:p-10"
+              className="flex shrink-0 flex-col gap-4 border-t border-paper/15 p-6 md:w-[min(34vw,480px)] md:justify-center md:border-l md:border-t-0 md:p-10"
               onClick={(e) => e.stopPropagation()}
             >
               <p className="text-[0.72rem] uppercase tracking-[0.22em] opacity-60">
@@ -223,7 +223,7 @@ export function Pecas() {
               <p className="leading-relaxed opacity-80">{semViuva(atual.texto)}</p>
               <button
                 type="button"
-                className="btn btn-cheio mt-2 self-start"
+                className="btn btn-cheio mt-2 self-start whitespace-nowrap px-5"
                 onClick={() => {
                   fechar();
                   openLead();
