@@ -6,8 +6,10 @@ export function Footer() {
   const t = copy.footer;
   return (
     <footer className="rodape">
-      <p className="marca disp" aria-hidden>
-        MZ4
+      <p className="marca" aria-hidden>
+        {/* a marca na própria fonte do logo */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo-mz4-claro.png" alt="" width={1014} height={318} className="marca-img" loading="lazy" />
       </p>
       <div className="colunas">
         <div>

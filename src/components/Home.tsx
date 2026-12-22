@@ -18,9 +18,9 @@ const h = copy.home;
 const FRASES = ["Madeira nativa", "Feita à mão", "Sob encomenda", "Para durar por gerações"];
 
 /** Números do ateliê, ditados pelo cliente. */
-const SECUNDARIOS = [
-  { alvo: 12, rotulo: "Anos fazendo móveis" },
-  { alvo: 25, rotulo: "Anos envolvidos com construção" },
+const SECUNDARIOS: { alvo: number; rotulo: string; antes?: string; conta: boolean }[] = [
+  { alvo: 2019, antes: "Desde", rotulo: "Fazendo móveis", conta: false },
+  { alvo: 36, rotulo: "Anos envolvidos com construção", conta: true },
 ];
 
 export function Home() {
@@ -226,7 +226,14 @@ export function Home() {
             <div className="secundarios">
               {SECUNDARIOS.map((f) => (
                 <div key={f.rotulo}>
-                  <dd data-n={f.alvo}>{f.alvo}</dd>
+                  {f.conta ? (
+                    <dd data-n={f.alvo}>{f.alvo}</dd>
+                  ) : (
+                    <dd>
+                      {f.antes && <small className="antes">{f.antes}</small>}
+                      {f.alvo}
+                    </dd>
+                  )}
                   <dt>{f.rotulo}</dt>
                 </div>
               ))}

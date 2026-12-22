@@ -441,6 +441,14 @@ button {
   font-size: clamp(3rem, 6vw, 6.4rem);
   line-height: 0.85;
 }
+.secundarios dd .antes {
+  display: block;
+  font-size: 0.24em;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  margin-bottom: 0.5em;
+  opacity: 0.8;
+}
 .secundarios dt {
   font-size: 0.95rem;
   text-align: right;
@@ -796,8 +804,10 @@ button {
   .lista {
     columns: 1;
   }
+  /* 10 categorias numa coluna: menores para caberem na tela */
   .lista a {
-    font-size: min(9vw, 5.2svh);
+    font-size: min(8vw, 4.2svh);
+    padding: 6px 0;
   }
   .duas .foto {
     display: none;

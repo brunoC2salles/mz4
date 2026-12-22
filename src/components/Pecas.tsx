@@ -15,13 +15,15 @@ const t = copy.products;
  */
 const FOTOS: Record<string, string[]> = {
   poltronas: ["poltronas-1", "poltronas-2", "poltronas-3", "poltronas-4"],
-  cadeiras: ["cadeiras-1", "cadeiras-2", "cadeiras-3"],
+  aparadores: [],
   bancos: ["bancos-1", "bancos-2", "bancos-3", "bancos-4"],
+  "mesas-de-jantar": [],
   "mesas-de-centro": ["mesas-de-centro-1", "mesas-de-centro-2", "mesas-de-centro-3"],
   "mesas-laterais": ["mesas-laterais-3", "mesas-laterais-4"],
+  espelhos: [],
   "pecas-de-mesa": ["pecas-de-mesa-1", "pecas-de-mesa-2"],
   "objetos-decorativos": [],
-  moveis: [],
+  esculturas: [],
 };
 
 type Foto = { arquivo: string; slug: string; categoria: string; texto: string };

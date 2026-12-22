@@ -1,6 +1,6 @@
 export const site = {
   name: "MZ4 Ateliê",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mz4atelie.com.br",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mz4atelie.com.br",
   email: "atelie@mz4atelie.com.br",
   whatsappDisplay: "+55 55 99965-7668",
   whatsappNumber: "5555999657668",

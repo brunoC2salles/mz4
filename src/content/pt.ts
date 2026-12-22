@@ -149,7 +149,7 @@ export const copy = {
     seo: {
       title: "Peças e móveis em madeira nativa sob encomenda | MZ4 Ateliê",
       description:
-        "Poltronas, cadeiras, bancos, mesas e objetos autorais em madeira nativa e sustentável. Feitos à mão e sob encomenda, com envio para o Brasil, Portugal e Espanha.",
+        "Poltronas, aparadores, bancos, mesas, espelhos, esculturas e objetos autorais em madeira nativa e sustentável. Feitos à mão e sob encomenda, com envio para o Brasil, Portugal e Espanha.",
     },
     h1: "Peças que pertencem.",
     h2: "Mobiliário autoral em madeira nativa e sustentável, feito à mão e sob encomenda. Cada peça é única e trabalhada especialmente para você.",
@@ -160,14 +160,19 @@ export const copy = {
         text: "Feitas à mão a partir da forma da madeira, para ocupar o espaço com presença e conforto.",
       },
       {
-        slug: "cadeiras",
-        title: "Cadeiras",
-        text: "Cada cadeira é única, desenhada para o seu ambiente em madeira nativa.",
+        slug: "aparadores",
+        title: "Aparadores",
+        text: "Apoio e presença na mesma peça, feitos à mão a partir da forma da madeira.",
       },
       {
         slug: "bancos",
         title: "Bancos",
         text: "Bancos autorais que acompanham a forma original da madeira e se adaptam ao seu espaço.",
+      },
+      {
+        slug: "mesas-de-jantar",
+        title: "Mesas de jantar",
+        text: "A mesa que reúne a casa. Cada tampo é único e feito sob medida para o seu espaço.",
       },
       {
         slug: "mesas-de-centro",
@@ -180,6 +185,11 @@ export const copy = {
         text: "Apoio discreto, com a mesma essência das peças maiores. Feitas uma a uma.",
       },
       {
+        slug: "espelhos",
+        title: "Espelhos",
+        text: "Molduras em madeira nativa que levam a textura do veio para a parede.",
+      },
+      {
         slug: "pecas-de-mesa",
         title: "Peças de mesa",
         text: "Peças para a mesa, na mesma madeira e com o mesmo cuidado dos móveis.",
@@ -190,9 +200,9 @@ export const copy = {
         text: "Objetos autorais em madeira nativa, para compor o ambiente com origem e significado.",
       },
       {
-        slug: "moveis",
-        title: "Móveis",
-        text: "Projetos sob medida para o seu espaço, desenhados a partir da conversa com o especialista.",
+        slug: "esculturas",
+        title: "Esculturas",
+        text: "Peças em que a madeira é a própria forma. Cada escultura é única.",
       },
     ],
     empty: {
