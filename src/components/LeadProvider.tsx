@@ -8,6 +8,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { copy } from "@/content/pt";
 import { waLink } from "@/lib/site";
 
+const TIPOS = copy.products.items.map((c) => c.title);
+
 type LeadContextValue = { openLead: () => void };
 
 const LeadContext = createContext<LeadContextValue>({ openLead: () => {} });
@@ -37,6 +39,7 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
   const pathname = usePathname();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [tipos, setTipos] = useState<string[]>([]);
   const firstField = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -75,17 +78,35 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
     if (Object.keys(next).length > 0) return;
 
     setStatus("sending");
+
+    /* A janela do WhatsApp abre já no clique (senão o navegador bloqueia) e recebe o link depois de salvar */
+    const janela = window.open("", "_blank");
+    const texto = [
+      `Olá! Vim pelo site da MZ4 Ateliê. Meu nome é ${name}.`,
+      tipos.length ? `Procuro: ${tipos.join(", ")}.` : "",
+      message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const link = waLink(texto);
+
     try {
-      const response = await fetch("/api/leads", {
+      await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, message, consent, website, source: pathname }),
+        body: JSON.stringify({ name, phone, email, message, consent, website, source: pathname, types: tipos }),
       });
-      if (!response.ok) throw new Error(`status ${response.status}`);
-      setStatus("done");
     } catch {
-      setStatus("error");
+      /* mesmo se a gravação falhar, a conversa segue pelo WhatsApp */
     }
+
+    if (janela) {
+      janela.location.href = link;
+    } else {
+      window.location.href = link;
+    }
+    setStatus("idle");
+    onClose();
   }
 
   return (
@@ -175,6 +196,27 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
                   className="field-input"
                 />
               </Field>
+              <fieldset>
+                <legend className="block text-xs uppercase tracking-[0.18em] text-sand-soft">{t.types}</legend>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {TIPOS.map((tipo) => {
+                    const ativo = tipos.includes(tipo);
+                    return (
+                      <button
+                        key={tipo}
+                        type="button"
+                        aria-pressed={ativo}
+                        onClick={() => setTipos((ts) => (ativo ? ts.filter((x) => x !== tipo) : [...ts, tipo]))}
+                        className={`rounded-full border px-3.5 py-1.5 text-xs tracking-[0.08em] transition-colors ${
+                          ativo ? "border-sand bg-sand text-tinta" : "border-edge text-sand-soft hover:border-sand-soft"
+                        }`}
+                      >
+                        {tipo}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
               <Field label={t.message}>
                 <textarea name="message" rows={3} className="field-input resize-none" />
               </Field>

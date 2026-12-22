@@ -12,6 +12,7 @@ type Payload = {
   consent?: unknown;
   website?: unknown;
   source?: unknown;
+  types?: unknown;
 };
 
 function text(value: unknown, max: number): string {
@@ -37,6 +38,9 @@ export async function POST(request: Request) {
   const mensagem = text(body.message, 2000);
   const origem = text(body.source, 120) || "/";
   const consent = body.consent === true;
+  const tipos = Array.isArray(body.types)
+    ? body.types.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 40)).filter(Boolean).slice(0, 8)
+    : [];
 
   const digits = telefone.replace(/\D/g, "");
   if (nome.length < 2) return NextResponse.json({ error: "invalid_name" }, { status: 422 });
@@ -58,6 +62,7 @@ export async function POST(request: Request) {
       mensagem: mensagem || null,
       origem,
       consent,
+      tipo_peca: tipos.length ? tipos.join(", ") : null,
     });
     if (!saved) return NextResponse.json({ error: "save_failed" }, { status: 502 });
   } catch {

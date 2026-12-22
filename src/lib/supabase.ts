@@ -1,6 +1,7 @@
 /**
- * Acesso mínimo ao Supabase via REST, só no servidor, com a service role key.
- * Sem as variáveis de ambiente, devolve null e a rota responde com erro de serviço.
+ * Gravação dos leads no Supabase do CRM, só no servidor.
+ * Usa a chave pública (anon): o banco só deixa essa chave inserir leads, nunca ler.
+ * Sempre o projeto do CRM, para nenhuma variável antiga na Vercel mandar os leads para outro lugar.
  */
 export type NewLead = {
   nome: string;
@@ -9,18 +10,22 @@ export type NewLead = {
   mensagem: string | null;
   origem: string;
   consent: boolean;
+  tipo_peca: string | null;
 };
 
+const URL_PADRAO = "https://xohqlemnpgaxehlnjhar.supabase.co";
+const ANON_PADRAO =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhvaHFsZW1ucGdheGVobG5qaGFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Nzg4NTQsImV4cCI6MjExMzQ1NDg1NH0.jbLublmGzDPpRLI_m_OGbdx52XrVtkPGeg5M6NxNaSA";
+
 export function supabaseConfigured(): boolean {
-  return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return true;
 }
 
 export async function insertLead(lead: NewLead): Promise<boolean> {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return false;
+  const url = URL_PADRAO;
+  const key = ANON_PADRAO;
 
-  const response = await fetch(`${url.replace(/\/$/, "")}/rest/v1/leads`, {
+  const response = await fetch(`${url}/rest/v1/leads`, {
     method: "POST",
     headers: {
       apikey: key,

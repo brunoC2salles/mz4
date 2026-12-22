@@ -25,7 +25,8 @@ export const copy = {
 
   form: {
     title: "Fale com o nosso especialista",
-    intro: "Deixe seus dados e continue a conversa pelo WhatsApp.",
+    intro: "Deixe seus dados e continue a conversa com o especialista pelo WhatsApp.",
+    types: "Que tipo de peça você procura? (opcional)",
     name: "Nome",
     phone: "Telefone com DDD",
     email: "E-mail (opcional)",
@@ -33,8 +34,8 @@ export const copy = {
     consentBefore: "Li e concordo com o ",
     consentLink: "Aviso legal e privacidade",
     consentAfter: ".",
-    submit: "Enviar",
-    sending: "Enviando",
+    submit: "Falar com o especialista",
+    sending: "Abrindo o WhatsApp",
     close: "Fechar",
     successTitle: "Dados recebidos",
     successText: "Agora é só continuar a conversa com o nosso especialista no WhatsApp.",
