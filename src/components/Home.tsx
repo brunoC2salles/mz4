@@ -193,7 +193,7 @@ export function Home() {
           <div className="duas">
             {[
               { rot: ui.wood, item: h.essences.items[0], src: "/images/detalhes/tabua.jpg", alt: ui.woodAlt },
-              { rot: ui.craft, item: h.essences.items[1], src: "/images/detalhes/poltrona-peca-unica-larga.jpg", alt: ui.craftAlt },
+              { rot: ui.craft, item: h.essences.items[1], src: "/images/detalhes/poltrona-sala-larga.jpg", alt: ui.craftAlt },
             ].map(({ rot, item, src, alt }) => (
               <article key={rot}>
                 <div>
