@@ -12,7 +12,7 @@ import { useIdioma } from "./idioma";
  * REAIS lista as fotos feitas no próprio local, que não levam o aviso.
  */
 const FOTOS: Record<string, string[]> = {
-  poltronas: ["poltrona-na-sala", "poltrona-no-hall", "poltrona-na-biblioteca"],
+  poltronas: ["poltrona-tronco-na-sala", "poltrona-no-hall", "poltrona-na-biblioteca"],
   aparadores: [],
   bancos: ["banco-na-varanda", "banco-no-lobby", "banco-no-banho"],
   "mesas-de-jantar": [],
