@@ -5,10 +5,9 @@ import type { FormEvent, ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { copy } from "@/content/pt";
+import { COPIAS } from "@/content/idiomas";
 import { waLink } from "@/lib/site";
-
-const TIPOS = copy.products.items.map((c) => c.title);
+import { useIdioma } from "./idioma";
 
 type LeadContextValue = { openLead: () => void };
 
@@ -35,7 +34,9 @@ type Status = "idle" | "sending" | "done" | "error";
 type FieldErrors = Partial<Record<"name" | "phone" | "email" | "consent", string>>;
 
 function LeadDialog({ onClose }: { onClose: () => void }) {
+  const { lang, copy, rota } = useIdioma();
   const t = copy.form;
+  const TIPOS = copy.products.items;
   const pathname = usePathname();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -63,7 +64,10 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
 
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
-    const phone = String(data.get("phone") ?? "").replace(/\D/g, "");
+    const digitado = String(data.get("phone") ?? "").trim();
+    /* "+" ou "00" na frente, ou site em inglês/espanhol: o número já traz o código do país */
+    const internacional = lang !== "pt" || /^(\+|00)/.test(digitado);
+    const phone = digitado.replace(/\D/g, "").replace(/^00/, "");
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
     const consent = data.get("consent") === "on";
@@ -79,11 +83,15 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
 
     setStatus("sending");
 
+    /* tipos guarda o slug: a mensagem vai no idioma do visitante e o CRM recebe em português */
+    const escolhidos = TIPOS.filter((c) => tipos.includes(c.slug)).map((c) => c.title);
+    const paraCrm = COPIAS.pt.products.items.filter((c) => tipos.includes(c.slug)).map((c) => c.title);
+
     /* A janela do WhatsApp abre já no clique (senão o navegador bloqueia) e recebe o link depois de salvar */
     const janela = window.open("", "_blank");
     const texto = [
-      `Olá! Vim pelo site da MZ4 Ateliê. Meu nome é ${name}.`,
-      tipos.length ? `Procuro: ${tipos.join(", ")}.` : "",
+      copy.whatsapp.hello.replace("{nome}", () => name),
+      escolhidos.length ? copy.whatsapp.looking.replace("{tipos}", escolhidos.join(", ")) : "",
       message,
     ]
       .filter(Boolean)
@@ -94,7 +102,17 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
       await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, message, consent, website, source: pathname, types: tipos }),
+        body: JSON.stringify({
+          name,
+          /* o "+" avisa o CRM que o número já tem o código do país */
+          phone: internacional ? `+${phone}` : phone,
+          email,
+          message,
+          consent,
+          website,
+          source: pathname,
+          types: paraCrm,
+        }),
       });
     } catch {
       /* mesmo se a gravação falhar, a conversa segue pelo WhatsApp */
@@ -150,7 +168,7 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
             </h2>
             <p className="mt-4 text-sand-soft">{t.successText}</p>
             <a
-              href={waLink()}
+              href={waLink(copy.whatsapp.first)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary mt-8 w-full"
@@ -199,19 +217,19 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
               <fieldset>
                 <legend className="block text-xs uppercase tracking-[0.18em] text-sand-soft">{t.types}</legend>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {TIPOS.map((tipo) => {
-                    const ativo = tipos.includes(tipo);
+                  {TIPOS.map(({ slug, title }) => {
+                    const ativo = tipos.includes(slug);
                     return (
                       <button
-                        key={tipo}
+                        key={slug}
                         type="button"
                         aria-pressed={ativo}
-                        onClick={() => setTipos((ts) => (ativo ? ts.filter((x) => x !== tipo) : [...ts, tipo]))}
+                        onClick={() => setTipos((ts) => (ativo ? ts.filter((x) => x !== slug) : [...ts, slug]))}
                         className={`rounded-full border px-3.5 py-1.5 text-xs tracking-[0.08em] transition-colors ${
                           ativo ? "border-sand bg-sand text-tinta" : "border-edge text-sand-soft hover:border-sand-soft"
                         }`}
                       >
-                        {tipo}
+                        {title}
                       </button>
                     );
                   })}
@@ -241,7 +259,7 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
                   <span>
                     {t.consentBefore}
                     <Link
-                      href="/aviso-legal"
+                      href={rota("legal")}
                       target="_blank"
                       className="text-sand underline underline-offset-4"
                     >
@@ -262,7 +280,7 @@ function LeadDialog({ onClose }: { onClose: () => void }) {
               <div role="alert" className="mt-6 border border-edge p-4 text-sm text-sand-soft">
                 <p>{t.errorText}</p>
                 <a
-                  href={waLink()}
+                  href={waLink(copy.whatsapp.first)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-3 inline-block text-sand underline underline-offset-4"

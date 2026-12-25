@@ -4,25 +4,25 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { copy } from "@/content/pt";
+import { COOKIE_IDIOMA, HTML_LANG, IDIOMAS, mesmaPagina } from "@/lib/rotas";
 import { useLead } from "./LeadProvider";
-
-const LANGS = [
-  { code: "PT", active: true },
-  { code: "EN", active: false },
-  { code: "ES", active: false },
-];
+import { useIdioma } from "./idioma";
 
 export function Header() {
+  const { lang, copy, rota } = useIdioma();
   const t = copy.header;
   const pathname = usePathname();
   const { openLead } = useLead();
   const [open, setOpen] = useState(false);
   const [claro, setClaro] = useState(false);
   /* Na abertura da home o MZ4 grande já é a marca: o logo do cabeçalho some */
-  const [naAbertura, setNaAbertura] = useState(pathname === "/");
+  const [naAbertura, setNaAbertura] = useState(pathname === rota("home"));
 
   useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    document.documentElement.lang = HTML_LANG[lang];
+  }, [lang]);
 
   useEffect(() => {
     /* Sobre painéis claros (carvalho) o logo e o menu ficam escuros */
@@ -56,8 +56,8 @@ export function Header() {
   }, [open]);
 
   const items = [
-    { label: t.home, href: "/" },
-    { label: t.pieces, href: "/pecas" },
+    { label: t.home, href: rota("home") },
+    { label: t.pieces, href: rota("pecas") },
   ];
 
   return (
@@ -69,7 +69,7 @@ export function Header() {
       >
         <div className="flex h-20 items-center justify-between px-6 md:px-[4vw]">
           <Link
-            href="/"
+            href={rota("home")}
             aria-label={copy.brand}
             className="block"
           >
@@ -118,7 +118,7 @@ export function Header() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <nav aria-label="Principal" className="container-x">
+            <nav aria-label={copy.ui.nav} className="container-x">
               <ul className="space-y-5 md:space-y-7">
                 {items.map((item, i) => (
                   <motion.li
@@ -163,21 +163,22 @@ export function Header() {
               >
                 <span className="eyebrow">{t.language}</span>
                 <ul className="flex items-center gap-5 text-sm tracking-[0.2em]">
-                  {LANGS.map((lang) => (
-                    <li key={lang.code}>
-                      {lang.active ? (
-                        <span className="text-sand" aria-current="true">
-                          {lang.code}
-                        </span>
-                      ) : (
-                        <span
-                          className="cursor-not-allowed text-sand-dim"
-                          title={t.soon}
-                          aria-disabled="true"
-                        >
-                          {lang.code}
-                        </span>
-                      )}
+                  {IDIOMAS.map((codigo) => (
+                    <li key={codigo}>
+                      {/* link comum (não Link): a página recarrega já com a escolha gravada */}
+                      <a
+                        href={mesmaPagina(pathname, codigo)}
+                        hrefLang={HTML_LANG[codigo]}
+                        aria-current={codigo === lang ? "true" : undefined}
+                        onClick={() => {
+                          document.cookie = `${COOKIE_IDIOMA}=${codigo}; path=/; max-age=31536000; samesite=lax`;
+                        }}
+                        className={`inline-flex min-h-11 items-center uppercase transition-colors ${
+                          codigo === lang ? "text-sand" : "text-sand-dim hover:text-paper"
+                        }`}
+                      >
+                        {codigo}
+                      </a>
                     </li>
                   ))}
                 </ul>

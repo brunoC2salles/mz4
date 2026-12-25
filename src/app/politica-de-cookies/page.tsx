@@ -1,16 +1,11 @@
-import type { Metadata } from "next";
-import { copy } from "@/content/pt";
-import { site } from "@/lib/site";
+import { metaPagina } from "@/lib/seo";
+import { COPIAS } from "@/content/idiomas";
 import { LegalPage } from "@/components/LegalPage";
 
-const t = copy.cookies;
+export const metadata = metaPagina("cookies", "pt");
 
-export const metadata: Metadata = {
-  title: t.seo.title,
-  description: t.seo.description,
-  alternates: { canonical: `${site.url}/politica-de-cookies` },
-};
+const t = COPIAS.pt.cookies;
 
-export default function CookiesPage() {
+export default function Page() {
   return <LegalPage h1={t.h1} updated={t.updated} sections={t.sections} />;
 }

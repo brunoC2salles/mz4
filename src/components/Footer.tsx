@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import { copy } from "@/content/pt";
 import { addressLine, site, waLink } from "@/lib/site";
+import { useIdioma } from "./idioma";
 
 export function Footer() {
+  const { copy, rota } = useIdioma();
   const t = copy.footer;
   return (
     <footer className="rodape">
@@ -18,7 +21,7 @@ export function Footer() {
         </div>
         <div>
           <h4>{t.contact}</h4>
-          <a href={waLink()} target="_blank" rel="noopener noreferrer">
+          <a href={waLink(copy.whatsapp.first)} target="_blank" rel="noopener noreferrer">
             {site.whatsappDisplay}
           </a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -31,8 +34,8 @@ export function Footer() {
         </div>
         <div>
           <h4>{t.legal}</h4>
-          <Link href="/politica-de-cookies">{t.cookies}</Link>
-          <Link href="/aviso-legal">{t.notice}</Link>
+          <Link href={rota("cookies")}>{t.cookies}</Link>
+          <Link href={rota("legal")}>{t.notice}</Link>
         </div>
       </div>
       <div className="legal">
@@ -40,7 +43,7 @@ export function Footer() {
           {site.company} · CNPJ {site.cnpj}
         </span>
         <span>{addressLine}</span>
-        <span>Peças reais do ateliê. Parte das fotos tem ambientação ilustrativa.</span>
+        <span>{copy.ui.photosNote}</span>
         <span>© 2026 MZ4 Ateliê. {t.rights}</span>
       </div>
     </footer>

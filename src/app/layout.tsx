@@ -5,6 +5,7 @@ import { LeadProvider } from "@/components/LeadProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollFx } from "@/components/ScrollFx";
+import { IdiomaRaiz } from "@/components/idioma";
 import { site } from "@/lib/site";
 import { copy } from "@/content/pt";
 
@@ -74,18 +75,26 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${texto.variable}`}>
+    <html lang="pt-BR" className={`${display.variable} ${texto.variable}`} suppressHydrationWarning>
       <body>
+        {/* idioma da página no <html> antes de qualquer leitura (EN e ES) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `var i=location.pathname.split("/")[1];if(i==="en"||i==="es")document.documentElement.lang=i`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <LeadProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <ScrollFx />
-        </LeadProvider>
+        <IdiomaRaiz>
+          <LeadProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+            <ScrollFx />
+          </LeadProvider>
+        </IdiomaRaiz>
       </body>
     </html>
   );

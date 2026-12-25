@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import { copy } from "@/content/pt";
+import { useIdioma } from "@/components/idioma";
 import { semViuva } from "@/components/semViuva";
 
 export default function NotFound() {
+  const { copy, rota } = useIdioma();
   const t = copy.notFound;
   return (
     <section className="noite flex min-h-[100svh] flex-col justify-end px-[4vw] pb-[8svh] pt-36">
@@ -18,10 +21,10 @@ export default function NotFound() {
       >
         <p className="max-w-[40ch] text-lg text-sand-soft">{semViuva(t.text)}</p>
         <div className="flex flex-col gap-2.5 sm:flex-row">
-          <Link href="/" className="btn btn-cheio">
+          <Link href={rota("home")} className="btn btn-cheio">
             {copy.buttons.goHome}
           </Link>
-          <Link href="/pecas" className="btn btn-ghost">
+          <Link href={rota("pecas")} className="btn btn-ghost">
             {copy.buttons.seePieces}
           </Link>
         </div>

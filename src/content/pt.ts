@@ -1,6 +1,6 @@
 /**
  * Todo o texto do site em português (fonte: doc copy-pt-site.md do projeto).
- * Inglês e espanhol entram depois, com a mesma estrutura.
+ * en.ts e es.ts seguem a mesma estrutura: texto novo aqui precisa entrar nos três.
  */
 export const copy = {
   brand: "MZ4 Ateliê",
@@ -13,7 +13,44 @@ export const copy = {
     pieces: "Peças",
     specialist: "Falar com o nosso especialista",
     language: "Idioma",
-    soon: "Em breve",
+  },
+
+  ui: {
+    nav: "Principal",
+    slogan: ["Mobiliário", "com essência."],
+    phrases: ["Madeira nativa", "Feita à mão", "Sob encomenda", "Para durar por gerações"],
+    manifesto: "Manifesto",
+    wood: "A madeira",
+    woodAlt: "Veio de madeira nativa",
+    craft: "O ofício",
+    craftAlt: "Poltrona esculpida em madeira nativa, em uma sala de estar",
+    atelier: "O ateliê",
+    delivered: "Peças entregues",
+    since: "Desde",
+    making: "Fazendo móveis",
+    years: "Anos envolvidos com construção",
+    collection: "A coleção",
+    see: "Ver",
+    order: "O pedido",
+    orderTitle: ["Como funciona", "o pedido"],
+    questions: "Dúvidas",
+    faqTitle: ["Perguntas", "frequentes"],
+    closingTitle: ["Conte o que o", "seu espaço pede"],
+    categories: "Categorias",
+    all: "Todas",
+    enlarge: "Ampliar",
+    alsoToOrder: "Também sob encomenda",
+    sawPiece: "Viu uma peça que combina com o seu espaço? Conte para o nosso especialista.",
+    previous: "Foto anterior",
+    next: "Próxima foto",
+    illustrative: "Ambientação ilustrativa",
+    photosNote: "Peças reais do ateliê. Parte das fotos tem ambientação ilustrativa.",
+  },
+
+  whatsapp: {
+    first: "Olá! Vim pelo site da MZ4 Ateliê e gostaria de conversar com o especialista sobre uma peça.",
+    hello: "Olá! Vim pelo site da MZ4 Ateliê. Meu nome é {nome}.",
+    looking: "Procuro: {tipos}.",
   },
 
   buttons: {
@@ -316,7 +353,7 @@ export const copy = {
       description: "Como o site da MZ4 Ateliê usa cookies e como você pode gerenciá-los.",
     },
     h1: "Política de cookies",
-    updated: "Última atualização: 18/12/2026",
+    updated: "Última atualização: 25/12/2026",
     sections: [
       {
         title: "1. O que são cookies",
@@ -329,7 +366,7 @@ export const copy = {
         items: [
           {
             label: "Essenciais",
-            text: "Necessários para o site funcionar. Não precisam de consentimento.",
+            text: "Necessários para o site funcionar, como o que lembra o idioma escolhido no menu. Não precisam de consentimento.",
           },
           {
             label: "Análise e marketing",

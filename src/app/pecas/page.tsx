@@ -1,16 +1,8 @@
-import type { Metadata } from "next";
-import { copy } from "@/content/pt";
-import { site } from "@/lib/site";
+import { metaPagina } from "@/lib/seo";
 import { Pecas } from "@/components/Pecas";
 
-const t = copy.products;
+export const metadata = metaPagina("pecas", "pt");
 
-export const metadata: Metadata = {
-  title: t.seo.title,
-  description: t.seo.description,
-  alternates: { canonical: `${site.url}/pecas` },
-};
-
-export default function PecasPage() {
+export default function Page() {
   return <Pecas />;
 }

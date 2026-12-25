@@ -3,11 +3,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { copy } from "@/content/pt";
 import { useLead } from "./LeadProvider";
 import { semViuva } from "./semViuva";
-
-const t = copy.products;
+import { useIdioma } from "./idioma";
 
 /**
  * Fotos por categoria: peças reais do ateliê em ambientes ilustrativos.
@@ -29,11 +27,6 @@ const REAIS = ["mesa-de-centro-real"];
 
 type Foto = { arquivo: string; slug: string; categoria: string; texto: string };
 
-const TODAS: Foto[] = t.items.flatMap((c) =>
-  (FOTOS[c.slug] ?? []).map((arquivo) => ({ arquivo, slug: c.slug, categoria: c.title, texto: c.text })),
-);
-const SEM_FOTO = t.items.filter((c) => !(FOTOS[c.slug] ?? []).length);
-
 const EASE = [0.23, 1, 0.32, 1] as const;
 
 function Seta({ lado }: { lado: "esq" | "dir" }) {
@@ -46,6 +39,17 @@ function Seta({ lado }: { lado: "esq" | "dir" }) {
 
 export function Pecas() {
   const { openLead } = useLead();
+  const { copy, rota } = useIdioma();
+  const t = copy.products;
+  const ui = copy.ui;
+  const TODAS: Foto[] = useMemo(
+    () =>
+      t.items.flatMap((c) =>
+        (FOTOS[c.slug] ?? []).map((arquivo) => ({ arquivo, slug: c.slug, categoria: c.title, texto: c.text })),
+      ),
+    [t],
+  );
+  const SEM_FOTO = t.items.filter((c) => !(FOTOS[c.slug] ?? []).length);
   const [filtro, setFiltro] = useState<string>("todas");
   const [aberta, setAberta] = useState<number | null>(null);
 
@@ -53,15 +57,15 @@ export function Pecas() {
   useEffect(() => {
     const slug = window.location.hash.slice(1);
     if (t.items.some((c) => c.slug === slug)) setFiltro(slug);
-  }, []);
+  }, [t]);
 
   function escolher(slug: string) {
     setFiltro(slug);
     setAberta(null);
-    window.history.replaceState(null, "", slug === "todas" ? "/pecas" : `/pecas#${slug}`);
+    window.history.replaceState(null, "", slug === "todas" ? rota("pecas") : `${rota("pecas")}#${slug}`);
   }
 
-  const visiveis = useMemo(() => (filtro === "todas" ? TODAS : TODAS.filter((f) => f.slug === filtro)), [filtro]);
+  const visiveis = useMemo(() => (filtro === "todas" ? TODAS : TODAS.filter((f) => f.slug === filtro)), [filtro, TODAS]);
   const semFotoVisiveis = filtro === "todas" ? SEM_FOTO : SEM_FOTO.filter((c) => c.slug === filtro);
   const categoria = t.items.find((c) => c.slug === filtro);
 
@@ -98,9 +102,9 @@ export function Pecas() {
       </div>
 
       {/* Filtro por categoria, preso abaixo do cabeçalho */}
-      <nav aria-label="Categorias" className="pecas-filtro">
+      <nav aria-label={ui.categories} className="pecas-filtro">
         <div className="flex gap-2 overflow-x-auto px-6 pb-4 md:flex-wrap md:px-[4vw]">
-          {[{ slug: "todas", title: "Todas" }, ...t.items].map((c) => (
+          {[{ slug: "todas", title: ui.all }, ...t.items].map((c) => (
             <button
               key={c.slug}
               type="button"
@@ -133,7 +137,7 @@ export function Pecas() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.35, ease: EASE }}
                 >
-                  <button type="button" onClick={() => setAberta(i)} className="pecas-foto group" aria-label={`Ampliar: ${f.categoria}`}>
+                  <button type="button" onClick={() => setAberta(i)} className="pecas-foto group" aria-label={`${ui.enlarge}: ${f.categoria}`}>
                     <span className="relative block aspect-[4/5] overflow-hidden">
                       <Image
                         src={`/images/produtos/${f.arquivo}.jpg`}
@@ -153,13 +157,13 @@ export function Pecas() {
 
         {semFotoVisiveis.length > 0 && (
           <section className={visiveis.length ? "mt-20" : ""}>
-            {filtro === "todas" && <p className="rot">Também sob encomenda</p>}
+            {filtro === "todas" && <p className="rot">{ui.alsoToOrder}</p>}
             <div className="grid gap-4 md:grid-cols-2">
               {semFotoVisiveis.map((c) => (
                 <div key={c.slug} className="pecas-encomenda">
                   <h2 className="disp text-[clamp(2rem,3.4vw,3rem)] leading-none">{c.title}</h2>
                   <p className="mt-4 max-w-[46ch] leading-relaxed opacity-80">{semViuva(c.text)}</p>
-                  <p className="mt-2 text-sm opacity-60">Cada projeto nasce da conversa com o especialista.</p>
+                  <p className="mt-2 text-sm opacity-60">{t.empty.text}</p>
                   <button type="button" onClick={openLead} className="btn btn-cheio mt-8">
                     {copy.buttons.specialist}
                   </button>
@@ -171,7 +175,7 @@ export function Pecas() {
 
         <div className="mt-20 flex flex-col items-start gap-6 border-t border-current/20 pt-10 md:flex-row md:items-center md:justify-between">
           <p className="max-w-[44ch] text-[clamp(1.05rem,1.4vw,1.3rem)] leading-snug">
-            {semViuva("Viu uma peça que combina com o seu espaço? Conte para o nosso especialista.")}
+            {semViuva(ui.sawPiece)}
           </p>
           <button type="button" onClick={openLead} className="btn btn-cheio">
             {copy.buttons.specialist}
@@ -206,10 +210,10 @@ export function Pecas() {
               </motion.div>
               {visiveis.length > 1 && (
                 <>
-                  <button type="button" onClick={() => passar(-1)} className="pecas-seta left-2 md:left-4" aria-label="Foto anterior">
+                  <button type="button" onClick={() => passar(-1)} className="pecas-seta left-2 md:left-4" aria-label={ui.previous}>
                     <Seta lado="esq" />
                   </button>
-                  <button type="button" onClick={() => passar(1)} className="pecas-seta right-2 md:right-4" aria-label="Próxima foto">
+                  <button type="button" onClick={() => passar(1)} className="pecas-seta right-2 md:right-4" aria-label={ui.next}>
                     <Seta lado="dir" />
                   </button>
                 </>
@@ -224,7 +228,7 @@ export function Pecas() {
               </p>
               <h2 className="disp text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none">{atual.categoria}</h2>
               <p className="leading-relaxed opacity-80">{semViuva(atual.texto)}</p>
-              {!REAIS.includes(atual.arquivo) && <p className="text-sm opacity-60">Ambientação ilustrativa</p>}
+              {!REAIS.includes(atual.arquivo) && <p className="text-sm opacity-60">{ui.illustrative}</p>}
               <button
                 type="button"
                 className="btn btn-cheio mt-2 self-start whitespace-nowrap px-5"
@@ -236,7 +240,7 @@ export function Pecas() {
                 {copy.buttons.specialist}
               </button>
             </aside>
-            <button type="button" onClick={fechar} className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center" aria-label="Fechar">
+            <button type="button" onClick={fechar} className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center" aria-label={copy.form.close}>
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>

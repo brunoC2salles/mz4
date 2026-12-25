@@ -19,9 +19,6 @@ export const site = {
 
 export const addressLine = `${site.address.street}, ${site.address.district}, ${site.address.city}/${site.address.region}, CEP ${site.address.zip}`;
 
-export const whatsappMessage =
-  "Olá! Vim pelo site da MZ4 Ateliê e gostaria de conversar com o especialista sobre uma peça.";
-
-export function waLink(message: string = whatsappMessage): string {
+export function waLink(message: string): string {
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

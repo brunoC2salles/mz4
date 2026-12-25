@@ -5,25 +5,24 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { copy } from "@/content/pt";
 import { OpenLeadButton } from "./OpenLeadButton";
 import { animarPilha, scrub } from "./pilha";
 import { semViuva } from "./semViuva";
+import { useIdioma } from "./idioma";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const h = copy.home;
-
-/** Frases que aparecem entre as fatias da tábua (todas já presentes no texto do site). */
-const FRASES = ["Madeira nativa", "Feita à mão", "Sob encomenda", "Para durar por gerações"];
-
-/** Números do ateliê, ditados pelo cliente. */
-const SECUNDARIOS: { alvo: number; rotulo: string; antes?: string; conta: boolean }[] = [
-  { alvo: 2019, antes: "Desde", rotulo: "Fazendo móveis", conta: false },
-  { alvo: 36, rotulo: "Anos envolvidos com construção", conta: true },
-];
-
 export function Home() {
+  const { copy, rota } = useIdioma();
+  const h = copy.home;
+  const ui = copy.ui;
+  /* Frases que aparecem entre as fatias da tábua */
+  const FRASES = ui.phrases;
+  /* Números do ateliê, ditados pelo cliente */
+  const SECUNDARIOS: { alvo: number; rotulo: string; antes?: string; conta: boolean }[] = [
+    { alvo: 2019, antes: ui.since, rotulo: ui.making, conta: false },
+    { alvo: 36, rotulo: ui.years, conta: true },
+  ];
   const root = useRef<HTMLDivElement>(null);
   const cats = copy.products.items;
 
@@ -131,10 +130,10 @@ export function Home() {
             </p>
             <h1 className="titulo titulo-frase">
               <span className="mascara">
-                <span className="nw">Mobiliário</span>
+                <span className="nw">{ui.slogan[0]}</span>
               </span>
               <span className="mascara">
-                <span className="nw">com essência.</span>
+                <span className="nw">{ui.slogan[1]}</span>
               </span>
             </h1>
             {/* A tábua já vem desenhada no HTML; a animação só move as fatias */}
@@ -152,7 +151,7 @@ export function Home() {
               <div className="linha">
                 <p className="suave">{semViuva(h.hero.support)}</p>
                 <div className="flex flex-wrap gap-2.5">
-                  <Link href="/pecas" className="btn btn-cheio">
+                  <Link href={rota("pecas")} className="btn btn-cheio">
                     {copy.buttons.seePieces}
                   </Link>
                   <OpenLeadButton className="btn btn-ghost">{copy.buttons.specialist}</OpenLeadButton>
@@ -176,7 +175,7 @@ export function Home() {
       {/* Manifesto */}
       <section className="painel carvalho" data-tom="claro">
         <div className="dentro">
-          <p className="rot">Manifesto</p>
+          <p className="rot">{ui.manifesto}</p>
           <p className="manifesto disp">
             {manifesto.map((w, i) => (
               <span key={i}>
@@ -193,8 +192,8 @@ export function Home() {
         <div className="dentro">
           <div className="duas">
             {[
-              { rot: "A madeira", item: h.essences.items[0], src: "/images/detalhes/tabua.jpg", alt: "Veio de madeira nativa" },
-              { rot: "O ofício", item: h.essences.items[1], src: "/images/detalhes/poltrona-sala-larga.jpg", alt: "Poltrona esculpida em madeira nativa, em uma sala de estar" },
+              { rot: ui.wood, item: h.essences.items[0], src: "/images/detalhes/tabua.jpg", alt: ui.woodAlt },
+              { rot: ui.craft, item: h.essences.items[1], src: "/images/detalhes/poltrona-sala-larga.jpg", alt: ui.craftAlt },
             ].map(({ rot, item, src, alt }) => (
               <article key={rot}>
                 <div>
@@ -215,13 +214,13 @@ export function Home() {
       {/* O ateliê: 200+ em destaque */}
       <section className="painel nogueira">
         <div className="dentro">
-          <p className="rot">O ateliê</p>
+          <p className="rot">{ui.atelier}</p>
           <dl className="atelie disp">
             <div className="principal">
               <dd data-n="200" data-s="+">
                 200+
               </dd>
-              <dt>Peças entregues</dt>
+              <dt>{ui.delivered}</dt>
             </div>
             <div className="secundarios">
               {SECUNDARIOS.map((f) => (
@@ -237,7 +236,7 @@ export function Home() {
                   <dt>{f.rotulo}</dt>
                 </div>
               ))}
-              <Link href="/pecas" className="link">
+              <Link href={rota("pecas")} className="link">
                 {copy.buttons.seePieces} <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
@@ -249,13 +248,13 @@ export function Home() {
       {/* A coleção */}
       <section className="painel carvalho" data-tom="claro">
         <div className="dentro">
-          <p className="rot">A coleção</p>
+          <p className="rot">{ui.collection}</p>
           <ul className="lista disp">
             {cats.map((c) => (
               <li key={c.slug}>
-                <Link href={`/pecas#${c.slug}`}>
+                <Link href={`${rota("pecas")}#${c.slug}`}>
                   <span className="nw">{c.title}</span>
-                  <small>Ver</small>
+                  <small>{ui.see}</small>
                 </Link>
               </li>
             ))}
@@ -266,9 +265,9 @@ export function Home() {
 
       {/* Como funciona o pedido */}
       <section className="fluxo pedido">
-        <p className="rot">O pedido</p>
+        <p className="rot">{ui.order}</p>
         <h2>
-          <span className="nw">Como funciona</span> <span className="nw">o pedido</span>
+          <span className="nw">{ui.orderTitle[0]}</span> <span className="nw">{ui.orderTitle[1]}</span>
         </h2>
         <ol>
           <span className="fio" aria-hidden />
@@ -288,11 +287,11 @@ export function Home() {
       <section className="fluxo faq-sec carvalho" data-tom="claro">
         <div className="faq">
           <div>
-            <p className="rot">Dúvidas</p>
+            <p className="rot">{ui.questions}</p>
             <h2>
-              <span className="nw">Perguntas</span>
+              <span className="nw">{ui.faqTitle[0]}</span>
               <br />
-              <span className="nw">frequentes</span>
+              <span className="nw">{ui.faqTitle[1]}</span>
             </h2>
           </div>
           <div>
@@ -313,9 +312,9 @@ export function Home() {
       <section className="painel nogueira">
         <div className="dentro fim">
           <h2>
-            <span className="nw">Conte o que o</span>
+            <span className="nw">{ui.closingTitle[0]}</span>
             <br />
-            <span className="nw">seu espaço pede</span>
+            <span className="nw">{ui.closingTitle[1]}</span>
           </h2>
           <p className="suave">{semViuva(h.closing.text)}</p>
           <OpenLeadButton className="btn btn-cheio">{copy.buttons.specialist}</OpenLeadButton>
