@@ -194,7 +194,7 @@ export function Home() {
           <div className="duas">
             {[
               { rot: "A madeira", item: h.essences.items[0], src: "/images/detalhes/tabua.jpg", alt: "Veio de madeira nativa" },
-              { rot: "O ofício", item: h.essences.items[1], src: "/images/produtos/poltronas-1.jpg", alt: "Poltrona esculpida em madeira nativa" },
+              { rot: "O ofício", item: h.essences.items[1], src: "/images/detalhes/poltrona-sala-larga.jpg", alt: "Poltrona esculpida em madeira nativa, em uma sala de estar" },
             ].map(({ rot, item, src, alt }) => (
               <article key={rot}>
                 <div>

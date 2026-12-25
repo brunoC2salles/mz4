@@ -10,21 +10,22 @@ import { semViuva } from "./semViuva";
 const t = copy.products;
 
 /**
- * Fotos por categoria. Mesas laterais: só as fotos 3 e 4.
- * Trocar o arquivo mantendo o nome atualiza o site.
+ * Fotos por categoria: peças reais do ateliê em ambientes ilustrativos.
+ * REAIS lista as fotos feitas no próprio local, que não levam o aviso.
  */
 const FOTOS: Record<string, string[]> = {
-  poltronas: ["poltronas-1", "poltronas-2", "poltronas-3", "poltronas-4"],
+  poltronas: ["poltrona-na-sala", "poltrona-no-hall", "poltrona-na-biblioteca"],
   aparadores: [],
-  bancos: ["bancos-1", "bancos-2", "bancos-3", "bancos-4"],
+  bancos: ["banco-na-varanda", "banco-no-lobby", "banco-no-banho"],
   "mesas-de-jantar": [],
-  "mesas-de-centro": ["mesas-de-centro-1", "mesas-de-centro-2", "mesas-de-centro-3"],
-  "mesas-laterais": ["mesas-laterais-3", "mesas-laterais-4"],
+  "mesas-de-centro": ["mesa-de-centro-na-sala", "mesa-de-centro-no-estar", "mesa-de-centro-real"],
+  "mesas-laterais": ["mesa-lateral-na-leitura"],
   espelhos: [],
-  "pecas-de-mesa": ["pecas-de-mesa-1", "pecas-de-mesa-2"],
+  "pecas-de-mesa": ["peca-de-mesa-na-cozinha"],
   "objetos-decorativos": [],
   esculturas: [],
 };
+const REAIS = ["mesa-de-centro-real"];
 
 type Foto = { arquivo: string; slug: string; categoria: string; texto: string };
 
@@ -223,6 +224,7 @@ export function Pecas() {
               </p>
               <h2 className="disp text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none">{atual.categoria}</h2>
               <p className="leading-relaxed opacity-80">{semViuva(atual.texto)}</p>
+              {!REAIS.includes(atual.arquivo) && <p className="text-sm opacity-60">Ambientação ilustrativa</p>}
               <button
                 type="button"
                 className="btn btn-cheio mt-2 self-start whitespace-nowrap px-5"

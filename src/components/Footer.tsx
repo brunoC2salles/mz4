@@ -40,6 +40,7 @@ export function Footer() {
           {site.company} · CNPJ {site.cnpj}
         </span>
         <span>{addressLine}</span>
+        <span>Peças reais do ateliê. Parte das fotos tem ambientação ilustrativa.</span>
         <span>© 2026 MZ4 Ateliê. {t.rights}</span>
       </div>
     </footer>
