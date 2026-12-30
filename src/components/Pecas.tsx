@@ -14,8 +14,8 @@ import { useIdioma } from "./idioma";
 const FOTOS: Record<string, string[]> = {
   poltronas: ["poltrona-tronco-na-sala", "poltrona-no-hall", "poltrona-na-biblioteca"],
   aparadores: [],
-  bancos: ["banco-na-varanda", "banco-no-lobby", "banco-no-banho"],
-  "mesas-de-jantar": ["mesa-de-jantar-base-v", "mesa-de-jantar-preta", "mesa-de-jantar-vazada", "mesa-de-jantar-com-cadeiras"],
+  bancos: ["banco-na-varanda", "banco-no-lobby", "banco-no-banho", "banco-vazado"],
+  "mesas-de-jantar": ["mesa-de-jantar-base-v", "mesa-de-jantar-preta", "mesa-de-jantar-com-cadeiras"],
   "mesas-de-centro": ["mesa-de-centro-na-sala", "mesa-de-centro-no-estar", "mesa-de-centro-real"],
   "mesas-laterais": ["mesa-lateral-na-leitura"],
   espelhos: ["espelho-sobre-tronco"],
@@ -23,7 +23,7 @@ const FOTOS: Record<string, string[]> = {
   "objetos-decorativos": [],
   esculturas: [],
 };
-const REAIS = ["mesa-de-centro-real"];
+const REAIS = ["mesa-de-centro-real", "champanheira-piscina"];
 
 type Foto = { arquivo: string; slug: string; categoria: string; texto: string };
 
