@@ -15,7 +15,7 @@ const FOTOS: Record<string, string[]> = {
   poltronas: ["poltrona-tronco-na-sala", "poltrona-no-hall", "poltrona-na-biblioteca"],
   aparadores: [],
   bancos: ["banco-na-varanda", "banco-no-lobby", "banco-no-banho", "banco-vazado"],
-  "mesas-de-jantar": ["mesa-de-jantar-base-v", "mesa-de-jantar-preta", "mesa-de-jantar-com-cadeiras"],
+  "mesas-de-jantar": ["mesa-de-jantar-borda-natural", "mesa-de-jantar-preta", "mesa-de-jantar-com-cadeiras"],
   "mesas-de-centro": ["mesa-de-centro-na-sala", "mesa-de-centro-no-estar", "mesa-de-centro-real"],
   "mesas-laterais": ["mesa-lateral-na-leitura"],
   espelhos: ["espelho-sobre-tronco"],
