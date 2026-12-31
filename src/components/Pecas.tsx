@@ -25,7 +25,7 @@ const FOTOS: Record<string, string[][]> = {
     ["espelho-lavabo-bancada", "espelho-lavabo-lateral", "espelho-lavabo-detalhe"],
   ],
   "pecas-de-mesa": [["champanheira-piscina"], ["peca-de-mesa-na-cozinha"]],
-  "objetos-decorativos": [],
+  "objetos-decorativos": [["objeto-tronco-com-hera"]],
   esculturas: [],
 };
 const REAIS = ["mesa-de-centro-real", "champanheira-piscina", "espelho-organico-aparador", "espelho-organico-frente", "espelho-organico-detalhe", "espelho-lavabo-bancada", "espelho-lavabo-lateral", "espelho-lavabo-detalhe"];
