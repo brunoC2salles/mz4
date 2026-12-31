@@ -988,6 +988,16 @@ details > summary {
   width: 100%;
   cursor: zoom-in;
 }
+.pecas-trilho {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.pecas-trilho::-webkit-scrollbar {
+  display: none;
+}
 .pecas-encomenda {
   border: 1px solid color-mix(in srgb, var(--color-tinta) 18%, transparent);
   padding: clamp(1.5rem, 3vw, 2.5rem);
@@ -1003,6 +1013,21 @@ details > summary {
   justify-content: center;
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+/* Setas do cartão: só com mouse ou teclado; no celular a foto é arrastada */
+.pecas-seta-cartao {
+  color: var(--color-paper);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.group:hover > .relative > .pecas-seta-cartao,
+.pecas-seta-cartao:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .pecas-seta-cartao {
+    display: none;
+  }
 }
 
 /* Computador: o MZ4 da abertura desce para ficar perto da tábua */

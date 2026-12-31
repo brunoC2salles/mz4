@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useLead } from "./LeadProvider";
@@ -8,24 +8,29 @@ import { semViuva } from "./semViuva";
 import { useIdioma } from "./idioma";
 
 /**
- * Fotos por categoria: peças reais do ateliê em ambientes ilustrativos.
+ * Peças por categoria: cada lista interna são as fotos de uma mesma peça,
+ * que aparecem em carrossel num só cartão. Ambientes ilustrativos.
  * REAIS lista as fotos feitas no próprio local, que não levam o aviso.
  */
-const FOTOS: Record<string, string[]> = {
-  poltronas: ["poltrona-tronco-na-sala", "poltrona-no-hall", "poltrona-na-biblioteca"],
+const FOTOS: Record<string, string[][]> = {
+  poltronas: [["poltrona-tronco-na-sala"], ["poltrona-no-hall", "poltrona-na-biblioteca"]],
   aparadores: [],
-  bancos: ["banco-na-varanda", "banco-no-lobby", "banco-no-banho"],
-  "mesas-de-jantar": ["mesa-de-jantar-borda-natural", "mesa-de-jantar-preta", "mesa-de-jantar-com-cadeiras", "mesa-de-jantar-vazada"],
-  "mesas-de-centro": ["mesa-de-centro-na-sala", "mesa-de-centro-no-estar", "mesa-de-centro-real"],
-  "mesas-laterais": ["mesa-lateral-na-leitura"],
-  espelhos: ["espelho-sobre-tronco", "espelho-organico-aparador", "espelho-organico-frente", "espelho-organico-detalhe", "espelho-lavabo-bancada", "espelho-lavabo-lateral", "espelho-lavabo-detalhe"],
-  "pecas-de-mesa": ["champanheira-piscina", "peca-de-mesa-na-cozinha"],
+  bancos: [["banco-na-varanda"], ["banco-no-lobby"], ["banco-no-banho"]],
+  "mesas-de-jantar": [["mesa-de-jantar-borda-natural"], ["mesa-de-jantar-preta"], ["mesa-de-jantar-com-cadeiras"], ["mesa-de-jantar-vazada"]],
+  "mesas-de-centro": [["mesa-de-centro-na-sala"], ["mesa-de-centro-no-estar"], ["mesa-de-centro-real"]],
+  "mesas-laterais": [["mesa-lateral-na-leitura"]],
+  espelhos: [
+    ["espelho-sobre-tronco"],
+    ["espelho-organico-aparador", "espelho-organico-frente", "espelho-organico-detalhe"],
+    ["espelho-lavabo-bancada", "espelho-lavabo-lateral", "espelho-lavabo-detalhe"],
+  ],
+  "pecas-de-mesa": [["champanheira-piscina"], ["peca-de-mesa-na-cozinha"]],
   "objetos-decorativos": [],
   esculturas: [],
 };
 const REAIS = ["mesa-de-centro-real", "champanheira-piscina", "espelho-organico-aparador", "espelho-organico-frente", "espelho-organico-detalhe", "espelho-lavabo-bancada", "espelho-lavabo-lateral", "espelho-lavabo-detalhe"];
 
-type Foto = { arquivo: string; slug: string; categoria: string; texto: string };
+type Peca = { fotos: string[]; slug: string; categoria: string; texto: string };
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
@@ -37,15 +42,82 @@ function Seta({ lado }: { lado: "esq" | "dir" }) {
   );
 }
 
+/** Cartão de uma peça: com mais de uma foto, vira carrossel (arrastar no celular, setas no computador). */
+function Cartao({ peca, onAbrir }: { peca: Peca; onAbrir: (foto: number) => void }) {
+  const { copy } = useIdioma();
+  const ui = copy.ui;
+  const trilho = useRef<HTMLDivElement>(null);
+  const [foto, setFoto] = useState(0);
+  const total = peca.fotos.length;
+
+  function ir(n: number) {
+    const el = trilho.current;
+    if (!el) return;
+    const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: ((n + total) % total) * el.clientWidth, behavior: calmo ? "auto" : "smooth" });
+  }
+
+  return (
+    <div className="group">
+      <div className="relative">
+        <div
+          ref={trilho}
+          className="pecas-trilho"
+          onScroll={(e) => setFoto(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+        >
+          {peca.fotos.map((arquivo, i) => (
+            <button
+              key={arquivo}
+              type="button"
+              onClick={() => onAbrir(i)}
+              tabIndex={i === foto ? 0 : -1}
+              className="pecas-foto relative aspect-[4/5] shrink-0 snap-start snap-always overflow-hidden"
+              aria-label={`${ui.enlarge}: ${peca.categoria}${total > 1 ? ` (${i + 1}/${total})` : ""}`}
+            >
+              <Image
+                src={`/images/produtos/${arquivo}.jpg`}
+                alt={peca.categoria}
+                fill
+                sizes="(min-width: 1024px) 31vw, 48vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+            </button>
+          ))}
+        </div>
+        {total > 1 && (
+          <>
+            <button type="button" onClick={() => ir(foto - 1)} className="pecas-seta pecas-seta-cartao left-3" aria-label={ui.previous}>
+              <Seta lado="esq" />
+            </button>
+            <button type="button" onClick={() => ir(foto + 1)} className="pecas-seta pecas-seta-cartao right-3" aria-label={ui.next}>
+              <Seta lado="dir" />
+            </button>
+          </>
+        )}
+      </div>
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <span className="text-left text-[0.72rem] uppercase tracking-[0.22em] opacity-70">{peca.categoria}</span>
+        {total > 1 && (
+          <span className="flex shrink-0 gap-1.5" aria-hidden>
+            {peca.fotos.map((arquivo, i) => (
+              <span key={arquivo} className={`h-1.5 w-1.5 rounded-full bg-current transition-opacity ${i === foto ? "opacity-90" : "opacity-25"}`} />
+            ))}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function Pecas() {
   const { openLead } = useLead();
   const { copy, rota } = useIdioma();
   const t = copy.products;
   const ui = copy.ui;
-  const TODAS: Foto[] = useMemo(
+  const TODAS: Peca[] = useMemo(
     () =>
       t.items.flatMap((c) =>
-        (FOTOS[c.slug] ?? []).map((arquivo) => ({ arquivo, slug: c.slug, categoria: c.title, texto: c.text })),
+        (FOTOS[c.slug] ?? []).map((fotos) => ({ fotos, slug: c.slug, categoria: c.title, texto: c.text })),
       ),
     [t],
   );
@@ -69,10 +141,16 @@ export function Pecas() {
   const semFotoVisiveis = filtro === "todas" ? SEM_FOTO : SEM_FOTO.filter((c) => c.slug === filtro);
   const categoria = t.items.find((c) => c.slug === filtro);
 
+  /* Na foto ampliada, as setas passam pelas fotos da peça e seguem para a próxima peça */
+  const sequencia = useMemo(
+    () => visiveis.flatMap((peca, p) => peca.fotos.map((arquivo, n) => ({ peca, p, n, arquivo }))),
+    [visiveis],
+  );
+
   const fechar = useCallback(() => setAberta(null), []);
   const passar = useCallback(
-    (d: number) => setAberta((i) => (i === null ? i : (i + d + visiveis.length) % visiveis.length)),
-    [visiveis.length],
+    (d: number) => setAberta((i) => (i === null ? i : (i + d + sequencia.length) % sequencia.length)),
+    [sequencia.length],
   );
 
   useEffect(() => {
@@ -91,7 +169,7 @@ export function Pecas() {
     };
   }, [aberta, fechar, passar]);
 
-  const atual = aberta !== null ? visiveis[aberta] : null;
+  const atual = aberta !== null ? (sequencia[aberta] ?? null) : null;
 
   return (
     <>
@@ -130,25 +208,14 @@ export function Pecas() {
             <AnimatePresence mode="popLayout" initial={false}>
               {visiveis.map((f, i) => (
                 <motion.li
-                  key={f.arquivo}
+                  key={f.fotos[0]}
                   layout
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.35, ease: EASE }}
                 >
-                  <button type="button" onClick={() => setAberta(i)} className="pecas-foto group" aria-label={`${ui.enlarge}: ${f.categoria}`}>
-                    <span className="relative block aspect-[4/5] overflow-hidden">
-                      <Image
-                        src={`/images/produtos/${f.arquivo}.jpg`}
-                        alt={f.categoria}
-                        fill
-                        sizes="(min-width: 1024px) 31vw, 48vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      />
-                    </span>
-                    <span className="mt-3 block text-left text-[0.72rem] uppercase tracking-[0.22em] opacity-70">{f.categoria}</span>
-                  </button>
+                  <Cartao peca={f} onAbrir={(n) => setAberta(sequencia.findIndex((x) => x.p === i && x.n === n))} />
                 </motion.li>
               ))}
             </AnimatePresence>
@@ -195,7 +262,7 @@ export function Pecas() {
             transition={{ duration: 0.25, ease: EASE }}
             role="dialog"
             aria-modal="true"
-            aria-label={atual.categoria}
+            aria-label={atual.peca.categoria}
             onClick={fechar}
           >
             <div className="relative min-h-0 flex-1" onClick={(e) => e.stopPropagation()}>
@@ -206,9 +273,9 @@ export function Pecas() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3, ease: EASE }}
               >
-                <Image src={`/images/produtos/${atual.arquivo}.jpg`} alt={atual.categoria} fill sizes="(min-width: 768px) 70vw, 100vw" className="object-contain" />
+                <Image src={`/images/produtos/${atual.arquivo}.jpg`} alt={atual.peca.categoria} fill sizes="(min-width: 768px) 70vw, 100vw" className="object-contain" />
               </motion.div>
-              {visiveis.length > 1 && (
+              {sequencia.length > 1 && (
                 <>
                   <button type="button" onClick={() => passar(-1)} className="pecas-seta left-2 md:left-4" aria-label={ui.previous}>
                     <Seta lado="esq" />
@@ -224,10 +291,26 @@ export function Pecas() {
               onClick={(e) => e.stopPropagation()}
             >
               <p className="text-[0.72rem] uppercase tracking-[0.22em] opacity-60">
-                {(aberta ?? 0) + 1} / {visiveis.length}
+                {atual.p + 1} / {visiveis.length}
               </p>
-              <h2 className="disp text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none">{atual.categoria}</h2>
-              <p className="leading-relaxed opacity-80">{semViuva(atual.texto)}</p>
+              <h2 className="disp text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none">{atual.peca.categoria}</h2>
+              <p className="leading-relaxed opacity-80">{semViuva(atual.peca.texto)}</p>
+              {atual.peca.fotos.length > 1 && (
+                <div className="flex gap-2">
+                  {atual.peca.fotos.map((arquivo, n) => (
+                    <button
+                      key={arquivo}
+                      type="button"
+                      onClick={() => setAberta((aberta ?? 0) - atual.n + n)}
+                      aria-label={`${ui.enlarge}: ${n + 1}/${atual.peca.fotos.length}`}
+                      aria-current={n === atual.n}
+                      className={`relative h-16 w-[3.2rem] overflow-hidden transition-opacity ${n === atual.n ? "outline outline-1 outline-offset-2 outline-paper" : "opacity-50 hover:opacity-100"}`}
+                    >
+                      <Image src={`/images/produtos/${arquivo}.jpg`} alt="" fill sizes="64px" className="object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
               {!REAIS.includes(atual.arquivo) && <p className="text-sm opacity-60">{ui.illustrative}</p>}
               <button
                 type="button"
