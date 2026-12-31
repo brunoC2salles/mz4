@@ -18,12 +18,12 @@ const FOTOS: Record<string, string[]> = {
   "mesas-de-jantar": ["mesa-de-jantar-borda-natural", "mesa-de-jantar-preta", "mesa-de-jantar-com-cadeiras", "mesa-de-jantar-vazada"],
   "mesas-de-centro": ["mesa-de-centro-na-sala", "mesa-de-centro-no-estar", "mesa-de-centro-real"],
   "mesas-laterais": ["mesa-lateral-na-leitura"],
-  espelhos: ["espelho-sobre-tronco"],
+  espelhos: ["espelho-sobre-tronco", "espelho-organico-aparador", "espelho-organico-frente", "espelho-organico-detalhe", "espelho-lavabo-bancada", "espelho-lavabo-lateral", "espelho-lavabo-detalhe"],
   "pecas-de-mesa": ["champanheira-piscina", "peca-de-mesa-na-cozinha"],
   "objetos-decorativos": [],
   esculturas: [],
 };
-const REAIS = ["mesa-de-centro-real", "champanheira-piscina"];
+const REAIS = ["mesa-de-centro-real", "champanheira-piscina", "espelho-organico-aparador", "espelho-organico-frente", "espelho-organico-detalhe", "espelho-lavabo-bancada", "espelho-lavabo-lateral", "espelho-lavabo-detalhe"];
 
 type Foto = { arquivo: string; slug: string; categoria: string; texto: string };
 
